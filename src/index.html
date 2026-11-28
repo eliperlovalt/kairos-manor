@@ -6615,7 +6615,8 @@ function chapelDress(){const N=chapelNave();if(!N)return 0;const{b,R}=N;CUR=b;le
     for(const x of xs){if(doorNear(x,z))continue;const zi=z+inw;for(let y=R.y+1;y<=R.yt-1;y++){if(G(x,y,zi))continue;S(x,y,zi,y>=R.yt-2?cap:st);n++}}}
   /* vx3-I, WO-I1 (F008): the dossal was a block of red voxels two deep with a gold voxel cross standing a block out from it. It is a hanging on the east wall now (chapelDossal) */
   CUR=0;return n}
-function chapelDossal(){const N=chapelNave();if(!N)return 0;const{b,R}=N,band=BLD[b].band[R.y+1+OY],fb=new FB(),K=stairKit(fb,(u,y,v)=>[u,y,v]),xw=R.x1-.5,zc=(R.z0+R.z1)/2,y0=R.y+2.1,y1=R.y+10.2;
+function chapelDossal(){const N=chapelNave();if(!N)return 0;const{b,R}=N,band=BLD[b].band[R.y+1+OY],fb=new FB(),K=stairKit(fb,(u,y,v)=>[u,y,v]),xw=R.x1-.5-.24,zc=(R.z0+R.z1)/2,y0=R.y+1.3,y1=R.y+10.2;   /* vx3-I (VOXEL III, after WO-I2): the east lancet's inside bars and glass stand 0.06 off the wall, and the hanging was in among them (a pale ladder on the red). It hangs 0.24 proud on its rod, clear of them, and comes down to 1.3 to cover the pane's foot behind the altar */
+  for(const sz of[-1,1])K.box(xw,y1-.08,zc+sz*2.6-.04,R.x1-.5,y1+.02,zc+sz*2.6+.04,'#7a5a2a');   /* the rod's two brackets to the wall */
   K.box(xw-.08,y1-.12,zc-2.7,xw,y1+.06,zc+2.7,'#7a5a2a');   /* the rod */
   K.box(xw-.06,y0,zc-2.5,xw-.01,y1-.12,zc+2.5,'#5e1018');K.box(xw-.07,y0+.25,zc-2.2,xw-.02,y1-.4,zc+2.2,'#7d1620');   /* the border and the field */
   K.box(xw-.09,y0+1.6,zc-.14,xw-.05,y1-1.1,zc+.14,'#d8b13a');K.box(xw-.09,y0+4.3,zc-1.1,xw-.05,y0+4.58,zc+1.1,'#d8b13a');   /* the cross, laid on */
