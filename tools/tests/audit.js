@@ -24,7 +24,7 @@ function doors(){const out=[],seen=new Set();
 function zone(d,reach){const r=reach==null?2:reach,lo=d.a0-.5,hi=d.a1+.5,p0=d.w-.5-r,p1=d.w+.5+r,y0=d.y+.8,y1=d.y+.5+Math.min(d.h,6);
   return d.axis==='x'?{x0:lo,x1:hi,z0:p0,z1:p1,y0,y1}:{x0:p0,x1:p1,z0:lo,z1:hi,y0,y1}}
 const hit=(a,b,e)=>a.x0<b.x1-e&&a.x1>b.x0+e&&a.z0<b.z1-e&&a.z1>b.z0+e&&a.y0<b.y1-e&&a.y1>b.y0+e;
-const DOORDRESS=/^(doorDouble|archway|cornice|balustrade|balPost)/;
+const DOORDRESS=/^(doorDouble|daisDoor|archway|cornice|balustrade|balPost)/;
 function doorFaults(){const D=doors(),INFO=V.PROPS.info||{},items=V.pq.filter(it=>!FLAT.has(it.r.kind)&&!DOORDRESS.test(it.r.kind)&&!it.v).map(it=>({it,b:box(it),wall:!!(INFO[it.r.kind]||{}).wall})),faults=[];
   /* a free-standing piece: nothing within two blocks of the door line. A wall piece: nothing hanging into the opening */
   for(const d of D){const z2=zone(d,2),z1=zone(d,.6);const bad=[];
