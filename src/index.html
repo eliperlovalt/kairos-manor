@@ -1564,7 +1564,7 @@ function genBuildings(){
   const hall=building({name:'Euphrates Hall',short:'The Hall',lab:[0,72,-20],main:1,levels:LM,floor0:C.stone,part:C.cream,
     boxes:[{x0:-64,z0:-66,x1:64,z1:30,roofY:38,roof:'flat',winEvery:5,winW:2,roofC:LEAD},TW(-64,-66),TW(44,-66),TW(-64,10),TW(44,10),
       {x0:-12,z0:-32,x1:12,z1:-8,yb:38,roofY:54,roof:'dome',winEvery:4,winW:2}],
-    doors:[[-1,8,30,1,13,30],[-12,8,-66,-10,13,-66],[-64,1,-53,-64,5,-52],[-1,39,-32,1,43,-32],[-8,18,30,-7,22,30],[7,18,30,8,22,30]],   /* v1.37: wall plan moves 11 and 12 (A4), glazed doors from the Orange and Grey Bedrooms onto the south balcony; the Depot's contours dress them as balcony door cases */
+    doors:[[-1,8,30,1,13,30],[-12,8,-66,-10,13,-66],[-1,8,-66,1,13,-66],[-64,1,-53,-64,5,-52],[-1,39,-32,1,43,-32],[-8,18,30,-7,22,30],[7,18,30,8,22,30]],   /* v1.37: wall plan moves 11 and 12 (A4), glazed doors from the Orange and Grey Bedrooms onto the south balcony; the Depot's contours dress them as balcony door cases */
     rooms:[
      /* below stairs */
      ['The Kitchen','brown','kitchen',0,-64,-66,-32,-38,'The Household Staff',[['The Pantry Book: the grounds, a meal plan and a prep guide',V('pantry'),'pantry']]],['The Scullery','brown','empty',0,-32,-66,-16,-52,''],['The Still Room','brown','empty',0,-32,-52,-16,-41,''],
@@ -3816,14 +3816,17 @@ def('font',{label:'Stone font with oak cover',room:'The village church',act:'loo
   for(let y=15;y<=22;y++)k.ring(0,y,0,Math.max(0,5-Math.round((y-15)*.7)),C.oak);k.put(0,23,0,C.gilt);return{V:k.V,size:[1.3,2.7,1.3]}});
 def('churchBell',{label:'Church bell in its frame',room:'The village church tower',act:'ring'},o=>{const k=kit();for(const x of[-8,8])k.box(x,0,-1,x,22,1,C.oak);k.box(-8,22,-1,8,23,1,C.oak);for(let y=8;y<=19;y++){const r=Math.round(2+((19-y)/11)**1.4*5);k.ring(0,y,0,r,C.brass)}k.ring(0,8,0,7,'#9c7a1c');k.box(0,4,0,0,9,0,C.iron);k.box(0,20,0,0,21,0,C.brass);
   k.box(-8,21,0,-12,21,0,C.oak);for(let y=0;y<=20;y++)k.put(-12,y,0,'#c9a36a');return{V:k.V,size:[2.8,2.8,.9]}});
-def('daisDoor',{label:'State door case with a pediment, two leaves',room:'The Great Hall, behind the thrones',act:'look',wall:true},o=>{const k=kit(),wd=o.wood||C.oak,ml=o.mould||C.oakL,fd=o.field||'#4e3420',H=46;
+def('daisDoor',{label:'State door case with a pediment, two leaves',room:'The Great Hall, behind the thrones',act:'look',wall:true},o=>{const k=kit(),wd=o.wood||C.oak,ml=o.mould||C.oakL,fd=o.field||'#4e3420';let H=46;
   /* v1.57: two mirror-image leaves, three panels each on the same lines, a dark meeting stile, brass knobs; an architrave with a gilt bead, a frieze with rosettes, a cornice and a pediment with a gilt cartouche */
-  for(const s of[-1,1])for(let lx=1;lx<=9;lx++)for(let y=0;y<=H;y++){const inP=lx>=3&&lx<=7&&((y>=4&&y<=14)||(y>=18&&y<=31)||(y>=35&&y<=43)),ed=inP&&(lx===3||lx===7||y===4||y===14||y===18||y===31||y===35||y===43);k.put(s*lx,y,0,inP?(ed?ml:fd):wd,'door')}
-  for(let y=0;y<=H;y++)k.put(0,y,0,'#2e1d12','door');k.put(-2,24,1,C.brass,'door');k.put(2,24,1,C.brass,'door');
-  k.box(-12,0,0,-10,H+4,1,C.white);k.box(10,0,0,12,H+4,1,C.white);k.box(-10,0,2,-10,H+1,2,C.gilt);k.box(10,0,2,10,H+1,2,C.gilt);k.box(-9,H+1,0,9,H+4,1,C.white);k.box(-10,H+1,2,10,H+1,2,C.gilt);
-  k.box(-12,H+5,0,12,H+8,1,C.cream);for(const x of[-9,-5,5,9])k.put(x,H+6,2,C.gilt);k.box(-2,H+6,2,2,H+7,2,C.gilt);k.box(-13,H+9,0,13,H+10,2,C.white);k.box(-13,H+11,0,13,H+11,3,C.white);
-  for(let h=0;h<=6;h++){const w=13-2*h;k.box(-w,H+12+h,0,w,H+12+h,2,C.white);if(w>3)k.box(-w+2,H+12+h,2,w-2,H+12+h,2,C.cream)}k.box(-1,H+13,3,1,H+15,3,C.gilt);k.put(0,H+16,3,C.gilt);
-  return{V:k.V,size:[3.1,7.5,.46],anchor:'wall'}});
+  /* vx3-I, WO-I2 (F018): o.open is the garden door on the Hall's axis, a real way through 3 wide and 6 tall. The case widens to stand outside that opening, and the two leaves are glazed and stand open into the room against the case, so the way is clear */
+  const op=!!o.open,L=op?13:9,A=L+1;if(op)H=51;
+  if(op)for(const s of[-1,1])for(let z=2;z<=L+1;z++)for(let y=0;y<=H;y++){const fr=z<=3||z>=L||y<=4||y>=H-2||y===26||(z===Math.round(L/2)+1&&y>4),gl=!fr;k.put(s*(A+1),y,z,gl?'#b9d3d6':((y===4||y===26||y===H-2)&&z>3&&z<L?ml:wd),gl?'glass':'door');if(!gl&&z===L+1&&y===24)k.put(s*A,y,z,C.brass,'door')}
+  else{for(const s of[-1,1])for(let lx=1;lx<=9;lx++)for(let y=0;y<=H;y++){const inP=lx>=3&&lx<=7&&((y>=4&&y<=14)||(y>=18&&y<=31)||(y>=35&&y<=43)),ed=inP&&(lx===3||lx===7||y===4||y===14||y===18||y===31||y===35||y===43);k.put(s*lx,y,0,inP?(ed?ml:fd):wd,'door')}
+  for(let y=0;y<=H;y++)k.put(0,y,0,'#2e1d12','door');k.put(-2,24,1,C.brass,'door');k.put(2,24,1,C.brass,'door')}
+  k.box(-(A+2),0,0,-A,H+4,1,C.white);k.box(A,0,0,A+2,H+4,1,C.white);k.box(-A,0,2,-A,H+1,2,C.gilt);k.box(A,0,2,A,H+1,2,C.gilt);k.box(-(A-1),H+1,0,A-1,H+4,1,C.white);k.box(-A,H+1,2,A,H+1,2,C.gilt);
+  k.box(-(A+2),H+5,0,A+2,H+8,1,C.cream);for(const x of[-(A-1),-5,5,A-1])k.put(x,H+6,2,C.gilt);k.box(-2,H+6,2,2,H+7,2,C.gilt);k.box(-(A+3),H+9,0,A+3,H+10,2,C.white);k.box(-(A+3),H+11,0,A+3,H+11,3,C.white);
+  for(let h=0;h<=6+(op?2:0);h++){const w=A+3-2*h;if(w<1)break;k.box(-w,H+12+h,0,w,H+12+h,2,C.white);if(w>3)k.box(-w+2,H+12+h,2,w-2,H+12+h,2,C.cream)}k.box(-1,H+13,3,1,H+15,3,C.gilt);k.put(0,H+16,3,C.gilt);
+  return{V:k.V,size:op?[3.9,8,1.6]:[3.1,7.5,.46],anchor:'wall'}});
 def('altarTable',{label:'Altar table with frontal and candles',room:'The village church, the Chapel',act:'look'},o=>{const k=kit(),f=o.c||'#7a1f2a';k.box(-12,0,-4,12,10,4,C.oak);k.box(-12,1,5,12,10,5,f,'face');for(let x=-11;x<=11;x+=2)k.put(x,10,5,C.gold,'face');k.box(-13,11,-5,13,11,5,C.white);
   /* v1.55: orphrey bands and a cross on the frontal, a standing cross between four candles, the book on its cushion (it was a box with two candles) */
   for(const x of[-7,7])k.box(x,1,5,x,9,5,C.gold,'face');k.box(0,3,5,0,8,5,C.gold,'face');k.box(-2,6,5,2,6,5,C.gold,'face');
@@ -5195,7 +5198,7 @@ const RPOST={
  /* v1.58: the three doors out onto the Saloon's glass roof are railed across (a stone balustrade in each doorway, and the way barred): from the Bachelors' Corridor a door opened straight onto the glass with nothing to stop a walker (KAIROS, r070a) */
  "The Bachelors' Corridor":(K,Q)=>{const R=K.R,o={c:'#e9dfc4'};layRun('balustrade',o,-20,-21.5,-20,-19.5,25.5,R.bid,K.band);layRun('balustrade',o,20,-21.5,20,-19.5,25.5,R.bid,K.band);layRun('balustrade',o,-.5,-4,1.5,-4,25.5,R.bid,K.band);
    CUR=R.bid;for(const[x,z]of[[-20,-21],[-20,-20],[20,-21],[20,-20],[0,-4],[1,-4]])for(const y of[26,27])if(!G(x,y,z))S(x,y,z,C.inv);CUR=0},
- 'The Great Hall':(K,Q)=>{const b=Q.placed.find(p=>p.k==='bisellium');const R=K.R;K.atWall('daisDoor',{},'n',0,{});   /* v1.57: the pedimented door case on the north wall. v1.60 took it down when the thrones left that wall; v1.62 hangs it again as the hall's garden door (KAIROS: a regression against the live site). Nothing lies north of it: it is a door case on the outer wall and was never a way through */
+ 'The Great Hall':(K,Q)=>{const b=Q.placed.find(p=>p.k==='bisellium');const R=K.R;K.atWall('daisDoor',{open:1},'n',0,{});   /* v1.57: the pedimented door case on the north wall. v1.60 took it down when the thrones left that wall; v1.62 hangs it again as the hall's garden door (KAIROS: a regression against the live site). Nothing lies north of it: it is a door case on the outer wall and was never a way through */
        /* v1.57: the door case behind the thrones, on the pier between the two middle windows (it was two bays of low panelling with a seam of light between them and bare wall above) */
     if(b){const fx=Math.round(b.x+Math.sin(b.th)*1.6),fz=Math.round(b.z+Math.cos(b.th)*1.6);CUR=R.bid;
    if(fig(fx,R.y+1,fz,{role:'kairos',cx:K.inner.cx,cz:K.inner.cz}))K.anchors.kairos=[fx,R.y+1,fz];else K.anchors.kairos=[Math.round(b.x),R.y+1,Math.round(b.z)];CUR=0}},
@@ -5555,7 +5558,7 @@ function doorList(){const out=[],seen=new Set(),fr=g=>!g||(PF[g]&IV);
     for(const d of B.doors||[]){const[x0,y0,z0,x1,y1,z1]=d,y=y0-1;if((x1-x0)>=(z1-z0)){for(let z=z0;z<=z1;z++){const k=[b,y,'x',z,x0].join(',');if(!seen.has(k)){seen.add(k);out.push({bid:b,y,axis:'x',w:z,a0:x0,a1:x1,h:y1-y0+1,ext:true})}}}
       else for(let x=x0;x<=x1;x++){const k=[b,y,'z',x,z0].join(',');if(!seen.has(k)){seen.add(k);out.push({bid:b,y,axis:'z',w:x,a0:z0,a1:z1,h:y1-y0+1,ext:true})}}}}
   return out}
-const DOORDRESS=/^(doorDouble|archway|cornice|rug|ragRug|balustrade|balPost|column)/;
+const DOORDRESS=/^(doorDouble|daisDoor|archway|cornice|rug|ragRug|balustrade|balPost|column)/   /* vx3-I, WO-I2: the dais door case is the garden door's own case now */;
 function settleDoors(){const D=doorList(),by={};let n=0;const hit=(a,b,e)=>a.x0<b.x1-e&&a.x1>b.x0+e&&a.z0<b.z1-e&&a.z1>b.z0+e&&a.y0<b.y1-e&&a.y1>b.y0+e;
   const zone=(d,r)=>{const lo=d.a0-.5,hi=d.a1+.5,p0=d.w-.5-r,p1=d.w+.5+r,y0=d.y+.8,y1=d.y+.5+Math.min(d.h,6);return d.axis==='x'?{x0:lo,x1:hi,z0:p0,z1:p1,y0,y1}:{x0:p0,x1:p1,z0:lo,z1:hi,y0,y1}};
   const Z2=D.map(d=>zone(d,2)),Z1=D.map(d=>zone(d,.6));
@@ -5778,8 +5781,8 @@ function genLamps(){
   for(const[vx,vz]of VILLC){for(let a=0;a<8;a++){const t=a*Math.PI/4+.39;placeLamp(vx+Math.cos(t)*24.5,vz+Math.sin(t)*24.5)}for(let a=0;a<12;a++){const t=a*Math.PI/6+.26;placeLamp(vx+Math.cos(t)*51,vz+Math.sin(t)*51)}}for(let x=-70;x<=70;x+=20)if(Math.abs(x)>12)placeLamp(x,279);for(let z=215;z<=265;z+=17)for(const x of[-4,4])placeLamp(x,z);
   for(const[x,z]of[[88,-70],[134,-70],[88,-95],[134,-95],[-100,-40],[-72,-58],[-13,-71],[13,-71],[-24,33],[24,33],[-148,-74],[-140,142],[-125,136],[-8,190],[8,190],[-8,210],[8,210],[-8,272],[8,272],[22,174],[168,-18],[-40,34],[40,34],[-62,34],[62,34],[-40,-70],[40,-70],[-62,-70],[62,-70],[-104,62],[-136,70],[-96,104],[-30,-92],[30,-92],[-30,-134],[30,-134],[100,-56],[-150,120]])placeLamp(x,z);
   /* v1.15: the north garden after dark. The long walk from the terrace steps, the cross walk, the outer walks, the far edge; and the terrace's own corners */
-  {const n0=LAMPS.length,gl=(x,z)=>{if(topAt(x,z)===0&&!onRoad(x,z))placeLamp(x,z)};for(const z of[-102,-114,-126,-138])for(const x of[-2,3])gl(x,z);for(const x of[-42,-30,-18,19,31,43])gl(x,-117);
-   for(const x of[-48,49])for(const z of[-99,-111,-128,-140])gl(x,z);for(const x of[-38,-14,15,39])gl(x,-146);for(const x of[-6,7])gl(x,-91);for(const x of[-7,7])placeLamp(x,-77);
+  {const n0=LAMPS.length,gl=(x,z)=>{if(topAt(x,z)===0&&!onRoad(x,z))placeLamp(x,z)};for(const z of[-102,-114,-126,-138])for(const x of[-3,3])gl(x,z);   /* vx3-I, WO-I2 (F023): -2 and 3 framed the 2-wide gravel walk, not the axis; -3 and 3 frame the garden door and the flight */for(const x of[-42,-30,-18,19,31,43])gl(x,-117);
+   for(const x of[-48,49])for(const z of[-99,-111,-128,-140])gl(x,z);for(const x of[-38,-14,15,39])gl(x,-146);for(const x of[-6,6])gl(x,-91);for(const x of[-7,7])placeLamp(x,-77);
    /* and the walks that had none: the cloister walk, the way to the stables, the lake walk's two spurs, the garden door walk */
    for(const[x,z]of[[-128,-84],[-112,-84],[122,-54],[108,-58],[-150,144],[-128,140],[13,178],[20,170]])gl(x,z);SETTLE.lampsNew=LAMPS.length-n0}
   for(let z=95;z<=185;z+=18)for(const x of[-4,4])placeLamp(x,z);for(let a=0;a<12;a++){const x=Math.round(Math.cos(a/12*6.283)*13),z=72+Math.round(Math.sin(a/12*6.283)*13);if(Math.abs(x)>=5)placeLamp(x,z)}
@@ -6320,6 +6323,7 @@ function buildStairs(){let quads=0;const mat=PMAT();
       /* v1.57 (His Grace's photo of the Grand Stair): the runner lies on every tread and down every riser, a clear 0.035 proud of the stone (at 0.014 it flickered out on the far steps and read as missing), with a lighter field inside a dark border; one gold rod a step, the runner's own width, in the angle at the back of the tread */
       if(S.cp){K.box(u0-.1,top-.076,c0,u1,top+.035,c1,S.cpB);K.box(u0-.1,top-h+.035,c0,u0+.02,top-.076,c1,S.cpB);K.box(u0-.06,top+.035,c0+.22,u1,top+.045,c1-.22,S.cp);K.box(u0-.11,top-h+.035,c0+.22,u0-.1,top-.076,c1-.22,S.cp);if(k)K.box(u0-.17,top-h+.035,c0-.03,u0-.1,top-h+.1,c1+.03,S.rod)}}
     /* each side: the closed string down to the floor, its capping, the balusters, the rail, the newels */
+    if(!stone)K.slope(0,y0-.16,L,y0+H-.16,.05,l0-.62,l1+.62,S.st);   /* vx3-I, WO-I2 (F022): a plaster soffit under the treads, so from below a flight reads as a stair and not as the undersides of its steps and runner */
     /* vx3-I, WO-I1 (His Grace: the small stairs' railings pass through the floor into the storey below). For a lesser flight each side is read off the grid first:
        lim(u,v) is the underside of the first solid block over the floor at that point of the side. A side that is wall most of the way has no balustrade (it stood buried in the wall);
        it gets a wall string on the wall's face and a handrail on brackets. An open side's string, balustrade and rail stop under the floor above, the rail on a newel carried up to it.
