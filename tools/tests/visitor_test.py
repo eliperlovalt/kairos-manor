@@ -84,6 +84,8 @@ with serve(folder) as base, sync_playwright() as p:
     check('the Founders\' wall stands in the Entrance Hall (2 boards)', len(fo)==2 and all(o['room']=='The Entrance Hall' for o in fo) and Vs['wall']==2, str(fo)+str(Vs['wall']))
     pg.evaluate("()=>__vx.run(['founders',0])"); pg.wait_for_timeout(200)
     check('the wall opens its list', 'One hundred frames' in pg.inner_text('#goalP'))
+    fb=pg.evaluate("()=>{const a=document.querySelector('#goalP #yFound');return a?{href:a.href,target:a.target,rel:a.rel,text:a.textContent,all:document.querySelector('#goalP').innerText}:null}")
+    check("the wall's sheet leads to the Founders' page, in a new tab, with no word of a pass or a price (v1.78)", bool(fb) and fb['href']=='https://kairosmanor.com/founders/' and fb['target']=='_blank' and 'noopener' in fb['rel'] and not any(w in fb['all'].lower() for w in ('pass','price','$','buy','waitlist')), str(fb))
     check('visitor: no page errors', not err, str(err[:2]))
     # a second visit
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_function('window.__vx && window.__vx.BLD',timeout=180000); pg.wait_for_timeout(2600)
