@@ -1959,7 +1959,7 @@ const GRQ=[];
 const QIX={s:null,l:null};function quadIndex(g,n){let a;if(n*4<=65536)a=QIX.s||(QIX.s=mkQIX(16384,Uint16Array));else{if(!QIX.l||QIX.l.count<n*6)QIX.l=mkQIX(Math.max(n,QIX.l?QIX.l.count/3:0,131072),Uint32Array);a=QIX.l}g.setIndex(a);g.setDrawRange(0,n*6);return g}
 function mkQIX(q,T){const ix=new T(q*6);for(let i=0;i<q;i++){const v=i*4,o=i*6;ix[o]=v;ix[o+1]=v+1;ix[o+2]=v+2;ix[o+3]=v;ix[o+4]=v+2;ix[o+5]=v+3}return new THREE.BufferAttribute(ix,1)}
 /* v1.76: on a phone a mesh's arrays are let go once the graphics card has them: the page held every vertex twice */
-function leanUp(){this.array=null}const lean=a=>{if(LITE)a.onUpload(leanUp);return a};
+function leanUp(){this.array=null}const lean=a=>{if(LITE&&!window.__EH_KEEPGEO)a.onUpload(leanUp);return a};   /* v1.78: a test may set window.__EH_KEEPGEO before the page starts, to keep the arrays so the phone budget can be ray-checked (the Inspector's underside check). No visitor ever has it set */
 class GB{constructor(){this.n=0;this.cap=256;this.p=new Int16Array(this.cap*12);this.nm=new Int8Array(this.cap*12);this.c=new Uint8Array(this.cap*12)}
   grow(){this.cap*=2;const p=new Int16Array(this.cap*12),n=new Int8Array(this.cap*12),c=new Uint8Array(this.cap*12);p.set(this.p);n.set(this.nm);c.set(this.c);this.p=p;this.nm=n;this.c=c}
   add(x,y,z,d,r,g,b){if(this.n===this.cap)this.grow();const o=this.n*12,F=FACES[d],N=F[0],Q=F[1];for(let k=0;k<4;k++){const q=o+k*3,v=Q[k];this.p[q]=2*x+v[0];this.p[q+1]=2*y+v[1];this.p[q+2]=2*z+v[2];this.nm[q]=N[0]*127;this.nm[q+1]=N[1]*127;this.nm[q+2]=N[2]*127;this.c[q]=r;this.c[q+1]=g;this.c[q+2]=b}this.n++}
