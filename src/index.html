@@ -4647,7 +4647,7 @@ function propHalf(V){const H=new Map();for(const v of V.values()){const X=Math.f
 function quadGeos(r){const fbs=[new FB(),new FB()],u=r.unit;for(const q of r.q){const fb=fbs[q.f?1:0];if(fb.n===fb.cap)fb.grow();const o=fb.n*12,col=q.f?[1,.85,.45]:lin(q.c);
     for(let k=0;k<4;k++){const P=q.p[k],j=o+k*3;fb.p[j]=P[0]*u;fb.p[j+1]=P[1]*u;fb.p[j+2]=P[2]*u;fb.nm[j]=q.n[0]*127;fb.nm[j+1]=q.n[1]*127;fb.nm[j+2]=q.n[2]*127;fb.c[j]=Math.min(255,col[0]*255);fb.c[j+1]=Math.min(255,col[1]*255);fb.c[j+2]=Math.min(255,col[2]*255)}fb.n++}
   return fbs.map(f=>f.n?f.geo():null)}
-function quadGeosR(r){if(!r.geos){zsepModel(r);r.geos=quadGeos(r)}return r.geos}
+function quadGeosR(r){if(!r.geos){let T=r;if(!r.q){const R=PROPS.build(r.kind,r.o||{});T={q:greedyQuads(R.V,{noBack:WALLK.has(r.kind)}),unit:R.unit}}zsepModel(T);r.geos=quadGeos(T)}return r.geos}   /* v1.78: a piece's faces are let go once the house is built (propTrim), so a lone copy asked for later (a seated figure's chair on the phone budget) is carved afresh, as fineBuild does; it threw "r.q is not iterable" and the chair was not drawn */
 function fineBuild(F){const r=F.r,R=PROPS.build(r.kind,r.o||{});if(!R||!R.V||!R.V.size)return false;const T={q:greedyQuads(R.V,{noBack:WALLK.has(r.kind)}),unit:R.unit};zsepModel(T);F.geos=quadGeos(T);F.tris=T.q.length*2;F.bytes=0;F.ims=[];F.last=null;
   F.geos.forEach((g,gi)=>{if(!g)return;for(const a of['position','normal','color'])F.bytes+=g.attributes[a].array.byteLength;const im=new THREE.InstancedMesh(g,gi?FINE.glow:FINE.mat,F.items.length);im.count=0;im.visible=false;if(!gi){im.castShadow=true;im.receiveShadow=true}im.matrixAutoUpdate=false;im.updateMatrix();scene.add(im);F.ims.push(im)});
   FINE.bytes+=F.bytes;FINE.built++;return true}
