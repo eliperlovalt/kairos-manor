@@ -90,6 +90,23 @@ with serve(folder) as base, sync_playwright() as p:
     txt=pg.evaluate("()=>{const V=__vx,S=V.soul.S,out=[];for(const e of S.list.slice(0,60)){out.push(e.soul.name+' | '+e.soul.title+' | '+V.soul.say(e)+' | '+V.soul.now(e)+' | '+V.soul.next(e))}return out.join('\\n')}")
     check('a visitor\'s cards carry no word of the owner (60 read)', 'Grace' not in txt and len(txt)>800, txt[:160])
     check('visitor: no page errors', not err, str(err[:2])); b.close()
+# vx3-M (F035, F040): every seated figure has a seat under it, and no two figures share a spot, at four hours of the day, on the full house and on the phone budget (LITE 1)
+SEATJS=r"""()=>{const V=__vx,S=V.soul.S,pq=V.pq,out={seated:0,air:[],share:[]};const L=S.list.filter(e=>!e.gone&&e.wrap&&e.wrap.visible!==false);
+ for(const e of L){if(!e.seated)continue;out.seated++;const st=e.soul.station,se=st&&st.seat;let ok=false;if(se){for(const it of pq){if(it.dead||!it.r||!/windsor|chair|bench|settle|sofa|settee|pew|stool|ottoman|chaise|bisellium|fauteuil|seatRow|chesterfield|daybed|footstool/i.test(it.r.kind))continue;if(Math.abs(it.y-(se.y-1))>1.6)continue;const b=V.pbox(it.r),c=Math.cos(it.th),s=Math.sin(it.th),dx=se.x-it.x,dz=se.z-it.z,lx=dx*c-dz*s,lz=dx*s+dz*c;if(lx>=b.x0-.15&&lx<=b.x1+.15&&lz>=b.z0-.15&&lz<=b.z1+.15){ok=true;break}}}
+   if(!ok)out.air.push([e.soul.name,+e.x.toFixed(2),+e.z.toFixed(2)])}
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(Math.abs(a.y-b.y)<1&&Math.hypot(a.x-b.x,a.z-b.z)<.3)out.share.push([a.soul.name,b.soul.name,+a.x.toFixed(2),+a.z.toFixed(2)])}
+ return out}"""
+for lite in (None, 1):
+    with serve(folder) as base2, sync_playwright() as p2:
+        b2,pg2,err2=open_estate(p2,base2,w=844,h=390,lite=lite) if lite else open_estate(p2,base2,w=844,h=390)
+        pg2.wait_for_timeout(1500)
+        for h in (10.5,12.12,13.12,19.36):
+            pg2.evaluate("(h)=>__vx.soul.setHour(h)",h)
+            for _ in range(3): pg2.screenshot(clip={'x':0,'y':0,'width':8,'height':8})
+            r=pg2.evaluate(SEATJS);tag='%s, %.2f'%('phone' if lite else 'full',h)
+            check('%s: every seated figure has a seat under it (%d seated)'%(tag,r['seated']), not r['air'], str(r['air'][:3]))
+            check('%s: no two figures share a spot'%tag, not r['share'], str(r['share'][:3]))
+        b2.close()
 print('  ways: found %s, not found %s, put in place unseen %s, cells searched %s, bows %s'%(st['found'],st['fails'],st['tele'],st['nodes'],st['bows']))
 print('soul_test: %s'%('FAILED '+str(len(fails)) if fails else 'passed'))
 sys.exit(1 if fails else 0)
