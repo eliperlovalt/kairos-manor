@@ -5315,7 +5315,8 @@ function propTrim(){let n=0;for(const[k,r]of PROPC){if(!r.V)continue;pbox(r);if(
 function seatTop(kind,o){const r=propGet(kind,o||{});if(r.st!=null)return r.st;let m=-1;for(const v of r.V.values())if(v[4]==='seat')m=Math.max(m,v[1]);r.st=m<0?.6:(m+1)*r.unit;return r.st}
 /* vx3-M (F035): the seats are made again from the pieces where they finally stand, after the last pass that moves or drops furniture (the passages, the axes, tidy): a seat whose chair
    was moved or taken out leaves no record behind. Kairos's own seat (KSEAT) is kept on his throne. __vx.settle.seats: [before, after] */
-function seatsRebuild(){const n0=SEATS.length;SEATS.length=0;for(const it of PQ){if(it.dead||!SEATK[it.r.kind])continue;const m=SEATS.length;noteSeats({placed:[{k:it.r.kind,x:it.x,z:it.z,th:it.th}],fs:it.y});for(let i=m;i<SEATS.length;i++)SEATS[i].it=it}
+function seatsRebuild(){const n0=SEATS.length;SEATS.length=0;for(const it of PQ){if(it.dead||!SEATK[it.r.kind]||it.r.kind==='bisellium')continue;   /* vx3-M: the thrones are never the staff's seats; Kairos keeps his own (KSEAT) */
+    const m=SEATS.length;noteSeats({placed:[{k:it.r.kind,x:it.x,z:it.z,th:it.th}],fs:it.y});for(let i=m;i<SEATS.length;i++)SEATS[i].it=it}
   if(KSEAT)for(let i=SEATS.length-1;i>=0;i--){const e=SEATS[i];if(e.k==='bisellium'&&Math.hypot(e.x-KSEAT.x,e.z-KSEAT.z)<.6)SEATS.splice(i,1)}SETTLE.seats=[n0,SEATS.length];return SEATS.length}
 function noteSeats(Q){for(const p of Q.placed){const S0=SEATK[p.k];if(!S0)continue;const c=Math.cos(p.th),s=Math.sin(p.th),top=Q.fs+seatTop(p.k,{});S0.forEach((q,i)=>{const e={k:p.k,x:p.x+q[0]*c+q[1]*s,z:p.z-q[0]*s+q[1]*c,y:top,yaw:p.th};
     if(p.k==='bisellium'&&i===0&&!KSEAT){KSEAT=e;return}SEATS.push(e)})}}
