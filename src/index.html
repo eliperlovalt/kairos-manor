@@ -6189,7 +6189,8 @@ function walkStep(dt){{let b=null,bd=2.4;if(!PL.sit)for(const s of SEATS){const 
   const sw=Math.sin(PL.moving*2.4)*.5*(mag>.08?1:0);player.userData.l1.rotation.x=sw;player.userData.l2.rotation.x=-sw;
   {const U=player.userData;if(U.fig2){const cw=Math.cos(PL.moving*2.4)*(mag>.08?1:0);U.s1.rotation.x=Math.max(0,-cw)*.55;U.s2.rotation.x=Math.max(0,cw)*.55;U.a1.rotation.x=-sw*.7;U.a2.rotation.x=sw*.7;U.f1.rotation.x=-.12-Math.max(0,sw)*.4;U.f2.rotation.x=-.12-Math.max(0,-sw)*.4}}
   /* auto lift the floors above */
-  const b=bidUnder();WB=b&&BLD[b]?b:null;WL=WB?BLD[WB].band[Math.round(PL.y-.5)+OY]:0;if(OPEN_B!=null){OPEN_B=null;applyVis()}
+  let b=bidUnder();if(!b&&BLD[1]&&BLD[1].main&&Math.abs(PL.x)<=21.5&&PL.z>=-37.5&&PL.z<=-2.5&&PL.y>=0&&PL.y<=46)b=1;   /* vx3-I (F041): in the air over the Saloon's light court (flying, falling, the gallery's very edge) no building was found under the walker, so the court was drawn by the rules for outside and its walls and floors dropped; the court's airspace is the Hall's */
+  WB=b&&BLD[b]?b:null;WL=WB?BLD[WB].band[Math.round(PL.y-.5)+OY]:0;if(OPEN_B!=null){OPEN_B=null;applyVis()}
   hemi.intensity=TOD[TODK].hemi[2]*(WB?(TODK==="night"?2.1:TODK==="dusk"?1.6:1.35*LDAY.k):(TODK==="night"?1.3:1));
   /* v1.48: indoors the room light is warm and true (His Grace: dusk tinted rooms pink-violet, day rooms read flat grey): golden at dusk, warm white by day, lamp-warm at night; out of doors the sky colours stand */
   {const I=WB?INLIGHT[TODK]:null,t=TOD[TODK].hemi;hemi.color.set(I?I[0]:t[0]);hemi.groundColor.set(I?I[1]:t[1])}
@@ -6630,7 +6631,7 @@ function wellCourses(){const B=BLD[1];if(!B||!B.main)return 0;const sol=(x,y,z)=
     const fb=new FB(),K=stairKit(fb,(u,yy,v)=>[u,yy,v]),x0=xw+.5,x1=xe-.5,z0=zn+.5,z1=zs-.5,yb=fy-.7,dc=hx(.95),lc=hx(1.16);
     /* the band, the bead over it, the cornice's corona and its cap, on each face, mitred by running each to the corners */
     const ring=(d,ya,h,col)=>{K.box(x0,ya,z0,x0+d,ya+h,z1,col);K.box(x1-d,ya,z0,x1,ya+h,z1,col);K.box(x0+d,ya,z0,x1-d,ya+h,z0+d,col);K.box(x0+d,ya,z1-d,x1-d,ya+h,z1,col)};
-    ring(.22,yb,.46,dc);ring(.3,yb+.46,.08,lc);ring(.42,yb+.54,.15,dc);ring(.5,yb+.69,.08,lc);
+    ring(.5,yb,.5,dc);ring(.4,yb+.5,.07,hx(.5));ring(.64,yb+.57,.16,lc);ring(.72,yb+.73,.07,lc);   /* F041: a proper band half a block deep, a dark shadow line over it, then the cornice */
     if(!fb.n)continue;quads+=fb.n;const m=new THREE.Mesh(fb.geo(),wellCourses.mat||(wellCourses.mat=new THREE.MeshLambertMaterial({vertexColors:true,emissive:new THREE.Color('#4a4234')})));m.receiveShadow=false;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.k='wellCourse';   /* its own material with a little warmth of its own: in the court every face that looks down reads near black, and the course is all soffits from below */   /* no shadow on it: its underside lay in the court's shadow and read as a black gap */scene.add(m);
     GROUPS.push({obj:m,bid:1,band:B.band[fy+OY],si:1,x:0,z:cz})}
   return quads}
