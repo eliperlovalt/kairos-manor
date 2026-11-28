@@ -4667,7 +4667,7 @@ const PFR=new THREE.Frustum(),PM4=new THREE.Matrix4(),PSPH=new THREE.Sphere();le
 function pinstDraw(){if(!PINST.pools.length)return;let fr=PINST.walk&&!PINST.full&&!ISO&&camera.isPerspectiveCamera;
   if(fr){PCAM=PCAM||camera.clone();PCAM.copy(camera);PCAM.fov=Math.min(170,camera.fov*1.8);PCAM.updateProjectionMatrix();PCAM.updateMatrixWorld();PFR.setFromProjectionMatrix(PM4.multiplyMatrices(PCAM.projectionMatrix,PCAM.matrixWorldInverse))}
   const vis=it=>{if(!fr)return true;PSPH.center.set(it.sc[0],it.sc[1],it.sc[2]);PSPH.radius=it.sr;return PFR.intersectsSphere(PSPH)};
-  for(const P of PINST.pools){const L=[];if(P.on)for(const it of P.items)if(!it.fine&&!it.cg.cut&&vis(it))L.push(it);pinstWrite(P.ims,L,P)}
+  for(const P of PINST.pools){const L=[];if(P.on)for(const it of P.items)if(!it.fine&&(!it.cg.cut||SEATON.has(it))&&vis(it))L.push(it);pinstWrite(P.ims,L,P)}
   for(const F of FINE.M.values()){if(!F.geos)continue;const L=[];for(const it of F.items)if(it.fine&&vis(it))L.push(it);pinstWrite(F.ims,L,F)}PINST.t=tt}
 function pinstTick(){if(PINST.pools.length&&tt-(PINST.t||0)>.05)pinstDraw()}
 function pinstFull(on){PINST.full=on;pinstDraw()}
@@ -6514,10 +6514,18 @@ function cutD2(g,walk,px,pz){const dc=Math.hypot(g.x-px,g.z-pz);return g.d===2?(
 function cutD1(g,walk,px,pz){const b=bbOf(g.bid),d=Math.hypot(Math.max(b.x0-px,0,px-b.x1),Math.max(b.z0-pz,0,pz-b.z1));let cut;
     if(walk){const dc=g.x!=null?Math.hypot(g.x-px,g.z-pz):0,ax=WB!==g.bid&&AXIS(g,BLD[g.bid],px,pz);cut=d>(ax?110:46);if(!cut&&WB===g.bid)cut=(g.band>=0&&Math.abs(g.band-WL)>(WELLV(g,BLD[g.bid],px,pz)?(WELLIN(px,pz)?6:WL>=3?2:1):1))||dc>84||(g.band!==WL&&g.x!=null&&dc>(PL.tall?70:46));else if(!cut){if(b.glass)cut=dc>58;else{const bn=BLD[g.bid].band,eb=bn[Math.max(0,Math.min(bn.length-1,Math.round(PL.y)+2+OY))];cut=dc>(ax?170:58)||g.band>Math.max(2,eb+1)||(eb>2&&g.band<eb-1)}}}
     else if(OPEN_B!=null)cut=g.bid!==OPEN_B&&BLD[g.bid].hideWith!==OPEN_B;else cut=!(b.far&&d<=170&&(b.glass||g.band===1||g.band===2));;return cut}
-/* vx3-M (F035, the phone budget): a figure seated on a chair has the chair drawn whenever he is drawn, whatever the cull did to the chair's cell (a baked cell is shown; a pooled chair's cell
-   is let through). The figures can be drawn further than the furniture on the phone's shorter view. __vx.settle.seatShown counts them at the last step */
-function seatShow(){let n=0;if(!SOUL||!SOUL.list)return;for(const e of SOUL.list){if(!e.seated||!e.fig||!e.fig.visible||!e.wrap||!e.wrap.visible)continue;const st=e.soul&&e.soul.station,se=st&&st.seat,it=se&&se.it;if(!it)continue;
-    if(it.bg)for(const en of it.bg.ents){if(!en.obj.visible&&en.v!==false){en.obj.visible=true;n++}}if(it.cg&&it.cg.cut){it.cg.cut=false;n++}}SETTLE.seatShown=n}
+/* vx3-M (F035, cured 28 Nov): a figure seated near (within SEATR) and drawn has his own chair drawn, that one piece only, whatever the cull did to its cell: a pooled chair is let through
+   alone (pinstDraw reads SEATON), a baked chair is drawn as a lone copy of its own carving while its cell is hidden. Nothing else of the cell is shown. __vx.settle.seatShown counts them */
+const SEATR=26,SEATON=new Set();
+function seatShow(px,pz){const was=[...SEATON];SEATON.clear();let n=0;
+  if(SOUL&&SOUL.list)for(const e of SOUL.list){if(!e.seated||!e.fig||!e.fig.visible||!e.wrap||!e.wrap.visible)continue;const st=e.soul&&e.soul.station,se=st&&st.seat,it=se&&se.it;if(!it||it.dead||Math.hypot(it.x-px,it.z-pz)>SEATR)continue;
+    if(it.pool){if(it.cg&&it.cg.cut){SEATON.add(it);n++}continue}
+    if(it.bg&&it.bg.ents.length&&!it.bg.ents.some(en=>en.obj.visible)){SEATON.add(it);n++}}
+  for(const it of was)if(!SEATON.has(it)&&it.solo)it.solo.visible=false;
+  for(const it of SEATON){if(it.pool)continue;if(!it.solo){const geos=quadGeosR(it.r),w=new THREE.Group(),ze=ZSEP*(it.zc||0);w.position.set(it.x+ze,it.y+ze,it.z+ze);w.rotation.y=it.th;
+      for(let gi=0;gi<2;gi++){if(!geos[gi])continue;const me=new THREE.Mesh(geos[gi],gi?FINE.glow:FINE.mat);if(!gi){me.castShadow=true;me.receiveShadow=true}me.matrixAutoUpdate=false;me.updateMatrix();w.add(me)}
+      w.matrixAutoUpdate=false;w.updateMatrix();scene.add(w);it.solo=w}it.solo.visible=true}
+  SETTLE.seatShown=n}
 function cullStep(){const walk=MODE==='walk',px=walk?PL.x:camera.position.x,pz=walk?PL.z:camera.position.z,cyv=walk?0:camera.position.y,czm=walk?1:(camera.zoom||1);
   for(const g of GROUPS){if(g.vh){const dc=Math.hypot(g.x-px,g.z-pz),cut=g.si?(!walk||dc>VHR):(walk&&dc>GOV.far+(FULL.on?60:-34));if(cut!==!!g.cut){g.cut=cut;g.obj.visible=!cut}if(g.wn){const m=walk&&dc<=VHR?MATS.wn2:MATS.gl;if(g.wn.material!==m)g.wn.material=m}continue}
     if(g.lod){const near=g.ind?Math.hypot(g.x-px,g.z-pz)<40:FULL.on||Math.hypot(g.x-px,g.z-pz)<LODR,cut=g.lod===1?!near:near;if(cut!==!!g.cut){g.cut=cut;g.obj.visible=!cut}continue}
@@ -6525,8 +6533,8 @@ function cullStep(){const walk=MODE==='walk',px=walk?PL.x:camera.position.x,pz=w
     if(g.wn){const m=paneOf(g,walk,px,pz);if(g.wn.material!==m)g.wn.material=m}
     if(g.si){const cut=intCut(g,walk,px,pz);if(cut!==!!g.cut){g.cut=cut;g.obj.visible=g.v!==false&&!cut}continue}if(!g.d)continue;if(g.pool){if(g.cut){g.cut=false;g.obj.visible=g.v!==false}continue}if(g.d>1){const cut=cutD2(g,walk,px,pz);if(cut!==!!g.cut){g.cut=cut;g.obj.visible=g.v!==false&&!cut}continue}const cut=cutD1(g,walk,px,pz);
     if(cut!==!!g.cut){g.cut=cut;g.obj.visible=g.v!==false&&!cut}}
+  seatShow(px,pz);
   pinstStep(walk,px,pz);
-  seatShow();
   for(const I of INSTS){const d=Math.hypot(I.x-px,I.z-pz);I.obj.visible=!walk||d<(I.near?170:I.small?(FULL.on?Math.min(400,GOV.far+90):130):GOV.far+90)}}   /* v1.65: a garden hedge (v1.66: and a flower border) is drawn within 170 of its cell's middle: at full quality the two garden rooms' 118 blocks were drawn to 400, 38 thousand triangles in every view that faced them, from indoors too */
 let DBG=false,dbgT=0;function dbgToggle(){DBG=!DBG;$('#dbg').hidden=!DBG;if(DBG)toast('Frame readout on.')}
 function dbgStep(){if(!DBG||tt-dbgT<.5)return;dbgT=tt;const i=renderer.info.render;$('#dbg').textContent=GOV.ms.toFixed(1)+' ms  '+(1000/GOV.ms).toFixed(0)+' fps  worst '+GOV.worst.toFixed(0)+' ms\n'+i.calls+' draws  '+(i.triangles/1000|0)+'k tris  level '+GOV.lv+'  x'+renderer.getPixelRatio().toFixed(2)}
