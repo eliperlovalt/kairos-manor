@@ -4364,36 +4364,53 @@ def('altarRail',{label:'Altar rail with a kneeler',room:'Chapel',act:'look'},o=>
   k.box(-h,12,-1,h,12,1,oak);k.box(-h,13,-2,h,13,2,oakL);k.box(-h+1,0,3,h-1,1,5,'#7a1f2a');
   return{V:k.V,size:[(L)/8.7,1.6,.9]}});
 })(PROPS);
-/* ---------------- the Saloon's great chandelier (v1.7.9, His Grace's order of 28 Nov: bigger than the one he saw) ---------------- */
+/* ---------------- the Saloon's great chandelier (v1.7.9, carved again on His Grace's word of 29 Nov: "way more intense ... definitely fuller") ---------------- */
 (function(P){const{def,kit,colors:C}=P;const U=P.PU2;
 const hd=(k,cx,y,cz,r,c,p)=>{for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++)if(Math.hypot(x-cx,z-cz)<=r+.01)k.put(x,y,z,c,p)};
-/* a hoop drawn in q-cell steps (q=2 near, q=4 for the middle tier): the same circle, a half or a quarter of the stair-steps, so a wide hoop stays in budget */
-const hq=(k,cx,y,cz,r,c,q,th)=>{for(let X=Math.floor((cx-r-q)/q);X<=Math.ceil((cx+r+q)/q);X++)for(let Z=Math.floor((cz-r-q)/q);Z<=Math.ceil((cz+r+q)/q);Z++){const d=Math.hypot(X*q+q/2-cx,Z*q+q/2-cz);if(Math.abs(d-r)<=q*.62)for(let x=X*q;x<X*q+q;x++)for(let z=Z*q;z<Z*q+q;z++)for(let t=0;t<th;t++)k.put(x,y+t,z,c)}};
-const hr=(k,cx,y,cz,r,c,p,w)=>{w=w||1.3;for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++){const d=Math.hypot(x-cx,z-cz);if(d<=r+.01&&d>r-w)k.put(x,y,z,c,p)}};
-/* The great chandelier, hung from the Saloon's rose on a short rod. From the top: a gilt canopy cup on the rod, a crown of leaves, a thick turned stem with knops, three tiers of arms
-   (8, 12 and 16 lamps from the top down, the lowest the widest), each tier a gilt hoop carried on scrolled arms with candle-lamps on drip pans at the hoop, cut-glass drops hung between,
-   and a heavy gilt boss with a cut-glass ball at the foot. Built to fill the well between the gallery rails with two blocks clear of each (radius o.R lowest, in fine cells).
-   The lamps' flames are the 'flame' part, lit at dusk and by night with every chandelier in the house. Hangs from its top (anchor). */
-const SAL=(o,q,mid)=>{const k=kit(),G1=C.gilt,G2=C.giltD,GL='#d6e8f2',GL2='#a9c6d8',CN='#f3ead2';
-  const R1=o.R||116,ROD=o.rod||14,cx=.5,cz=.5;
-  /* the foot: a cut-glass ball under a heavy gilt boss */
-  if(mid){for(let y=0;y<=5;y++)hd(k,cx,y,cz,4,GL)}else{hd(k,cx,0,cz,2,GL);hd(k,cx,1,cz,3.2,GL2);hd(k,cx,2,cz,4,GL);hd(k,cx,3,cz,4,GL);hd(k,cx,4,cz,3.2,GL2);hd(k,cx,5,cz,2,GL)}
-  const prof=mid?[[6,27,7,G1]]:[[6,7,3.5,G2],[8,11,6,G1],[12,13,8,G2],[14,17,9,G1],[18,19,7,G2],[20,25,5,G1],[26,27,7,G2]];for(const[a,b,r,c]of prof)for(let y=a;y<=b;y++)hd(k,cx,y,cz,r,c);
-  /* a tier: a gilt hoop at radius R carried on four scrolled arms (square to the room, so they cost little), n candle-lamps on drip pans set round the hoop, a cut-glass drop under each */
-  const tier=(y,R,n,off)=>{hq(k,cx,y,cz,R,G1,q,2);
-    for(let i=0;i<4;i++){const a=i/4*Math.PI*2,ca=Math.round(Math.cos(a)),sa=Math.round(Math.sin(a));for(let s=6;s<=R;s++){const dy=s<R*.45&&!mid?-3:0;k.put(cx-.5+ca*s,y+dy,cz-.5+sa*s,G1);k.put(cx-.5+ca*s,y+dy+1,cz-.5+sa*s,G1)}}
-    for(let i=0;i<n;i++){const a=(i+off)/n*Math.PI*2,ex=Math.round(cx+Math.cos(a)*R-.5),ez=Math.round(cz+Math.sin(a)*R-.5);
-      if(mid){k.box(ex,y+2,ez,ex,y+3,ez,C.flame,'flame');continue}hd(k,ex+.5,y+2,ez+.5,2.2,G2);k.box(ex,y+3,ez,ex,y+7,ez,CN);k.box(ex,y+8,ez,ex,y+9,ez,C.flame,'flame');k.box(ex,y-4,ez,ex,y-1,ez,GL)}};   /* pan, candle, flame; the drop. The middle tier, seen from beyond the Saloon, keeps only the lit flames */
-  const T1=36,T2=T1+44,T3=T2+40;tier(T1,R1,16,.5);tier(T2,Math.round(R1*.66),12,.5);tier(T3,Math.round(R1*.4),8,.5);
-  /* the stem: thick, turned, with a knop at each tier */
-  for(let y=28;y<=T3+22;y++){const near=[T1,T2,T3].some(t=>Math.abs(y-t)<=3);hd(k,cx,y,cz,near&&!mid?7:4,near&&!mid?G2:G1)}
-  /* the crown of leaves over the top tier */
-  const TC=T3+23;if(!mid)hr(k,cx,TC,cz,10,G2,undefined,2.2);if(!mid)for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.round(cx+Math.cos(a)*10-.5),z=Math.round(cz+Math.sin(a)*10-.5);k.box(x,TC+1,z,x,TC+5,z,G1)}
-  /* the short rod and the canopy cup that meets the rose */
-  for(let y=TC+1;y<=TC+ROD;y++){const kn=Math.abs(y-TC-ROD/2)<1;hd(k,cx,y,cz,kn?3:2,kn?G2:G1)}const TT=TC+ROD+1;if(mid){for(let t=0;t<=2;t++)hd(k,cx,TT+t,cz,6,G1)}else{hd(k,cx,TT,cz,4,G1);hd(k,cx,TT+1,cz,6,G2);hd(k,cx,TT+2,cz,7,G1)}
+/* a ring in q-cell steps, th cells tall, w steps wide: q=2 near, 4 for the middle tier */
+const hq=(k,cx,y,cz,r,c,q,th,w)=>{w=w||1;for(let X=Math.floor((cx-r-q*w)/q);X<=Math.ceil((cx+r+q*w)/q);X++)for(let Z=Math.floor((cz-r-q*w)/q);Z<=Math.ceil((cz+r+q*w)/q);Z++){const d=Math.hypot(X*q+q/2-cx,Z*q+q/2-cz);if(Math.abs(d-r)<=q*(.12+.5*w))for(let x=X*q;x<X*q+q;x++)for(let z=Z*q;z<Z*q+q;z++)for(let t=0;t<th;t++)k.put(x,y+t,z,c)}};
+/* The great chandelier, hung from the Saloon's rose. From the top: a canopy and a short rod with chains of gilt links running down to a crown of leaves and lamps;
+   a heavy turned stem of baluster swells and collars; three tiers, each a thick gilt ring on four spokes carrying S-scrolled arms of real thickness (24, 16 and 12), every arm
+   ending in a drip pan, a candle and its flame, a cut-glass drop under each pan and a festoon of cut glass hung in a band below the ring with strings of drops between;
+   below the lowest tier a great reflecting ball in a gilt cage, a gadrooned basin and a pine-cone finial. 60 lights, which by night are the room's light.
+   Hangs from its top (anchor). The middle tier (seen through the doorways) is its own carving: the same tiers, the festoons as solid bands, the arms straight, the lamps lit. */
+const SAL=(o,mid)=>{const k=kit(),G1=C.gilt,G2=C.giltD,G3='#e0bd4a',GL='#d6e8f2',GL2='#a9c6d8',MI='#e8ecf0',CN='#f3ead2',FL=C.flame;
+  const cx=.5,cz=.5,q=mid?8:2,ROD=o.rod||10,SK=o._skip||'';   /* o._skip: parts left out, for counting only (a arms, l lamps, f festoons, r rings, b ball, s stem, p foot, h chains) */
+  /* the arm: from radius r0 at height y0 out to radius r1, dipping in an S and rising to the pan; 2 cells tall and 2 thick */
+  /* the arm: from radius r0 at height y0 out to radius r1, dipping in an S and rising to the pan; drawn in blocks of 2 by 2 by 2 cells, so it is thick and its curve costs half */
+  const arm=(a,r0,r1,y0)=>{const ca=Math.cos(a),sa=Math.sin(a);const N=SK.includes('a')?-1:Math.ceil((r1-r0)*1.2),seen=new Set();
+    for(let i=0;i<=N;i++){const t=i/N,s=r0+(r1-r0)*t,yy=mid?y0:y0-5*Math.sin(Math.PI*Math.min(t/.72,1))+(t>.72?(t-.72)/.28*7:0),B=mid?4:2,X=Math.floor((cx+ca*s)/B),Z=Math.floor((cz+sa*s)/B),Y=Math.floor(yy/2),key=X+','+Y+','+Z;if(seen.has(key))continue;seen.add(key);
+      for(let dx=0;dx<B;dx++)for(let dz=0;dz<B;dz++)for(let dy=0;dy<2;dy++)k.put(X*B+dx,Y*2+dy,Z*B+dz,G1)}
+    const ex=Math.round(cx-.5+ca*r1),ez=Math.round(cz-.5+sa*r1),ey=mid?y0+2:Math.floor((y0+2)/2)*2+2;return[ex,ey,ez]};
+  const lamp=(x,y,z)=>{if(SK.includes('l'))return;if(mid){k.box(x,y,z,x+1,y+1,z+1,FL,'flame');return}
+    hd(k,x+.5,y,z+.5,2.2,G2);k.box(x,y+1,z,x,y+6,z,CN);k.box(x,y+7,z,x,y+8,z,FL,'flame');k.box(x,y-5,z,x,y-1,z,GL)};
+  /* a tier: the ring and its four spokes, n arms out to R, the festoon band under the ring and strings of drops */
+  const tier=(y,Rr,R,n,off,ao)=>{ao=ao||0;if(!SK.includes('r')){hq(k,cx,y,cz,Rr,G1,q,2,mid?1.2:1);}
+    for(let i=0;i<4;i++){const a=i/4*Math.PI*2+Math.PI/4*(off?1:0);if(off){arm(a,10,Rr,y);continue}const ca=Math.round(Math.cos(a)),sa=Math.round(Math.sin(a));for(let s=8;s<=Rr;s++)for(let h=0;h<2;h++)for(const w of[0,1])k.put(cx-.5+ca*s+(sa?w:0),y+h,cz-.5+sa*s+(ca?w:0),G1)}
+    for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2+(off||0)+ao,[ex,ey,ez]=mid&&i%2?[Math.round(cx-.5+Math.cos(a)*R),y+2,Math.round(cz-.5+Math.sin(a)*R)]:arm(a,Rr-2,R,y);lamp(ex,ey,ez);   /* the middle carving draws every other arm; every lamp keeps its light */
+      const b=(i+1)/n*Math.PI*2+(off||0)+ao;lamp(Math.round(cx-.5+Math.cos(b)*Rr),y+2,Math.round(cz-.5+Math.sin(b)*Rr))}   /* a lamp at each arm's end, and one standing on the ring between */
+    if(!SK.includes('f'))hq(k,cx,y-7,cz,(Rr+R)/2,mid?GL:GL2,q,2,mid?1:.8);   /* the festoon of cut glass, a band below the arms */
+    if(!mid&&!SK.includes('f'))for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(off||0),r=(Rr+R)/2,x=Math.round(cx-.5+Math.cos(a)*r),z=Math.round(cz-.5+Math.sin(a)*r);k.box(x,y-12,z,x,y-8,z,GL)}};
+  /* the foot: a pine-cone finial, a gadrooned basin, the great reflecting ball in its cage */
+  const prof=mid?[[0,9,5,G1],[10,17,13,G1]]:[[0,1,1.5,G2],[2,3,2.6,G1],[4,5,3.6,G2],[6,7,4.4,G1],[8,9,5,G2],[10,11,7,G1],[12,13,10,G2],[14,15,13,G1],[16,17,15,G3]];
+  if(!SK.includes('p'))for(const[a,b,r,c]of prof)for(let y=a;y<=b;y++)hd(k,cx,y,cz,r,c);
+  if(!mid)for(let i=0;i<8;i++){const a=i/8*Math.PI*2,x=Math.round(cx-.5+Math.cos(a)*14),z=Math.round(cz-.5+Math.sin(a)*14);k.box(x,12,z,x,17,z,G2)}   /* the basin's gadroons */
+  if(!SK.includes('b'))for(let Y=9;Y<=21;Y++){const r=Math.sqrt(Math.max(0,144-(Y*2+1-30)**2));for(let X=-7;X<=7;X++)for(let Z=-7;Z<=7;Z++)if(Math.hypot(X*2+1-cx,Z*2+1-cz)<=r)for(let d=0;d<8;d++)k.put(X*2+(d&1),Y*2+(d>>1&1),Z*2+(d>>2&1),MI)}   /* the reflecting ball, girt with gilt bands */
+  if(!mid&&!SK.includes('b'))for(let i=0;i<4;i++){const a=i/4*Math.PI*2;for(let y=19;y<=41;y++){const r=Math.sqrt(Math.max(0,144-(y-30)**2))+.6;k.put(Math.round(cx-.5+Math.cos(a)*r),y,Math.round(cz-.5+Math.sin(a)*r),G1)}}   /* its gilt cage */
+  /* the tiers, lowest and widest first */
+  const T1=54,T2=92,T3=124;tier(T1,80,112,12,0,-Math.PI/12);tier(T2,52,78,8,Math.PI/8);tier(T3,30,48,6,0);
+  /* the stem: baluster swells and collars, a cup at each tier */
+  const st=[[43,46,9,G2],[47,50,13,G1],[51,58,16,G2],[59,64,9,G1],[65,72,12,G1],[73,74,8,G2],[75,82,6,G1],[83,88,10,G2],[89,96,14,G1],[97,102,8,G1],[103,110,11,G1],[111,112,7,G2],[113,120,6,G1],[121,128,12,G2],[129,134,7,G1]];
+  if(!SK.includes('s'))for(const[a,b,r,c]of(mid?[[43,134,7,G1],[51,58,12,G1],[89,96,10,G1],[121,128,9,G1]]:st))for(let y=a;y<=b;y++)hd(k,cx,y,cz,r,c);
+  /* the crown: a ring of upright leaves and eight lamps, chains of gilt links up to the canopy */
+  const TC=136;hq(k,cx,TC,cz,20,G1,q,2,1.2);hd(k,cx,TC,cz,8,G2);
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=Math.round(cx-.5+Math.cos(a)*20),z=Math.round(cz-.5+Math.sin(a)*20);if(i%2){if(!mid)k.box(x,TC+2,z,x,TC+5,z,G1)}else lamp(x,TC+2,z)}
+  const TOP=TC+12+ROD;if(!SK.includes('h')&&!mid)for(let i=0;i<6;i++){const a=i/6*Math.PI*2;for(let y=TC+2;y<=TOP-2;y++){const t=(y-TC-2)/(TOP-TC-4),r=19-12*t;k.put(Math.round(cx-.5+Math.cos(a)*r),y,Math.round(cz-.5+Math.sin(a)*r),G2)}}   /* the chains */
+  for(let y=TC+1;y<=TOP-2;y++)hd(k,cx,y,cz,(y-TC)%6<2?4:3,G1);   /* the rod */
+  hd(k,cx,TOP-1,cz,9,G1);hd(k,cx,TOP,cz,11,G1);hd(k,cx,TOP+1,cz,12,G1);   /* the canopy at the rose */
   return k.V};
-def('chandelierSaloon',{label:'The great chandelier of the Saloon',room:'The Saloon',act:'light',hang:true},o=>{const V=SAL(o,2,false),M=SAL(o,8,true);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of V.values()){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2])}
-  for(const[key,v]of M)if(v[0]<x0||v[0]>x1||v[2]<z0||v[2]>z1)M.delete(key);   /* the middle tier's coarse hoops are kept inside the fine carving's box, so the swap between tiers does not move the outline (pinst_test) */
+def('chandelierSaloon',{label:'The great chandelier of the Saloon',room:'The Saloon',act:'light',hang:true},o=>{const V=SAL(o,false),M=SAL(o,true);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const v of V.values()){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2])}
+  for(const[key,v]of M)if(v[0]<x0||v[0]>x1||v[1]<y0||v[1]>y1||v[2]<z0||v[2]>z1)M.delete(key);   /* the middle tier kept inside the fine carving's box (pinst_test) */
   return{V,mid:M,unit:U,glow:true,anchor:'top',fineR:26}});   /* its near carving drawn to 26 blocks: from anywhere in the Saloon and on its gallery */
 })(PROPS);
 
