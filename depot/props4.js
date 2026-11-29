@@ -63,7 +63,7 @@ for(const name of Object.keys(PRO)){const p=PRO[name];
     def(name+suf,{label:LAB[name]+', '+lab,room:ROOMS[name],wall:p.wall,hang:p.hang,trim:name,piece},o=>corner(name,o,piece))}
 
 def('balustrade',{label:'Gallery balustrade, one bay (o.len cuts it)',room:'Saloon gallery, Grand Stair, terrace',tile:[16,0]},o=>{const k=kit(),c=o.c||C.oak,n=nOf(o.len,1.84),x0=-Math.floor(n/2),x1=x0+n-1;
-  k.box(x0,0,-1,x1,1,1,c);k.box(x0,10,-1,x1,11,1,c);k.box(x0,12,0,x1,12,0,C.oakL);for(let x=x0+1;x<=x1;x+=3){k.put(x,2,0,c);k.disc(x,3,0,1,c);k.put(x,4,0,c);k.put(x,5,0,c);k.disc(x,6,0,1,c);k.put(x,7,0,c);k.put(x,8,0,c);k.put(x,9,0,c)}
+  k.box(x0,0,-1,x1,1,1,c);k.box(x0,10,-1,x1,11,1,c);k.box(x0,12,0,x1,12,0,C.oakL);for(let x=x0+1;x<=x1;x+=3){k.box(x,2,-1,x,2,1,c);k.put(x,3,0,c);k.box(x,4,-1,x,5,1,c);for(let y=6;y<=9;y++)k.put(x,y,0,c)}   /* vx3-I (His Grace, 28 Nov: "fix every railing"): a baluster's swellings go into the depth, not along the run. Two square swellings a baluster, three voxels wide every three, touched their neighbours and read as two more rails that broke at every bay */
   return{V:k.V,size:[n*U,1.5,.35]}});
 def('balustradePost',{label:'Balustrade newel post (corners and ends of a balustrade run)',room:'Saloon gallery, Grand Stair, terrace'},o=>{const k=kit(),c=o.c||C.oak;k.box(-2,0,-2,2,13,2,c);k.box(-3,14,-3,3,14,3,C.oakL);k.box(-2,15,-2,2,15,2,c);k.put(0,16,0,C.oakL);
   for(const y of[3,10])k.box(-3,y,-3,3,y,3,C.oakL);return{V:k.V,size:[.8,1.95,.8]}});
