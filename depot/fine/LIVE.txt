@@ -1,1 +1,19 @@
 # The carving line's live pieces (WO-M4): one kind a line. A kind goes in only inside a gated part; tools/fine_sync.py embeds these (and the kit) into src/index.html.
+# v1.8.2, the Great Hall (WO-M5): the pieces that stand in it, and its new great lanterns, frames and poles. A kind is one carving house-wide, so where these stand in other rooms they change there too.
+antlers
+banner
+bisellium
+chairHall
+clockLong
+coatOfArms
+fauteuil
+hallBench
+lanternGreat
+pedestalTable
+portraitFrame
+sconce
+settee
+suitArmor
+tableDining
+tapestryPole
+torchere

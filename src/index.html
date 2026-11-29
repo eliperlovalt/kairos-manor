@@ -4413,6 +4413,617 @@ def('chandelierSaloon',{label:'The great chandelier of the Saloon',room:'The Sal
   for(const[key,v]of M)if(v[0]<x0||v[0]>x1||v[1]<y0||v[1]>y1||v[2]<z0||v[2]>z1)M.delete(key);   /* the middle tier kept inside the fine carving's box (pinst_test) */
   return{V,mid:M,unit:U,glow:true,anchor:'top',fineR:26}});   /* its near carving drawn to 26 blocks: from anywhere in the Saloon and on its gallery */
 })(PROPS);
+/* <fine-pieces> */
+/* ---------------- the fine parts kit (WO-M4, 29 Nov): parts lifted from the grand piano, the State Bed and the Saloon chandelier, for every piece of the carving line ----------------
+   Every piece in depot/fine/<kind>.js is carved on the fine grid (P.PU2, .0575 a cell, the figures' grain) and assembled from these parts, so the house looks made by one hand.
+   Read as P.fk inside a piece: (function(P){const{def,kit,colors:C,fk:F}=P; def('<kind>', ...)})(PROPS);
+   Coordinates are fine cells: y up from the floor, front faces +z. A centre given as cx=.5 sits on a cell's middle. Parts never touch src/index.html; fine_sync.py embeds them. */
+(function(P){
+const hx=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]},xh=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const F={U:P.PU2,
+  /* colour: a tone lighter or darker, for a bead, a shadowed fold or a sunk panel */
+  lite:(h,f)=>xh(hx(h).map(v=>v+(255-v)*f)),dark:(h,f)=>xh(hx(h).map(v=>v*(1-f))),
+  /* the old piece's info, to keep its label, room, act and size: def(kind,F.info(kind),...) */
+  info:n=>Object.assign({},P.info[n]||{}),
+  /* a flat disc of radius r at height y */
+  disc:(k,cx,y,cz,r,c,p)=>{for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++)if(Math.hypot(x-cx,z-cz)<=r+.01)k.put(x,y,z,c,p)},
+  /* a ring (a hoop seen from above) of radius r and width w */
+  ring:(k,cx,y,cz,r,c,w,p)=>{w=w||1.3;for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++){const d=Math.hypot(x-cx,z-cz);if(d<=r+.01&&d>r-w)k.put(x,y,z,c,p)}},
+  /* a wide hoop drawn in q-cell steps (2 near, 4 to 8 for a middle tier): the same circle with a half or less of the stair-steps; a 6-block hoop costs about 1,200 triangles at q=2 */
+  hoop:(k,cx,y,cz,r,c,q,th)=>{q=q||2;th=th||2;for(let X=Math.floor((cx-r-q)/q);X<=Math.ceil((cx+r+q)/q);X++)for(let Z=Math.floor((cz-r-q)/q);Z<=Math.ceil((cz+r+q)/q);Z++){const d=Math.hypot(X*q+q/2-cx,Z*q+q/2-cz);if(Math.abs(d-r)<=q*.62)for(let x=X*q;x<X*q+q;x++)for(let z=Z*q;z<Z*q+q;z++)for(let t=0;t<th;t++)k.put(x,y+t,z,c)}},
+  /* a ball (a knob, an orb, a glass drop); fn(x,y,z) may colour it */
+  ball:(k,cx,cy,cz,r,c)=>{for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let y=Math.floor(cy-r);y<=Math.ceil(cy+r);y++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++)if(Math.hypot(x-cx,y-cy,z-cz)<=r+.01)k.put(x,y,z,typeof c==='function'?c(x,y,z):c)},
+  /* a turned post on the lathe: prof is rows [y0,y1,radius,colour?]; the piano's legs, the bed's posts, a baluster, a candlestick */
+  turn:(k,cx,cz,prof,c,p)=>{for(const[y0,y1,r,cc]of prof)for(let y=y0;y<=y1;y++)F.disc(k,cx,y,cz,r,cc||c,p)},
+  /* a fluted shaft: a turned column with vertical flutes cut in a second tone (the State Bed's posts) */
+  flute:(k,cx,cz,y0,y1,r,c,c2)=>{for(let y=y0;y<=y1;y++)for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++){const d=Math.hypot(x-cx,z-cz);if(d>r+.01)continue;const a=Math.atan2(z-cz,x-cx);k.put(x,y,z,d>r-.9&&Math.floor((a+Math.PI)/(Math.PI/4))%2?c2:c)}},
+  /* the lean cabriole (WO-M5): the same S in four straight boxes (a knee swelling out toward (dx,dz), a shank, an ankle drawn in, a pad foot), about 55 triangles
+     a leg against about 100 for F.cabriole: use it on pieces capped at 600 to 900 */
+  cabrioleLean:(k,x,z,h,dx,dz,c,w)=>{w=w||2;const a=Math.round(h*.68),b=Math.round(h*.3);k.box(x,a,z,x+w-1,h-1,z+w-1,c);k.box(x+dx,b+1,z+dz,x+dx+w-1,a-1,z+dz+w-1,c);k.box(x,2,z,x+w-1,b,z+w-1,c);k.box(x-(dx<0?1:0),0,z-(dz<0?1:0),x+w-(dx<0?1:0),1,z+w-(dz<0?1:0),c)},
+  /* a cabriole leg (Queen Anne, Georgian): w cells square, h tall, the knee swelling out toward (dx,dz) and the ankle drawn in, on a pad foot */
+  cabriole:(k,x,z,h,dx,dz,c,w)=>{w=w||2;for(let y=0;y<h;y++){const t=y/(h-1),o=Math.round(Math.sin(t*Math.PI*1.1-.2)*1.6),ww=y<2?w+1:t>.75?w+1:w;for(let a=0;a<ww;a++)for(let b=0;b<ww;b++)k.put(x+a+dx*o-(y<2?(dx>0?0:dx<0?1:0):0),y,z+b+dz*o-(y<2?(dz>0?0:dz<0?1:0):0),c)}},
+  /* a sabre leg (Regency): a slender leg sweeping out at the foot toward (dx,dz) */
+  sabre:(k,x,z,h,dx,dz,c,w)=>{w=w||2;for(let y=0;y<h;y++){const o=Math.round(Math.pow(1-y/h,2)*3);for(let a=0;a<w;a++)for(let b=0;b<w;b++)k.put(x+a+dx*o,y,z+b+dz*o,c)}},
+  /* a brass castor under a leg (two stepped discs, about 46 triangles); F.castorLean is one 2x2x2 block, 10 */
+  castorLean:(k,x,z,c)=>k.box(x,0,z,x+1,1,z+1,c||'#b8913a'),
+  castor:(k,cx,cz,c)=>{F.disc(k,cx,0,cz,1.2,c||'#b8913a');F.disc(k,cx,1,cz,1.6,c||'#b8913a')},
+  /* a scrolled arm (sofa, armchair): along z from z0 to z1 at x, rising from y0 to the top y1, the front rolled outward toward sx (-1 or 1) */
+  scrollArm:(k,x,z0,z1,y0,y1,sx,c,c2)=>{for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)k.put(x,y,z,c);for(let z=z0;z<=z1;z++){k.put(x+sx,y1,z,c);k.put(x+sx,y1-1,z,c2||c)}for(let y=y0;y<=y1;y++)k.put(x+sx,y,z1,c2||c);k.put(x+2*sx,y1-1,z1,c2||c)},
+  /* a moulding round a rectangle by profile: rows [dy, outset, colour] from y up (a cornice, a plinth, a table's edge) */
+  moulding:(k,x0,x1,z0,z1,y,prof)=>{for(const[dy,o,c]of prof){for(let x=x0-o;x<=x1+o;x++){k.put(x,y+dy,z0-o,c);k.put(x,y+dy,z1+o,c)}for(let z=z0-o;z<=z1+o;z++){k.put(x0-o,y+dy,z,c);k.put(x1+o,y+dy,z,c)}}},
+  /* a raised panel on a face: axis 'z' is a face at fixed z spanning x a0..a1, 'x' a face at fixed x spanning z; a frame in c2 round a field in c */
+  panel:(k,axis,fixed,a0,a1,y0,y1,c,c2)=>{for(let a=a0;a<=a1;a++)for(let y=y0;y<=y1;y++){const edge=a===a0||a===a1||y===y0||y===y1;const cc=edge?c2:c;if(axis==='z')k.put(a,y,fixed,cc);else k.put(fixed,y,a,cc)}},
+  /* a drawer front with a brass handle in the middle (axis and fixed as panel) */
+  drawer:(k,axis,fixed,a0,a1,y0,y1,c,c2,h)=>{F.panel(k,axis,fixed,a0,a1,y0,y1,c,c2);const m=Math.round((a0+a1)/2),ym=Math.round((y0+y1)/2),o=axis==='z'?(fixed>0?1:-1):(fixed>0?1:-1);for(const d of[-1,0,1]){if(axis==='z')k.put(m+d,ym,fixed+o,h||'#b8913a');else k.put(fixed+o,ym,m+d,h||'#b8913a')}},
+  /* an urn finial on a post top at y (the State Bed's) */
+  finial:(k,cx,y,cz,c,c2)=>F.turn(k,cx,cz,[[y,y,1.5,c],[y+1,y+2,1.1,c2],[y+3,y+4,1.5,c],[y+5,y+5,.6,c2]]),
+  /* a fringe of tassels along x (or z if alongZ) at height y: every other cell hangs a cell lower */
+  fringe:(k,a0,a1,fixed,y,c,alongZ)=>{for(let a=a0;a<=a1;a++){if(alongZ){k.put(fixed,y,a,c);if(a%2===0)k.put(fixed,y-1,a,c)}else{k.put(a,y,fixed,c);if(a%2===0)k.put(a,y-1,fixed,c)}}},
+  /* drapery in folds on a plane (axis 'z' at fixed z across x, 'x' at fixed x across z), from y0 to y1: one colour a fold, period cells wide (6 to 8 keeps it light; 4 is closer, dearer) */
+  folds:(k,axis,fixed,a0,a1,y0,y1,c,period,deep)=>{period=period||8;const d=deep||F.dark(c,.15);for(let a=a0;a<=a1;a++)for(let y=y0;y<=y1;y++){const cc=((a+400)%period)<period/2?c:d;if(axis==='z')k.put(a,y,fixed,cc);else k.put(fixed,y,a,cc)}},
+  /* buttoned upholstery on a horizontal field: a button every step cells in a darker tone (on a seat: p 'seat') */
+  buttoned:(k,x0,x1,z0,z1,y,c,step,p)=>{step=step||4;const b=F.dark(c,.35);for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++)k.put(x,y,z,(x-x0)%step===step>>1&&(z-z0)%step===step>>1&&x>x0&&x<x1&&z>z0&&z<z1?b:c,p)},
+  /* buttoned upholstery on a vertical face (a chair back): axis and fixed as panel */
+  buttonedV:(k,axis,fixed,a0,a1,y0,y1,c,step)=>{step=step||4;const b=F.dark(c,.35);for(let a=a0;a<=a1;a++)for(let y=y0;y<=y1;y++){const cc=(a-a0)%step===step>>1&&(y-y0)%step===step>>1&&a>a0&&a<a1&&y>y0&&y<y1?b:c;if(axis==='z')k.put(a,y,fixed,cc);else k.put(fixed,y,a,cc)}},
+  /* a cushion: a box with its top edges piped in a second tone */
+  cushion:(k,x0,y0,z0,x1,y1,z1,c,pipe,p)=>{k.box(x0,y0,z0,x1,y1,z1,c,p);if(pipe){for(let x=x0;x<=x1;x++){k.put(x,y1,z0,pipe,p);k.put(x,y1,z1,pipe,p)}for(let z=z0;z<=z1;z++){k.put(x0,y1,z,pipe,p);k.put(x1,y1,z,pipe,p)}}},
+  /* a candle-lamp: a drip pan, a candle and its flame (the 'flame' part lights at dusk with the house's chandeliers), and a glass drop under the pan */
+  lamp:(k,x,y,z,o)=>{o=o||{};const pan=o.pan||'#9c7a1c',cn=o.candle||'#f3ead2';if(o.pan!==false)F.disc(k,x+.5,y,z+.5,o.r||2.2,pan);k.box(x,y+1,z,x,y+(o.h||5),z,cn);k.box(x,y+(o.h||5)+1,z,x,y+(o.h||5)+2,z,P.colors.flame,'flame');if(o.drop)k.box(x,y-4,z,x,y-1,z,o.drop)},
+  /* a chain or a rod hanging from y1 down to y0, a knop every step cells */
+  rod:(k,cx,cz,y0,y1,c,c2,r,step)=>{r=r||2;step=step||0;for(let y=y0;y<=y1;y++){const kn=step&&(y-y0)%step<2;F.disc(k,cx,y,cz,kn?r+1:r,kn&&c2?c2:c)}},
+  chain:(k,x,z,y0,y1,c)=>{for(let y=y0;y<=y1;y++){if((y-y0)%3===2)continue;k.put(x,y,z,c);if((y-y0)%6<3)k.put(x+1,y,z,c);else k.put(x,y,z+1,c)}},
+  /* keep a middle carving inside the near carving's box (the rule pinst_test holds every recarved kind to): call on r.mid before returning */
+  clipTo:(M,V)=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const v of V.values()){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2])}for(const[key,v]of M)if(v[0]<x0||v[0]>x1||v[1]<y0||v[1]>y1||v[2]<z0||v[2]>z1)M.delete(key);return M}
+};
+P.fk=F;
+})(PROPS);
+/* antlers: a royal twelve-pointer's antlers on a carved oak heater shield: moulded edge, dark field, brass date plate, skull plate, beams curving out and back, brow, bez and trez tines, a crown of points; fine grid, old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('antlers',F.info('antlers'),o=>{const k=kit(),A='#d8c9a0',T='#8a6f45',W=C.oak,D='#5b3a22',FD=F.dark('#5b3a22',.15),B=C.brass;
+  const m=(x,y,z,c)=>{k.put(x,y,z,c);k.put(1-x,y,z,c)};
+  const mb=(x0,y0,z0,x1,y1,z1,c)=>{k.box(x0,y0,z0,x1,y1,z1,c);k.box(1-x1,y0,z0,1-x0,y1,z1,c)};
+  /* the shield: half-width by row (right half), pointed below; dark field, moulded edge */
+  const hw=y=>y<=3?4:y<=8?7:9;
+  const E=F.lite(W,.12);
+  for(let y=0;y<=21;y++){const h=hw(y);for(let x=1;x<=h;x++){const edge=x===h||y===0||y===21;m(x,y,0,edge?E:D);if(x===h&&y>=4)m(x,y,1,E)}}
+
+  /* the brass plate for the date of the stalk */
+  mb(1,3,1,3,5,1,B);
+  /* the skull plate: forehead, brow ridge and nose tapering down */
+  mb(1,13,1,4,20,3,'#e8dcc0');mb(1,9,1,2,12,2,'#e8dcc0');
+  /* the beams: 2 thick, out and up, curving back then in; runs of straight steps */
+  const run=(x0,y0,z,x1,y1)=>{ /* a 2x2 beam segment from (x0,y0) to (x1,y1) as stepped boxes */
+    const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));
+    let px=x0,py=y0;for(let i=1;i<=n;i++){const x=Math.round(x0+(x1-x0)*i/n),y=Math.round(y0+(y1-y0)*i/n);
+      if(x!==px||i===n){mb(Math.min(px,x),Math.min(py,y),z,Math.max(px,x)+1,Math.max(py,y)+1,z,A);px=x;py=y}}};
+  const beam=[[4,19,3],[11,22,3],[17,26,3],[19,31,3]];
+  for(let i=1;i<beam.length;i++)run(beam[i-1][0],beam[i-1][1],beam[i][2],beam[i][0],beam[i][1]);
+  const tine=(x,y,z,dx,len,dz,w)=>{w=w||1;for(let i=0;i<len;i++){const xx=x+Math.round(dx*i/len),zz=z+Math.round(dz*i/len);mb(xx,y+i,zz,xx+w-1,y+i,zz,i>=len-1?T:A)}};
+  /* brow, bez and trez tines forward and up off the beam */
+  mb(5,20,3,6,23,5,A);
+  mb(10,22,4,10,27,5,A);mb(10,28,5,10,28,5,T);
+  mb(14,25,4,14,31,5,A);mb(14,32,5,14,32,5,T);
+  /* surroyal outward at the bend */
+  mb(18,27,3,21,28,3,A);mb(21,29,3,21,29,3,T);
+  /* the crown: points at the top */
+  mb(18,32,3,18,33,4,A);mb(19,32,4,19,33,4,A);mb(20,31,3,20,32,3,T);
+  /* the middle tier: a plainer shield, skull, beams and three tines */
+  const M=kit(),n2=(x,y,z,c)=>{M.put(x,y,z,c);M.put(1-x,y,z,c)};
+  for(let y=0;y<=21;y++){const h=hw(y);for(let x=1;x<=h;x++)n2(x,y,0,(x===h||y===0||y===21)?E:D)}
+  for(let y=9;y<=20;y++)for(let x=1;x<=(y>12?4:2);x++)n2(x,y,1,'#e8dcc0');
+  for(let x=1;x<=3;x++)n2(x,4,1,B);
+  for(const[x0,y0,x1,y1]of[[4,19,11,21],[11,21,17,25],[17,25,19,30]])for(let x=x0;x<=x1;x++){const y=Math.round(y0+(y1-y0)*(x-x0)/(x1-x0));for(let dy=0;dy<2;dy++)n2(x,y+dy,3,A)}
+  for(const[x,y0,y1]of[[5,20,24],[10,22,28],[14,25,32]])for(let y=y0;y<=y1;y++)n2(x,y,4,y===y1?T:A);
+  for(let x=18;x<=21;x++)n2(x,28,3,A);n2(21,29,3,T);n2(19,33,3,A);n2(19,32,3,A);n2(19,31,3,A);
+  return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,size:[2.4,1.9,.3],anchor:'wall'}});
+})(PROPS);
+/* banner: a heraldic house banner on a gilt crossbar with ball finials and tasselled cords, three broad folds, a swallowtail hem with gold fringe, and a gold-edged shield bearing a chevron; coloured by the house */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+const hc=(o,i,d)=>o.house&&P.houses&&P.houses[o.house]?P.houses[o.house][i]:d;
+def('banner',F.info('banner'),o=>{const k=kit(),c=hc(o,0,C.damask),d=hc(o,1,C.damaskD||'#5c1520'),G='#d4af37',G2='#c9a227',BR='#b8913a',deep=F.dark(c,.28),Z=2;
+  /* the bracket and the crossbar */
+  k.box(-1,58,0,2,65,0,BR);k.box(0,60,1,1,62,1,BR);
+  k.box(-13,61,2,14,61,3,G);
+  for(const cx of[-14.5,15.5])F.ball(k,cx,61,2,1.5,G2);
+  /* cords with a tassel each */
+  for(const x of[-15,16]){k.box(x,53,3,x,59,3,BR);k.box(x-1,49,3,x+1,52,3,G);k.box(x,52,3,x,52,3,BR)}
+  /* the cloth: three broad folds, then a swallowtail */
+  const bot=x=>{const a=x<=0?Math.abs(x+4.5):Math.abs(x-5.5);return 12+Math.round(a*1.4)};
+  for(let x=-10;x<=11;x++){const col=((x+400)%8)<4?c:deep,b=Math.max(12,bot(x));
+    for(let y=b;y<=60;y++)k.put(x,y,Z,col,'face');
+    if(x%2===0)k.put(x,b-1,Z,G,'face');}
+  /* the shield: gold edge, field in the second colour, a gold chevron */
+  const inside=(x,y)=>{if(y>52||y<32)return false;const hw=y>=42?5.6:.6+(y-32)*.5;return Math.abs(x-.5)<=hw};
+  for(let x=-7;x<=8;x++)for(let y=31;y<=53;y++){if(!inside(x,y))continue;
+    const edge=!inside(x-1,y)||!inside(x+1,y)||!inside(x,y-1)||!inside(x,y+1);
+    let col=edge?G:d;
+    if(!edge){const ay=47-Math.floor(Math.abs(x-.5));if(y>=ay-2&&y<=ay)col=G2}
+    k.put(x,y,3,col,'face')}
+  return{V:k.V,unit:F.U,size:[1.7,4,.2],anchor:'wall'}});
+})(PROPS);
+/* bisellium, Kairos's chair: refined on the fine grid in its old outline (MOVEABLES, 28 Nov; the stills His Grace saw) */
+(function(P){const{def,kit,colors:C,fk:F}=P;const HI=F.info,HU2=F.U;
+
+/* Kairos's chair, the Bisellium: the old carving cell for cell (so its outline is the old one exactly), then the finer work cut into it: the marble dais with a moulded edge and a groove,
+   the damask step with gold piping, the gilt base with sunk panels and paw feet, the seat cushion piped and buttoned, scrolled arm ends, the back framed with a gold bead and a gilt
+   cartouche on the damask, the cresting picked out in gold and gilt; nothing added beyond the old cells */
+const OLD=P.build('bisellium',{}).V;
+def('bisellium',HI('bisellium'),o=>{const k=kit(),M=C.marble,MV=C.marbleV,D=C.damask,DD=C.damaskD,G1=C.gilt,G2=C.giltD,AU=C.gold;
+  for(const v of OLD.values())for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)k.put(v[0]*2+a,v[1]*2+b,v[2]*2+c,v[3],v[4]);
+  const has=(x,y,z)=>k.V.has(x+','+y+','+z),col=(x,y,z)=>{const v=k.V.get(x+','+y+','+z);return v?v[3]:null},re=(x,y,z,c)=>{const v=k.V.get(x+','+y+','+z);if(v)v[3]=c};
+  for(let x=-24;x<=25;x++)for(const z of[-18,19]){re(x,5,z,MV);re(x,2,z,MV)}for(let z=-18;z<=19;z++)for(const x of[-24,25]){re(x,5,z,MV);re(x,2,z,MV)}   /* the dais: a moulded edge and a groove */
+  for(let x=-22;x<=23;x++)for(const z of[-16,17])re(x,7,z,AU);for(let z=-16;z<=17;z++)for(const x of[-22,23])re(x,7,z,AU);   /* gold piping on the damask step */
+  for(const z of[-12,13])for(let x=-16;x<=17;x++)for(let y=10;y<=17;y++){const inner=x>-15&&x<16&&y>10&&y<17;re(x,y,z,inner?((x+y)%7===0?AU:G2):G1)}   /* the base's sunk panels with a gold flower */
+  for(const x of[-18,19])for(const z of[-12,13])for(let y=8;y<=9;y++){re(x,y,z,AU)}   /* paw feet */
+  for(let x=-16;x<=17;x++)for(const z of[-10,13]){re(x,20,z,AU)}for(let z=-10;z<=13;z++)for(const x of[-16,17])re(x,23,z,AU);   /* the seat cushion piped */
+  for(let x=-12;x<=12;x+=6)for(let z=-6;z<=10;z+=6)re(x,23,z,AU);   /* buttoned */
+  for(const x of[-18,19]){for(let z=-12;z<=13;z++)re(x,31,z,G2);for(let y=20;y<=33;y++)re(x,y,13,y>=30?AU:G1)}   /* the arms: a moulded top and scrolled fronts */
+  for(let x=-14;x<=15;x++)for(const y of[24,57])re(x,y,-11,AU);for(let y=24;y<=57;y++)for(const x of[-14,15])re(x,y,-11,AU);   /* a gold bead round the damask of the back */
+  for(let y=34;y<=50;y++)for(let x=-6;x<=7;x++){const dx=(x-.5)/7,dy=(y-42)/8.5;if(dx*dx+dy*dy<=1)re(x,y,-11,dx*dx+dy*dy>.7?AU:(dx*dx+dy*dy<.12?G1:DD))}   /* the cartouche */
+  for(let x=-14;x<=15;x++)for(let y=60;y<=63;y++)for(const z of[-14,-13])if(col(x,y,z))re(x,y,z,(x+40)%4<2?AU:G1);   /* the cresting picked out in gold and gilt, in its old cells */
+  return{V:k.V,unit:HU2,size:[2.9,4.1,2.2]}});
+})(PROPS);
+/* chairHall: the carved hall chair, a tall Jacobean-revival chair in dark oak: pierced cresting, finialled uprights, a gilt-on-crimson heraldic back panel, a squab seat, ringed front legs, an H-stretcher; old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('chairHall',F.info('chairHall'),o=>{const k=kit(),W=o.c||C.oak,L=F.lite(W,.2),D=F.dark(W,.25),R='#5b2a1a',G=C.gilt;
+  /* front legs, turned with rings; back legs square, rising into the uprights */
+  for(const cx of[-4.5,5.5])F.turn(k,cx,5.5,[[0,1,1.5],[2,4,1.1],[5,5,1.5,L],[6,10,1.1],[11,12,1.5,L],[13,16,1.5]],W);
+  for(const[x0,x1]of[[-6,-4],[5,7]])k.box(x0,0,-6,x1,51,-4,W);
+  /* the H-stretcher, two cells thick */
+  for(const[x0,x1]of[[-5,-4],[5,6]])k.box(x0,5,-4,x1,6,5,D);
+  k.box(-4,5,0,5,6,1,D);
+  /* seat frame and squab */
+  k.box(-6,14,-6,7,16,7,W);
+  F.cushion(k,-5,17,-3,6,19,6,R,G,'seat');
+  /* the back: lower rail, panel, upper rail */
+  k.box(-3,20,-6,4,22,-4,W);
+  k.box(-3,23,-5,4,42,-4,W);
+  F.panel(k,'z',-3,-3,4,23,42,R,G);
+  for(let y=29;y<=36;y++){k.put(0,y,-3,G);k.put(1,y,-3,G)}for(let x=-2;x<=3;x++){k.put(x,33,-3,G);k.put(x,32,-3,G)}
+  k.box(-3,43,-6,4,45,-4,L);
+  /* pierced cresting and the top rail */
+  for(const x of[-3,0,3])k.box(x,46,-6,x+1,49,-4,W);
+  k.box(-6,50,-6,7,51,-4,L);
+  k.box(0,52,-6,1,55,-4,L);k.box(-1,52,-6,2,52,-4,L);
+  /* finials on the uprights */
+  for(const cx of[-5,6])F.finial(k,cx,52,-5,W,L);
+  return{V:k.V,unit:F.U,size:[0.8,3.3,0.8]}});
+})(PROPS);
+/* clockLong: a Georgian mahogany longcase clock, carved on the fine grid (MOVEABLES, 29 Nov): bracket feet, a panelled plinth, a long trunk with a lancet door and a glass lenticle over the brass bob, a hood with turned pillars, a painted arched dial with a moon-phase arch and a broken-arch swan-neck pediment with three brass finials; the 'door' and 'face' parts kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('clockLong',F.info('clockLong'),o=>{const k=kit(),M=o.c||C.mah,ML=F.lite(M,.2),MD=F.dark(M,.18),BR='#b8913a',GI='#c9a227',BK='#1a1410',GL='#bfd8e8',CR='#e9dfc4';
+  const mir=x=>1-x;
+  const sb=(x0,y0,z0,x1,y1,z1,c,p)=>{k.box(x0,y0,z0,x1,y1,z1,c,p);k.box(mir(x1),y0,z0,mir(x0),y1,z1,c,p)};
+  /* bracket feet, skirt, plinth with a raised panel, moulded cap */
+  sb(7,0,7,10,2,9,M);sb(7,0,-5,10,2,-3,M);sb(7,3,-5,10,3,9,M);sb(6,1,8,6,2,9,M);
+  k.box(-9,3,-5,10,4,9,M);k.box(-8,5,-3,9,11,7,M);F.panel(k,'z',8,-5,6,5,10,MD,ML);k.box(-8,5,8,9,5,8,M);
+  k.box(-9,12,-5,10,12,9,ML);k.box(-8,13,-4,9,13,8,M);
+  /* the trunk, reeded quarter columns, and the lancet door */
+  k.box(-5,14,-2,6,44,6,M);for(const x of[-5,6])k.box(x,15,7,x,44,7,ML);
+  const dIn=(x,y,e)=>y<=38?(x>=-4-e&&x<=5+e&&y>=15-e):Math.hypot(x-.5,y-38)<=4.6+e;
+  for(let x=-6;x<=7;x++)for(let y=14;y<=44;y++){if(dIn(x,y,1)&&!dIn(x,y,0))k.put(x,y,7,ML,'door');else if(dIn(x,y,0))k.put(x,y,7,MD,'door')}
+  F.disc(k,.5,30,7,3.2,BR,'door');F.disc(k,.5,30,7,2.3,GL,'door');F.disc(k,.5,28.5,7,1.4,BR,'door');   /* lenticle and the bob behind it */
+  k.put(4,26,8,BR);k.put(4,25,8,BR);
+  /* waist and hood base */
+  k.box(-6,45,-3,7,45,7,ML);k.box(-7,46,-4,8,46,8,ML);
+  /* hood, turned pillars, arched dial door */
+  k.box(-7,47,-3,8,64,7,M);
+  for(const cx of[7.5,-6.5]){F.turn(k,cx,7.5,[[48,49,1.4,BR],[50,60,1.1,ML],[61,62,1.4,BR]],ML);k.box(Math.floor(cx),55,7,Math.floor(cx)+1,55,8,BR)}
+  const dl=(x,y,e)=>y<=58?(x>=-5-e&&x<=6+e&&y>=49-e):Math.hypot(x-.5,y-58)<=5.6+e;
+  for(let x=-7;x<=8;x++)for(let y=47;y<=65;y++){if(dl(x,y,1)&&!dl(x,y,0))k.put(x,y,8,ML,'face')}
+  const cx0=.5,cy0=53.5;
+  for(let x=-5;x<=6;x++)for(let y=49;y<=63;y++){if(!dl(x,y,0))continue;let c=CR;const d=Math.hypot(x-cx0,y-cy0);if(y<=58&&d>5.6)c=GI;k.put(x,y,8,c,'face')}
+  /* moon-phase arch */
+  for(let x=-3;x<=4;x++)for(let y=58;y<=64;y++){const d=Math.hypot(x-.5,y-60.5);if(dl(x,y,0)&&d<=3.6&&d>2.6)k.put(x,y,8,BK,'face');else if(dl(x,y,0)&&d<=1.6)k.put(x,y,8,GI,'face')}
+  /* numerals as a ring of ticks, the four quarters doubled, and the hands */
+  for(let h=0;h<12;h++){const a=h*Math.PI/6,r=3.9,x=Math.round(cx0+Math.sin(a)*r-.5),y=Math.round(cy0+Math.cos(a)*r-.5);k.put(x,y,9,BK,'face');if(h%3===0){k.put(x+(h%6?0:0),y+(h===0?-1:h===6?1:0),9,BK,'face');if(h===3||h===9)k.put(h===3?x-1:x+1,y,9,BK,'face')}}
+  for(let i=0;i<=3;i++)k.put(0+i,53+i,9,BK,'face');for(let i=0;i<=2;i++)k.put(0-i,53+Math.round(i*.6),9,BK,'face');
+  k.put(0,53,9,GI,'face');
+  /* cornice and the broken-arch swan-neck pediment */
+  k.box(-8,65,-5,9,65,8,ML);k.box(-8,66,-5,9,66,8,M);
+  for(let x=3;x<=9;x++){const t=(9-x)/6,top=67+Math.round(3.2*Math.pow(t,1.4));for(const X of[x,mir(x)])for(let y=67;y<=top;y++)for(let z=3;z<=7;z++)k.put(X,y,z,y===top&&z===7?ML:M)}
+  k.box(-2,67,3,3,69,7,M);k.box(-2,70,4,3,70,7,ML);
+  /* three brass ball-and-spire finials */
+  const fin=(cx,cz,y,h)=>{F.turn(k,cx,cz,[[y,y,1.1,M],[y+1,y+2,1.6,BR],[y+3,y+3,1.1,BR]]);k.box(Math.floor(cx),y+4,Math.floor(cz),Math.floor(cx),y+h,Math.floor(cz),GI)};
+  fin(.5,5.5,71,4);fin(8.5,5.5,68,4);fin(-7.5,5.5,68,4);
+  return{V:k.V,unit:F.U,size:[1.2,4.3,.8]}});
+})(PROPS);
+/* coatOfArms: a carved and painted heraldic achievement: heater shield (gold edge, gold chevron, three cream roundels) in the house colours, a barred steel helm on a wreath with a crest, broad mantling scrolls either side, a gilt lion and a stag as supporters, and a cream motto scroll beneath */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+const hc=(o,i,d)=>o.house&&P.houses&&P.houses[o.house]?P.houses[o.house][i]:d;
+def('coatOfArms',F.info('coatOfArms'),o=>{const k=kit(),c=hc(o,0,C.damask),d=F.dark(c,.3),G='#c9a227',G2='#d4af37',CR='#f4f1ea',ST='#8d949d',STD='#4b5058',INK='#3a2a1e';
+  const b=(x0,y0,z0,x1,y1,z1,col,p)=>{k.box(x0,y0,z0,x1,y1,z1,col,p);k.box(1-x1,y0,z0,1-x0,y1,z1,col,p)};
+  /* motto scroll: cream ribbon with curled tails and a few dark strokes */
+  k.box(-15,0,2,16,4,2,CR);k.box(-15,0,1,16,0,1,F.dark(CR,.25));
+  b(-20,2,1,-16,6,1,F.dark(CR,.12));b(-20,0,0,-16,0,0,F.dark(CR,.3));b(-18,1,1,-16,1,1,CR);b(-20,3,2,-17,6,2,CR);
+  for(const[x0,x1,h]of[[-11,-10,2],[-8,-6,1],[-4,-3,2],[-1,0,1],[2,3,2],[5,7,1],[9,10,2],[12,13,1]])k.box(x0,2-(h>1?1:0),3,x1,3,3,INK);
+  /* shield */
+  const hw=y=>y>=15?9.5:2+(y-8)*1.2,ins=(x,y)=>y>=8&&y<=26&&Math.abs(x-.5)<=hw(y);
+  for(let x=-10;x<=11;x++)for(let y=8;y<=26;y++){if(!ins(x,y))continue;
+    const edge=!ins(x-1,y)||!ins(x+1,y)||!ins(x,y-1)||!ins(x,y+1);
+    k.put(x,y,1,edge?G2:c,'face');k.put(x,y,2,edge?G2:c,'face');
+    if(!edge){const a=Math.abs(x-.5),cy=22-Math.round(a*.9);if(y>=cy-2&&y<=cy&&a<=8)k.put(x,y,3,G2,'face')}}
+  for(const[x,y]of[[-6,23],[6,23],[0,12]])k.box(x,y,3,x+1,y+1,3,CR,'face');
+  /* helm: steel with a dark vision slit, vertical bars, a gorget */
+  k.box(-5,27,2,6,28,3,STD);k.box(-4,29,2,5,35,3,ST);k.box(-3,36,2,4,36,3,ST);
+  k.box(-3,31,3,4,32,3,STD);for(const x of[-2,0,2,4])k.box(x,29,3,x,35,3,F.lite(ST,.3));
+  k.box(-5,33,2,-5,35,2,STD);k.box(6,33,2,6,35,2,STD);
+  /* wreath and crest */
+  for(let x=-5;x<=6;x++)k.box(x,37,2,x,38,3,x%4<2?c:CR);
+  k.box(-2,39,3,3,40,3,G2);k.box(-1,41,3,2,41,3,G2);k.box(3,40,3,4,41,3,G);k.box(-3,39,3,-3,40,3,G);
+  /* mantling: broad scrolled cloth in the house colours, gold-lined */
+  for(let x=6;x<=18;x++){const t=(x-6)/12,yc=33+Math.round(5*Math.sin(t*Math.PI*.85)),yl=yc-3-Math.round(t*5);
+    for(const X of[x,1-x]){k.box(X,yl,2,X,yc,2,x%6<3?c:d);k.put(X,yl,2,G);k.put(X,yc,2,G)}}
+  b(17,28,2,18,31,2,c);b(18,25,2,19,29,2,d);b(19,25,2,19,25,2,G);
+  b(6,36,2,10,38,2,d);
+  /* supporters: a gilt lion on the left, a stag on the right */
+  k.box(-19,11,0,-13,19,0,G);k.box(-20,7,0,-17,14,0,G);k.box(-15,6,0,-13,12,0,G);k.box(-12,13,0,-11,20,0,G);
+  k.box(-17,20,0,-12,25,0,F.dark(G,.15));k.box(-12,21,0,-10,23,0,G);k.box(-16,18,0,-13,19,0,F.dark(G,.3));
+  k.box(-21+1,18,0,-20,22,0,G);
+  k.box(14,10,0,20,18,0,'#a8793a');k.box(14,2,0,15,9,0,'#a8793a');k.box(19,2,0,20,9,0,'#a8793a');
+  k.box(12,17,0,14,24,0,'#a8793a');k.box(11,24,0,13,26,0,'#a8793a');
+  k.box(13,27,0,13,29,0,CR);k.box(15,26,0,15,29,0,CR);k.box(11,29,0,17,29,0,CR);k.box(16,28,0,17,31,0,CR);
+  return{V:k.V,unit:F.U,size:[2.2,2.4,.2],anchor:'wall'}});
+})(PROPS);
+/* fauteuil: the gilt Louis XVI armchair, carved fine: oval medallion back in a gilt moulding with a ribbon cresting, padded arms on curved open supports, bowed carved seat rail, fluted tapering legs on toupie feet; old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('fauteuil',F.info('fauteuil'),o=>{const build=(k,pl)=>{const S=o.c||'#9fb3bf',S2=pl?S:F.lite(S,.12),G=C.gilt,GD=pl?G:F.dark(G,.3),GL=pl?G:F.lite(G,.22);
+  const m=x=>1-x;                                   /* mirror about the centre line x=.5 */
+  const both=(f)=>{f(1);f(-1)};
+  const X=(x,s)=>s>0?x:m(x);
+  const bx=(x0,y0,z0,x1,y1,z1,c,p)=>both(s=>{const a=X(x0,s),b=X(x1,s);k.box(Math.min(a,b),y0,z0,Math.max(a,b),y1,z1,c,p)});
+  /* front legs: toupie foot, tapering fluted shaft, capital block */
+  bx(-6,0,7,-6,1,7,GD);bx(-6,2,7,-5,5,8,G);                       /* foot and turned ankle */
+  bx(-7,6,6,-5,13,8,G);                                           /* shaft, three cells square */
+  if(!pl){bx(-6,6,8,-6,12,8,GD);bx(-5,6,7,-5,12,7,GD)}                    /* flute bands, front and side faces */
+  bx(-7,13,6,-5,14,8,GL);                                         /* capital */
+  /* rear legs, square, rising as stiles toward the medallion */
+  for(const s of[1,-1]){const a=X(-6,s),b=X(-5,s),lo=Math.min(a,b);k.box(lo,0,-7,lo+1,1,-6,GD);k.box(lo,2,-7,lo+1,17,-6,G)}
+  /* seat rail: carved, with a bowed front and a rosette at the centre */
+  k.box(-7,15,-7,8,17,8,G);
+  k.box(-4,15,9,5,17,9,G);k.box(-5,15,8,-5,17,8,G);k.box(6,15,8,6,17,8,G);
+  if(!pl)k.box(-4,18,9,5,18,9,GD);                                       /* bead under the cushion edge */
+  k.box(-1,15,9,2,17,9,GL);k.box(0,16,9,1,16,9,GD);               /* the carved centre */
+  if(!pl)for(const x of[-6,-3,4,7])k.put(x,17,8,GL);                      /* guilloche beads on the rail face */
+  /* seat cushion */
+  F.cushion(k,-5,18,-5,6,19,7,S,pl?null:S2,'seat');
+  /* arm supports: open, set back, curving back then forward */
+  both(s=>{const x=X(-7,s),x2=X(-6,s),lo=Math.min(x,x2);
+    k.box(lo,18,5,lo+1,20,6,G);k.box(lo,21,4,lo+1,23,5,G);k.box(lo,24,5,lo+1,26,6,G);k.box(lo,21,4,lo,23,5,GD)});
+  /* arms: gilt rail, padded blue pad, front scroll */
+  bx(-8,27,-5,-6,27,6,G);bx(-8,28,-4,-6,29,5,S);bx(-8,28,-4,-8,28,5,S2);
+  bx(-8,27,6,-6,29,7,G);bx(-7,29,6,-6,29,6,GL);
+  /* back stiles leaning in to the medallion */
+  for(const s of[1,-1]){const f=(xa,ya,yb)=>{const a=X(xa,s),b=X(xa+1,s),lo=Math.min(a,b);k.box(lo,ya,-7,lo+1,yb,-6,G)};f(-5,18,20);f(-4,21,24)}
+  /* the medallion back: a gilt oval frame, a padded field, a bead inside */
+  const cx=.5,cy=32,rx=7.9,ry=10.4;
+  for(let y=21;y<=43;y++)for(let x=-8;x<=9;x++){
+    const e=Math.hypot((x-cx)/rx,(y-cy)/ry);
+    const ei=Math.hypot((x-cx)/(rx-2),(y-cy)/(ry-2)),eb=Math.hypot((x-cx)/(rx-3),(y-cy)/(ry-3));
+    if(e>1)continue;
+    if(ei>1){k.box(x,y,-7,x,y,-5,y>cy+4&&e>.9?GL:G)}
+    else{k.box(x,y,-7,x,y,-6,S);k.put(x,y,-5,eb>1?GD:S)}
+  }
+  /* a gilt cross-rail joining the medallion to the stiles and the seat */
+  k.box(-1,18,-7,2,22,-6,G);
+  /* ribbon cresting: knot, two loops, two tails */
+  k.box(0,43,-7,1,45,-5,GL);
+  k.box(-3,44,-7,-1,45,-5,G);k.box(2,44,-7,4,45,-5,G);
+  k.box(-4,43,-7,-4,43,-5,G);k.box(5,43,-7,5,43,-5,G);
+  };const k=kit(),M=kit();build(k,false);build(M,true);return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,size:[1.1,2.6,1.1]}});
+})(PROPS);
+/* hallBench: a Jacobean oak settle-bench: low panelled back, scrolled end-boards, thick moulded seat, carved apron, turned front legs and a stretcher, a crimson squab */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('hallBench',F.info('hallBench'),o=>{const k=kit(),W=C.oak,WL=C.oakL,WD=F.dark(W,.25),R='#8c1d2b',RP='#c9a24a';
+  /* end-boards: back post high, the top sweeping down to a scrolled front arm; a cut under for the feet */
+  for(const s of[-1,1]){const x0=s<0?-18:17,x1=x0+2;
+    for(let z=-6;z<=7;z++){const h=z<=-3?27:Math.round(27-(z+3)*.85);
+      for(let y=0;y<=h;y++){if(y<=3&&z>-3&&z<5)continue;if(y<=15&&z>=5)continue;k.box(x0,y,z,x1,y,z,y===h?WL:W)}
+      k.box(x0,h,z,x1,h,z,WL)}
+    F.turn(k,x0+1.5,6,[[0,1,1.9],[2,5,1.4],[6,7,1.9],[8,11,1.5],[12,13,2],[14,15,1.5]],W);
+    k.box(x0,16,5,x1,17,7,WL);
+    for(let z=-2;z<=3;z++)for(let y=8;y<=15;y++)if(z===-2||z===3||y===8||y===15)k.put(s<0?x0-0:x1,y,z,WD)}
+  k.box(-18,0,-6,-16,3,-4,W);k.box(17,0,-6,19,3,-4,W);
+  /* stretcher between the end-boards, and a back rail low */
+  k.box(-15,2,0,16,3,1,WL);
+  /* seat board, thick, its front edge moulded */
+  k.box(-15,7,-5,16,9,7,W);F.moulding(k,-15,16,-5,7,7,[[0,0,W],[1,1,WL],[2,1,W],[3,0,WL]]);
+  k.box(-15,10,-5,16,10,-5,W);
+  /* apron under the seat, carved: a bead line and drop pendants */
+  k.box(-15,4,6,16,6,7,W);for(let x=-15;x<=16;x++){k.put(x,6,7,WL)}
+  for(let x=-14;x<=15;x+=6){F.panel(k,'z',7,x,x+4,4,5,WD,WL)}
+  for(let x=-15;x<=16;x+=1)if((x+15)%6===0)k.box(x,3,6,x+1,4,7,WL);
+  /* the low panelled back: bottom rail, top rail, five stiles, four panels */
+  k.box(-15,10,-6,16,13,-5,W);k.box(-15,24,-6,16,27,-5,W);
+  k.box(-15,27,-6,16,27,-6,WL);k.box(-15,24,-4,16,24,-4,WL);
+  for(const x of[-15,-9,-2,5,11,15])k.box(x,14,-6,x+1,23,-5,W);
+  k.box(-15,14,-6,16,14,-5,W);
+  for(const[a,b]of[[-13,-10],[-7,-3],[0,4],[7,10],[12,14]])F.panel(k,'z',-4,a,b,15,22,F.dark(W,.12),WL);
+  /* squab cushion in the crimson, piped, buttoned two places */
+  F.cushion(k,-14,10,-4,15,11,6,R,RP,'seat');
+  for(const x of[-9,-3,3,9])k.put(x,11,1,F.dark(R,.35),'seat');
+  const M=kit();
+  for(const s of[-1,1]){const x0=s<0?-18:17;for(let z=-6;z<=7;z++){const h=z<=-3?27:Math.round(27-(z+3)*.85);for(let y=0;y<=h;y++){if(y<=3&&z>-3&&z<5)continue;if(y<=15&&z>=5&&z<=6)continue;M.box(x0,y,z,x0+2,y,z,W)}}M.box(x0,0,5,x0+2,15,7,W)}
+  M.box(-15,2,0,16,3,1,WL);M.box(-15,4,6,16,9,7,W);M.box(-15,7,-5,16,9,5,W);M.box(-15,10,-6,16,27,-5,W);M.box(-14,10,-4,15,11,6,R,'seat');
+  return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,size:[2.185,1.61,0.805]}});
+})(PROPS);
+/* lanternGreat: the great hall lantern of 1912, a Pugin-Georgian octagonal lantern in gilt bronze and glass: canopy and hook, a heavy chain of plate links, a ball finial on a stepped octagonal roof ringed with eight crockets, an octagonal glazed cage with pointed-arch panes and corner posts, seven candle-lamps on a gilt branch, a bowl and a long turned pendant drop; anchored from its top */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('lanternGreat',{label:'Great hall lantern',room:'The Great Hall',act:'light',hang:true,ceiling:true},o=>{
+  const GL='#bfd8e8',G=C.gilt,D=C.giltD,L=F.lite(C.gilt,.3),BR='#8a6a3a',CA='#f3ead2';
+  const S=Math.SQRT2;
+  const build=(k,lite)=>{
+  /* an octagon of apothem A on block (2x2) centres, so the diagonals step in twos */
+  const oct=(bu,bw,A)=>Math.max(Math.abs(bu),Math.abs(bw),(Math.abs(bu)+Math.abs(bw))/S)<=A+.01;
+  /* near: blocks laid symmetric about the middle (cells -17..18); middle copy: pairs aligned to the halving grid (cells -16..17) so it halves clean */
+  const base=-17,bq=(v,q)=>{const x0=q*Math.floor((v-base)/q)+base;return x0+(q-1)/2-.5};
+  const Q4=4,QC=lite?4:2;
+  const fill=(y0,y1,A,c,q)=>{q=q||Q4;A-=(q-2)/2;for(let x=-17;x<=18;x++)for(let z=-17;z<=18;z++)if(oct(bq(x,q),bq(z,q),A))for(let y=y0;y<=y1;y++)k.put(x,y,z,c)};
+  const ring=(y0,y1,A,c,q)=>{q=q||Q4;A-=(q-2)/2;for(let x=-17;x<=18;x++)for(let z=-17;z<=18;z++){const u=bq(x,q),w=bq(z,q);if(oct(u,w,A)&&!oct(u,w,A-q))for(let y=y0;y<=y1;y++)k.put(x,y,z,c)}};
+  /* pendant drop (a turned bead and spindle) and the bowl, in boxes and octagons */
+  if(lite){k.box(0,0,0,1,9,1,G);k.box(-2,10,-2,3,11,3,D)}else{k.box(0,0,0,1,2,1,G);k.box(-1,3,-1,2,5,2,D);k.box(0,6,0,1,9,1,G);k.box(-1,10,-1,2,10,2,D)}
+  if(lite)fill(11,17,7,G);else{fill(11,12,3,G);fill(13,14,5,D);fill(15,16,7,G);fill(17,17,9,D)}
+  fill(18,19,17,D);
+  /* the cage: glass panes with pointed heads, gilt posts, top and bottom rings */
+  const y0=22,y1=58,spring=44,H=y1+.5-spring;
+  for(let x=-17;x<=18;x++)for(let z=-17;z<=18;z++){const u=bq(x,QC),w=bq(z,QC);if(!(oct(u,w,17-(QC-2)/2)&&!oct(u,w,15-(QC-2)/2-(QC-2))))continue;
+    const ang=Math.round(Math.atan2(w,u)/(Math.PI/4))*Math.PI/4,t=-u*Math.sin(ang)+w*Math.cos(ang),at=Math.abs(t);
+    for(let y=y0;y<=y1;y++){let c;
+      if(at>6)c=G;
+      else{const d=Math.max(0,(Math.round(y/(lite?8:4))*(lite?8:4)-spring)/H),hw=5.6*(1-Math.pow(d,1.7));
+        c=y===spring&&!lite?G:at<=hw?GL:(y>spring&&!lite?L:G)}
+      k.put(x,y,z,c)}}
+  ring(20,21,17,G,QC);ring(59,60,17,G,QC);
+  fill(61,61,17,D);if(!lite)fill(62,62,16,L);
+  /* seven candle-lamps on a gilt branch: a stem, a ring, six arms, one lamp on top */
+  k.box(0,22,0,1,49,1,G);if(!lite){k.box(-1,22,-1,2,23,2,D);k.box(-1,30,-1,2,31,2,L);k.box(-1,40,-1,2,41,2,L);k.box(-1,48,-1,2,49,2,D)}
+  const lp=(x,y,z)=>{if(lite){x&=~1;z&=~1;k.box(x,y,z,x+1,y,z+1,G);k.box(x,y+1,z,x+1,y+4,z+1,CA);k.box(x,y+5,z,x+1,y+6,z+1,C.flame,'flame')}else{F.lamp(k,x,y+1,z,{candle:CA,h:7,pan:false})}};
+  for(let i=0;i<6;i++){if(lite&&i%2)continue;const a=i*Math.PI/3,x=Math.round(8*Math.cos(a)),z=Math.round(8*Math.sin(a));
+    if(!lite)k.box(Math.min(0,x),36,Math.min(0,z),Math.max(1,x+1),36,Math.max(1,z+1),G);lp(x,37,z)}
+  lp(0,50,0);
+  /* roof: a stepped octagonal pyramid, a ball, the crown of eight crockets round its foot */
+  if(lite){fill(63,70,16,G);fill(71,78,8,D)}else for(let i=0;i<4;i++)fill(63+4*i,66+4*i,16-4*i,i%2?D:G);
+  k.box(-2,78,-2,3,83,3,G);if(!lite)k.box(-1,84,-1,2,84,2,G);k.box(0,85,0,1,86,1,D);
+  for(let i=0;i<8;i++){if(lite&&i%2)continue;const a=i*Math.PI/4,x=Math.round(15*Math.cos(a)),z=Math.round(15*Math.sin(a));
+    if(lite){k.box(x&~1,63,z&~1,(x&~1)+1,74,(z&~1)+1,L)}else{k.box(x,63,z,x+1,72,z+1,D);k.box(x-1,73,z-1,x+2,74,z+2,L)}}
+  /* chain of plate links, alternating, 2 blocks long, from the ball to the canopy */
+  if(lite)k.box(0,87,0,1,112,1,G);else for(let y=87,j=0;y<113;y+=5,j++){const c=j%2?D:G;if(j%2)k.box(-1,y,0,2,y+2,0,c);else k.box(0,y,-1,0,y+2,2,c);k.put(0,y+3,0,L)}
+  /* canopy and hook */
+  fill(113,113,5,D);fill(114,114,4,G);fill(115,116,2,L);
+  k.box(lite?-2:-1,117,lite?-2:-1,lite?3:2,118,lite?3:2,D);k.box(0,119,0,1,121,1,G)};
+  const k=kit(),M=kit();build(k,false);build(M,true);
+  return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,anchor:'top',glow:true,size:[2.1,7,2.1]}});
+})(PROPS);
+/* pedestalTable: the Regency tilt-top round table on fine cells: a moulded mahogany top (a pale bead under a thicker rim), a vase-turned column with rings, a tripod of outswept sabre legs on brass paw castors, a small lace doily */
+(function(P){const{def,kit,colors:C,fk:F}=P;const lite=F.lite,dark=F.dark;
+def('pedestalTable',F.info('pedestalTable'),o=>{const k=kit(),W=o.wood||C.mah,WL=C.mahL,cx=.5,cz=.5;
+  /* the top: a bead beneath, a rim two cells thick, one ring of the lighter tone round the edge */
+  F.disc(k,cx,17,cz,13.3,WL);F.disc(k,cx,18,cz,14.5,W);F.disc(k,cx,19,cz,14.5,W);F.ring(k,cx,19,cz,14.5,WL,1.2);
+  F.disc(k,cx,16,cz,3,dark(W,.2));   /* the cradle under the top, where it tilts */
+  /* the column: collar, vase swelling, rings, neck, and a ball at the foot */
+  F.turn(k,cx,cz,[[15,15,3.6,WL],[14,14,3.2],[12,13,2.2],[10,11,3.4],[8,9,4.2],[7,7,4.2,WL],[6,6,3.4],[5,5,2.4],[4,4,2.8,WL],[3,3,1.8]],W);
+  /* three sabre legs sweeping out from the foot of the column to brass castors */
+  for(let i=0;i<3;i++){const a=i/3*Math.PI*2+Math.PI/2;
+    for(let y=2;y<=6;y++){const t=(6-y)/4,r=2+t*t*9.5+t*1.5;F.disc(k,cx+Math.cos(a)*r,y,cz+Math.sin(a)*r,y>4?.9:.6,W)}
+    
+    F.castor(k,cx+Math.cos(a)*12,cz+Math.sin(a)*12)}
+  F.disc(k,cx,20,cz,3,'#f4f1ea');   /* the lace doily, its edge in a second white */
+  return{V:k.V,unit:F.U,size:[1.7,1.1,1.7]}});
+})(PROPS);
+/* portraitFrame: a George II carved giltwood frame stood proud of the flat painted portrait: stepped moulding (dark cavetto, gilt torus, light sight bead), acanthus blocks at the corners, a shell crest on the top rail; the opening left empty */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('portraitFrame',{label:'Carved frame for a portrait',room:'with every portrait',act:'none',wall:true},o=>{const k=kit(),W=o.w||6,H=o.h||9,G=C.gilt,D=C.giltD,L='#e0bd4a';
+  /* the opening is fine x -2W..2W+1, y 28..4H+29; the frame is 6 cells wide round it, symmetric about x=.5 */
+  const xa=-2*W-6,xb=2*W+7,ya=22,yb=4*H+35;
+  /* a box and its mirror about x=.5 */
+  const m=(x0,y0,z0,x1,y1,z1,c)=>{k.box(x0,y0,z0,x1,y1,z1,c);k.box(1-x1,y0,z0,1-x0,y1,z1,c)};
+  /* the rails, in long runs: left side (mirrored) and bottom and top between the corner blocks */
+  const cx0=xa+7,cy0=ya+7;   /* corner blocks are 7 cells square, one proud of the rail's outer edge: they cover 0..6 here */
+  /* side rails, full height between the corner blocks */
+  const side=(e0,e1,z1,c)=>m(xa+e0,ya+6,0,xa+e1,yb-6,z1,c);
+  side(0,1,1,D);side(2,3,3,G);side(4,4,1,D);side(5,5,2,L);
+  /* bottom and top rails between the side rails' corner squares */
+  for(const[y0,top]of[[ya,false],[yb-5,true]]){
+    const rows=top?[[5,5,2,L],[4,4,1,D],[2,3,3,G],[0,1,1,D]]:[[0,0,1,D],[1,1,1,D],[2,3,3,G],[4,4,1,D],[5,5,2,L]];
+    for(const[a,b,z,c]of rows)k.box(xa+6,y0+a,0,xb-6,y0+b,z,c)}
+  /* corner blocks: a gilt square, a darker acanthus boss sunk in it, a light shell centre standing proud (z4) */
+  const corner=(x0,y0)=>{m(x0,y0,0,x0+5,y0+5,2,G);m(x0+1,y0+1,3,x0+4,y0+4,3,D);m(x0+2,y0+2,4,x0+3,y0+3,4,L);
+    m(x0+1,y0+1,2,x0+4,y0+1,2,D);m(x0+1,y0+4,2,x0+4,y0+4,2,D)};
+  corner(xa,ya);corner(xa,yb-5);
+  /* the shell crest on the top rail: a plinth, a fan of five rows, ribs in long bands, a light finial */
+  const T=yb+1;
+  k.box(-4,T,0,5,T+1,2,D);
+  const hw=[5,5,4,3,2,1];
+  hw.forEach((h,i)=>{const y=T+2+i;k.box(1-h,y,0,h,y,2,i%2?G:D)});
+  k.box(-2,T+2,3,-2,T+5,3,L);k.box(3,T+2,3,3,T+5,3,L);k.box(0,T+2,3,1,T+6,3,L);
+  k.box(0,T+8,0,1,T+8,2,L);k.box(0,T+9,0,1,T+9,1,D);
+  /* the middle copy: plain long rails in two tones, corner blocks, the crest as one fan */
+  const M=kit(),mm=(x0,y0,z0,x1,y1,z1,c)=>{M.box(x0,y0,z0,x1,y1,z1,c);M.box(1-x1,y0,z0,1-x0,y1,z1,c)};
+  mm(xa,ya,0,xa+5,yb,3,G);M.box(xa+6,ya,0,xb-6,ya+5,3,G);M.box(xa+6,yb-5,0,xb-6,yb,3,G);
+  mm(xa+4,ya+6,0,xa+5,yb-6,3,L);
+  mm(xa+2,ya+2,4,xa+3,ya+3,4,L);mm(xa+2,yb-3,4,xa+3,yb-2,4,L);
+  M.box(-4,T,0,5,T+1,3,D);hw.forEach((h,i)=>{if(i<5)M.box(1-h,T+2+i,0,h,T+2+i,3,i%2?G:D)});M.box(0,T+7,0,1,T+9,2,L);
+  return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,anchor:'wall',size:[(2*W+3)/8.7,(2*H+3)/8.7,.1]}});
+})(PROPS);
+/* sconce: a Georgian giltwood girandole: a shield backplate with a mirror and a shell, cresting, two S-scrolled arms to drip pans and candles, a pendant finial; fine grid, old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('sconce',F.info('sconce'),o=>{const k=kit(),G=C.gilt,D=C.gold,CN='#efe0b8',GL='#b9c6c8';
+  const m=(x,y,z,c)=>{k.put(x,y,z,c);k.put(-x,y,z,c)};
+  /* the shield: half-width by row, pointed below, shouldered above */
+  const hw={46:0,47:1,48:2,49:2,50:3,51:3,52:3,53:3,54:3,55:3,56:2,57:2};
+  for(let y=46;y<=57;y++){const h=hw[y];for(let x=-h;x<=h;x++){const edge=Math.abs(x)===h||y===46||y===57;k.put(x,y,0,edge?D:G);if(edge)k.put(x,y,1,D)}}
+  /* the mirror plate with a gilt frame, and the shell above it */
+  k.box(-1,50,1,1,53,1,G);k.box(0,51,1,0,52,1,GL);k.box(-0,51,1,0,52,1,GL);
+  m(1,54,1,D);k.put(0,55,1,D);m(1,55,1,G);
+  /* cresting */
+  k.box(-1,58,0,1,58,0,D);k.put(0,59,0,D);
+  /* pendant finial */
+  k.put(0,45,0,D);k.put(0,44,0,G);
+  /* S-arms in a smooth curve, out from the lower plate and up to the pans */
+  const arm=[[3,48,0],[4,48,1],[5,48,1],[5,49,1],[6,49,1],[6,50,1],[6,51,1],[7,51,1],[7,51,2],[7,51,3],[4,47,1],[5,47,1]];
+  for(const[x,y,z]of arm)m(x,y,z,G);
+  m(4,49,1,D);
+  /* pans, candles and flames; left one nudged to reach cell -8 */
+  F.lamp(k,7,52,3,{pan:'#9c7a1c',candle:CN,r:2.2,h:4});
+  F.lamp(k,-7,52,3,{pan:'#9c7a1c',candle:CN,r:2.2,h:4});
+  return{V:k.V,unit:F.U,size:[1,3.4,.3],anchor:'wall'}});
+})(PROPS);
+/* settee: the gilt Louis XVI settee, the fauteuil's companion, carved fine: long gilt-moulded back in three silk panels rising to a ribbon-tied centre crest, padded arms on open curved supports, bowed carved front rail, six fluted tapering legs (three front, three rear) on toupie feet, piped squab seat; old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('settee',F.info('settee'),o=>{const build=(k,pl)=>{const S=o.c||'#9fb3bf',S2=pl?S:F.lite(S,.12),G=C.gilt,GD=pl?G:F.dark(G,.3),GL=pl?G:F.lite(G,.22);
+  const X=(x,s)=>s>0?x:1-x;
+  const bx=(x0,y0,z0,x1,y1,z1,c,p)=>{for(const s of[1,-1]){const a=X(x0,s),b=X(x1,s);k.box(Math.min(a,b),y0,z0,Math.max(a,b),y1,z1,c,p)}};
+  /* front corner legs: toupie foot, turned ankle, tapering fluted shaft */
+  bx(-21,0,7,-21,0,7,GD);bx(-21,1,7,-20,4,8,G);bx(-22,5,6,-20,9,8,G);
+  if(!pl){bx(-21,5,8,-21,9,8,GD);bx(-20,5,7,-20,9,7,GD)}
+  /* centre front leg and the three rear legs, plainer */
+  k.box(0,0,7,0,0,7,GD);k.box(1,0,8,1,0,8,GD);k.box(0,1,7,1,4,8,G);k.box(-1,5,6,2,9,8,G);
+  if(!pl){k.box(0,5,8,0,9,8,GD);k.box(1,5,7,1,9,7,GD)}
+  bx(-22,0,-8,-22,0,-8,GD);bx(-22,1,-8,-21,9,-7,G);
+  k.box(0,0,-8,1,0,-7,GD);k.box(0,1,-8,1,9,-7,G);
+  /* seat rail: a bowed front, carved centre */
+  k.box(-21,10,-8,22,14,8,G);
+  k.box(-15,10,9,16,14,9,G);k.box(-16,10,8,-16,14,8,G);k.box(17,10,8,17,14,8,G);
+  bx(-22,10,6,-20,11,8,GL);                                   /* capital blocks */
+  if(!pl){k.box(-15,14,9,16,14,9,GD);k.box(-14,10,9,15,10,9,GD);   /* beads above and below the rail */
+    k.box(-3,11,9,4,13,9,GL);k.box(0,12,9,1,12,9,GD);k.box(-2,11,10,3,13,10,GL);k.box(0,12,10,1,12,10,GD);  /* the carved centre */
+    for(const x of[-12,-9,-6,7,10,13])k.put(x,12,9,GL)}
+  /* squab seat cushion, piped */
+  F.cushion(k,-19,15,-5,20,17,8,S,pl?null:S2,'seat');
+  if(!pl)k.box(-19,15,9,20,15,9,GD);
+  /* arm supports: open, set back, curving back then forward */
+  bx(-22,15,5,-21,19,6,G);bx(-22,20,4,-21,23,5,G);bx(-22,24,5,-21,25,6,G);
+  if(!pl)bx(-22,20,4,-22,23,4,GD);
+  /* arms: gilt rail, padded pad, scrolled front */
+  bx(-22,26,-6,-20,26,6,G);bx(-22,27,-5,-20,28,5,S);
+  if(!pl)bx(-22,28,-5,-22,28,5,S2);
+  bx(-22,26,6,-20,28,7,G);bx(-21,28,7,-20,28,7,GL);
+  /* back: stiles, top rail rising to the centre, bottom rail, two mullions, three silk panels */
+  const top=x=>{const d=(x-.5)/22;return 31+Math.round(2.5*(1-d*d))};
+  for(let x=-22;x<=23;x++){const t=top(x);
+    k.box(x,t-1,-8,x,t,-6,t>=33&&!pl&&x>=-2&&x<=3?GL:G);
+    if(!pl&&x>-22&&x<23)k.put(x,t,-5,GD);}
+  bx(-22,16,-8,-21,top(-22)-2,-6,G);
+  k.box(-20,18,-8,21,19,-6,G);
+  bx(-9,20,-8,-8,top(-9)-2,-6,G);bx(-6,20,-8,-6,top(-6)-2,-6,pl?G:GD);
+  for(let x=-20;x<=21;x++){const t=top(x)-2;if((x>=-8&&x<=-7)||(x>=8&&x<=9))continue;
+    for(let y=20;y<=t;y++){const edge=y===20||y===t;k.box(x,y,-7,x,y,-6,S);if(!pl&&!edge&&x!==-20&&x!==21)k.put(x,y,-5,S2)}}
+  if(!pl){for(const bxs of[[-19,-10],[-5,6],[10,20]])for(let x=bxs[0];x<=bxs[1];x++){k.put(x,20,-5,GD)}}
+  /* ribbon cresting: knot, two loops, two tails */
+  k.box(0,34,-8,1,36,-6,GL);k.box(0,37,-8,1,37,-7,G);
+  k.box(-3,35,-8,-1,36,-6,G);k.box(2,35,-8,4,36,-6,G);
+  k.box(-4,34,-8,-4,34,-6,G);k.box(5,34,-8,5,34,-6,G);
+  if(!pl){k.box(-2,34,-8,-1,34,-6,GD);k.box(2,34,-8,3,34,-6,GD)}
+  /* rear centre leg joins the back through a stretcher-free rail only */
+  };const k=kit(),M=kit();build(k,false);build(M,true);return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,size:[2.6,2.2,1]}});
+})(PROPS);
+/* suitArmor: a 16th-century full harness standing on a moulded oak plinth, close helmet with crimson plume, pauldrons, couters, tassets, poleyns, sabatons, a halberd in the right fist; carved on the fine grid, old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('suitArmor',F.info('suitArmor'),o=>{const draw=(k,S,L,D,plain)=>{const OAK='#6b4226',WAL='#4a3020',BLK='#1a1410',CR='#7a1f2a';
+  /* plinth: stepped base, die, moulded cap */
+  k.box(-10,0,-6,11,1,7,WAL);k.box(-9,2,-5,10,2,6,OAK);k.box(-8,3,-4,9,4,5,OAK);
+  F.moulding(k,-8,9,-4,5,3,[[0,1,F.dark(OAK,.15)]]);
+  k.box(-9,5,-5,10,5,6,WAL);
+  for(let x=-8;x<=9;x+=1){k.put(x,4,6,F.lite(OAK,.12));}
+  /* legs: x -5..-1 and 2..6 */
+  for(const[a,b]of[[-5,-1],[2,6]]){
+    k.box(a,6,-3,b,8,7,S);k.box(a,9,-3,b,9,7,D);              /* sabaton, toe pointed forward */
+    k.box(a+1,9,6,b-1,9,7,L);
+    k.box(a,9,-2,b,20,3,S);k.box(a+1,9,3,b-1,20,3,L);          /* greave with front ridge */
+    k.box(a,21,-3,b,23,4,L);k.box(a+1,22,5,b-1,23,5,L);       /* poleyn with wing */
+    k.box(a,24,-3,b,34,4,S);k.box(a+1,24,4,b-1,34,4,L);        /* cuisse */
+  }
+  /* fauld, tassets */
+  k.box(-6,35,-4,7,38,5,S);k.box(-6,38,-4,7,38,5,L);
+  for(const[a,b]of[[-6,-2],[3,7]]){k.box(a,29,4,b,37,5,S);k.box(a,29,5,b,29,5,L);k.box(a,33,5,b,33,5,L)}
+  /* torso, breastplate with central ridge */
+  k.box(-5,39,-3,6,52,4,S);k.box(-4,41,5,5,51,5,S);k.box(0,42,6,1,50,6,L);
+  k.box(-4,41,5,5,41,5,L);k.box(-5,52,-3,6,52,4,L);
+  k.box(-5,39,-4,6,51,-4,S);                                  /* backplate */
+  /* gorget */
+  k.box(-3,53,-3,4,55,4,L);k.box(-3,53,5,4,53,5,S);
+  /* pauldrons, three lames each */
+  for(const[a,b]of[[-10,-6],[7,11]]){k.box(a,52,-3,b,54,4,S);k.box(a+1,55,-2,b-1,55,3,L);k.box(a,50,-2,b,51,3,S);k.box(a,49,-2,b,49,3,L)}
+  /* arms with couters and gauntlets */
+  for(const[a,b]of[[-10,-8],[9,11]]){
+    k.box(a,40,-1,b,48,2,S);k.box(a-0,37,-2,b,39,3,L);k.box(a,31,-1,b,36,2,S);
+    k.box(a,26,-2,b,30,3,D);k.box(a,26,3,b,26,3,S)}
+  /* right fist closed round the halberd */
+  k.box(9,32,-1,11,36,4,D);
+  /* halberd: oak pole, steel axe blade and spike */
+  k.box(10,6,3,11,64,4,OAK);k.box(10,6,3,11,6,4,WAL);
+  k.box(10,36,3,11,37,4,WAL);k.box(10,58,3,11,59,4,D);
+  k.box(7,59,3,9,64,4,S);k.box(6,60,3,6,63,4,L);k.box(7,59,3,9,59,4,L);k.box(7,64,3,9,64,4,L);k.box(10,65,3,11,67,4,L);
+  /* close helmet */
+  k.box(-3,56,-3,4,63,4,S);k.box(-2,64,-2,3,64,3,S);k.box(0,64,-3,1,64,4,L);
+  k.box(-2,57,5,3,62,5,S);k.box(-2,59,5,3,60,5,BLK);k.box(-1,56,5,2,57,5,D);  /* visor, sight slit, breaths */
+  k.box(-3,62,5,4,62,5,L);k.box(-3,56,-3,-3,56,4,L);
+  /* plume */
+  k.box(0,65,-3,1,67,3,CR);k.box(0,58,-5,1,66,-4,CR);
+};
+  const k=kit(),S='#b8bcc4';draw(k,S,F.lite(S,.4),'#7d8287');
+  const M=kit();draw(M,S,S,S,1);
+  return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,size:[1.2,3.9,0.8]}});
+})(PROPS);
+/* tableDining: carved on the fine grid in batch 1b (MOVEABLES, 28 Nov); footprint, box and heights of the old piece kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;const BU=F.U,BI=F.info,lite=F.lite,dark=F.dark,dsk=F.disc,turn=F.turn,ball=F.ball,rng2=(k,cx,y,cz,r,c,w)=>F.ring(k,cx,y,cz,r,c,w||1.1),kcut=(k,x,y,z)=>k.del(x,y,z,x,y,z);
+/* the Great Hall's long table in the refectory manner: a thick top with a moulded edge on eight bulbous baluster legs joined by floor stretchers; a white runner, each place laid
+   (plate, knife, fork, glass), silver candelabra of five lights along its length */
+
+def('tableDining',BI('tableDining'),o=>{const k=kit(),L=(o.len||40)*2,M=C.mah,ML=C.mahL,SV='#c0c7cf',GL='#cfe3ef';
+  const zs=[];for(let i=0;i<4;i++)zs.push(Math.round(-L+8+i*(2*L-16)/3));
+  for(const x of[-11.5,12.5])for(const z of zs)turn(k,x,z+.5,[[0,2,1.8],[3,4,1.3],[5,10,2.4],[11,12,1.4],[13,14,1.9],[15,15,1.4]],M);
+  for(const x of[-12,12])k.box(x,1,zs[0],x+1,2,zs[3],ML);for(const z of zs)k.box(-11,1,z,12,2,z+1,ML);   /* the stretchers */
+  k.box(-13,15,-L+2,14,16,L-2,M);k.box(-14,17,-L,15,19,L+1,M);for(let x=-14;x<=15;x++)for(const z of[-L,L+1])kcut(k,x,17,z);for(let z=-L;z<=L+1;z++)for(const x of[-14,15])kcut(k,x,17,z);   /* the top, its edge moulded under */
+  for(let x=-14;x<=15;x++)for(const z of[-L,L+1])k.put(x,19,z,ML);for(let z=-L;z<=L+1;z++){k.put(-14,19,z,ML);k.put(15,19,z,ML)}
+  k.box(-4,20,-L+4,5,20,L-3,'#f4f1ea');k.box(-4,20,-L+4,-4,20,L-3,'#e4dcc8');k.box(5,20,-L+4,5,20,L-3,'#e4dcc8');   /* the runner, its edges hemmed in one line */
+  if(!o._plain)for(let z=-L+10;z<=L-10;z+=16)for(const s of[-1,1]){const x=s<0?-9.5:10.5;dsk(k,x,20,z+.5,2.2,'#f4f1ea');k.box(Math.round(x)-1,20,z-3,Math.round(x)-1,20,z-2,SV);k.box(Math.round(x)+1,20,z+3,Math.round(x)+1,20,z+4,SV);k.box(Math.round(x)+(s<0?3:-3),20,z+3,Math.round(x)+(s<0?3:-3),22,z+3,GL)}   /* the places: the plate in one white; knife and fork laid across two middle cells, so the middle tier shows the plates and glasses and the near tier the silver */
+  for(let z=-L+24;z<=L-24;z+=(o._plain&&L>100?64:32)){dsk(k,.5,20,z+.5,2.4,SV);k.box(0,21,z,1,27,z+1,SV);dsk(k,.5,28,z+.5,1.6,SV);for(const[dx,dz]of[[-5,0],[6,0],[0,0]]){k.box(dx,28,z+dz,dx+(dx>0?0:1)*0,28,z+dz,SV);k.box(dx,29,z+dz,dx,33,z+dz,o._plain?SV:'#efe9dc');k.box(dx,34,z+dz,dx,35,z+dz,C.flame,'flame')}for(let s=-5;s<=6;s++)k.put(s,28,z,SV)}   /* candelabra of three lights, the arms across the table */
+  const r={V:k.V,unit:BU,size:[1.7,1.2,(2*(o.len||40)+1)/8.7]};if(!o._plain)r.mid=F.clipTo(P.build('tableDining',Object.assign({},o,{_plain:1})).V,k.V);   /* its middle tier: the table, its runner and stretchers without the places */
+  return r});
+})(PROPS);
+/* tapestryPole: a gilt pole hung proud of the wall above a tapestry, on two iron brackets, with ball finials and rings where the cloth hangs */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('tapestryPole',{label:'Carved pole for a tapestry',room:'with every tapestry',act:'none',wall:true},o=>{const k=kit(),W=o.w||14,H=o.h||22;
+  const G=C.gilt,D=C.giltD,I='#2e2e33',y=2*H+43,x0=-2*W-5,x1=2*W+6,B=2*H+41;
+  /* the pole: a 2x2 shaft, a darker bead at the middle */
+  k.box(x0+3,y,3,x1-3,y+1,4,G);k.box(Math.round((x0+x1)/2)-1,y-1,2,Math.round((x0+x1)/2)+1,y+2,5,D);
+  /* finials: a collar and a ball at each end */
+  k.box(x0+1,y-1,2,x0+2,y+2,5,D);k.box(x1-2,y-1,2,x1-1,y+2,5,D);
+  k.box(x0-1,y-1,2,x0,y+2,5,G);k.box(x1,y-1,2,x1+1,y+2,5,G);
+  /* brackets: a wall plate, a strut and a cradle under the pole */
+  for(const bx of[Math.round(x0+(x1-x0)/4),Math.round(x1-(x1-x0)/4)]){
+    k.box(bx,y-3,0,bx+1,y+4,0,I);k.box(bx,y-2,1,bx+1,y-2,4,I);k.box(bx,y-1,5,bx+1,y,5,I)}
+  /* rings: a hanging loop every six cells where the cloth is hung */
+  for(let x=-2*W+1;x<=2*W;x+=7){k.box(x,y-1,2,x,y+2,2,D);k.box(x,B,1,x,y-2,1,D)}
+  return{V:k.V,unit:F.U,anchor:'wall',size:[(2*W+3)/8.7,(H+22)/8.7,.2]}});
+})(PROPS);
+/* torchere: a George II carved giltwood torchere: three scrolled feet on a triangular base, a turned gilt shaft with knops, a drip dish and a five-light candelabrum on scrolled arms; carved on the fine grid, old box kept */
+(function(P){const{def,kit,colors:C,fk:F}=P;
+def('torchere',F.info('torchere'),o=>{const G='#c9a227',D='#9c7a1c',B='#b8913a';
+  const build=(k,lite)=>{const g=lite?G:D,b=lite?G:B;
+  /* an octagonal section of half-width h about the shaft's middle (cells 1 and 2): two crossed boxes, corners cut */
+  const oct=(y0,y1,h,c)=>{k.box(1-h,y0,2-h,2+h,y1,1+h,c);k.box(2-h,y0,1-h,1+h,y1,2+h,c)};
+  /* three feet, front pair and one behind, each a leg rising from the plinth, running low along the floor, and curling up at the toe */
+  const T=[[-8,10],[10,10],[1,-8]];
+  for(const[tx,tz]of T){const f=t=>[Math.round(1+(tx-1)*t),Math.round(1+(tz-1)*t)],m=f(.45),l=f(.75);
+    if(!lite)k.box(m[0],3,m[1],m[0]+2,4,m[1]+2,G);k.box(l[0],0,l[1],l[0]+1,1,l[1]+1,G);k.box(tx,0,tz,tx+1,4,tz+1,G)}
+  oct(4,5,lite?2:3,G);k.box(0,6,0,3,7,3,g);
+  /* the shaft: a turned column, knopped */
+  k.box(0,8,0,3,52,3,G);if(!lite){oct(21,23,2,D);oct(39,41,2,D)}
+  /* the dish, a drip tray */
+  oct(53,54,lite?3:4,G);k.box(0,55,0,3,56,3,G);
+  /* stem to the centre light */
+  k.box(1,57,1,2,64,2,G);
+  /* scrolled arms in the front plane, each a bar out from the stem curling up to its lamp; the inner light rises higher */
+  const mx=(x0,x1,y0,y1,c)=>{k.box(x0,y0,1,x1,y1,1,c);k.box(3-x1,y0,1,3-x0,y1,1,c)};
+  mx(3,9,57,57,G);if(!lite)mx(8,9,56,56,G);mx(9,9,58,60,G);mx(5,5,58,63,G);
+  const L=(x,y,h)=>F.lamp(k,x,y,1,{r:1.2,h,pan:lite?false:B});
+  L(1,66,7);L(5,64,4);L(-2,64,4);L(9,61,3);L(-6,61,3)};
+  const k=kit(),M=kit();build(k,false);build(M,true);
+  return{V:k.V,mid:F.clipTo(M.V,k.V),unit:F.U,size:[1.265,4.37,1.265]}});
+})(PROPS);
+/* </fine-pieces> */
 
 /* v1.22: the Depot's room planner (v20), so the Estate can plan a room again from its own register */
 /* roomplan.js : Euphrates Hall, Parts Depot v20 (Kairos XI.1, Nov 13 2026). A furnishing plan for any room, by rule.
@@ -4618,10 +5229,10 @@ function great(R,o){fire(R);const long=R.W>=R.D,cx=R.W/2,cz=R.D/2;if(R.fire)hear
   /* mirrored pairs of groups either side of the axis */
   const span=long?R.W:R.D,dep=long?R.D:R.W,n=Math.max(1,Math.floor(span/10.5));for(let i=0;i<n;i++){const t=span*(i+.5)/n,rc=side[gi++%side.length];for(const s of[-1,1]){const off=dep/2-Math.min(5.2,dep/2-2.2),x=long?t:cx+s*(dep/2-off-.0),z=long?cz+s*(dep/2-off):t;const xx=long?t:(s<0?off:R.W-off),zz=long?(s<0?off:R.D-off):t;R.group(rc,q4(xx),q4(zz),long?(s<0?2:0):(s<0?1:3),GR[rc](R))}}
   walls(R,{tall:o.tall||['consoleTable','bust','displayCabinet','torchere','suitArmor'],pier:o.pier||['bust','torchere','suitArmor','consoleTable'],low:['hallBench','-','hallBench']},{flank:['chairHall','torchere'],mid:['consoleTable']});corners(R,o.corner||['palm','torchere','statue','urn']);
-  const m=Math.max(1,Math.floor(span/16));for(let i=0;i<m;i++){const t=span*(i+.5)/m;R.add(R.H>=11?'chandelierGilt':'chandelier',long?t:cx,long?cz:t,0,{},{y:R.H-3.6,air:true})}
+  const m=Math.max(1,Math.floor(span/16)),LK=o.light||(R.H>=11?'chandelierGilt':'chandelier'),LH=o.lightH||3.6;for(let i=0;i<m;i++){const t=span*(i+.5)/m;R.add(LK,long?t:cx,long?cz:t,0,{},{y:R.H-LH,air:true})}   /* vx3-M (v1.8.2): a room may name its own hanging light and its height (the Great Hall: the great lanterns); one a 16 blocks of the long span, the scale rule */
   smalls(R,['vaseFlowers','bookStack','silverSalver','newspaper','photoFrames','candelabra'],.8);clock(R);art(R,o.art||['portrait','tapestry','pictureLandscape','pierGlass','coatOfArms'],{every:6})}
 PROG.saloon=R=>great(R,{side:['talk','cards','talk']});
-PROG.greatHall=R=>great(R,{side:['talk','read'],tall:['suitArmor','settle','bust','torchere','displayCabinet'],pier:['suitArmor','torchere','bust'],corner:['suitArmor','torchere','palm','urn'],art:['tapestry','coatOfArms','antlers','banner','portrait']});
+PROG.greatHall=R=>great(R,{light:'lanternGreat',lightH:7,side:['talk','read'],tall:['suitArmor','settle','bust','torchere','displayCabinet'],pier:['suitArmor','torchere','bust'],corner:['suitArmor','torchere','palm','urn'],art:['tapestry','coatOfArms','antlers','banner','portrait']});
 PROG.entrance=R=>great(R,{centre:'pedestalTable',centreOn:'vaseFlowers',side:['read'],tall:['hallBench','consoleTable','coatStand','suitArmor','bust','umbrellaStand'],pier:['chairHall','bust','umbrellaStand','torchere'],corner:['palm','suitArmor','torchere','urn']});
 PROG.ballroom=R=>{const long=R.W>=R.D;R.tryAdd('rug',1,1,0,rugO(1,1));R.items.pop();R.ways([[R.W/2,R.D/2]]);R.cells({x0:6,z0:5,x1:R.W-6,z1:R.D-5},c=>{R.zone[c]|=2});
   const e=R.group('music',long?6.5:R.W/2,long?R.D/2:6.5,long?3:0,[{k:'grandPiano',x:0,z:0,r:0,f:{lane:true}},{k:'pianoStool',x:0,z:3,r:180,f:{lane:true}},{k:'musicStand',x:-2.4,z:1,r:180,f:{lane:true}},{k:'musicStand',x:2.4,z:1,r:180,f:{lane:true}},{k:'harp',x:-2.6,z:-1.4,r:0,f:{lane:true},opt:1}]);
@@ -5593,6 +6204,16 @@ function settleUpper(){let n=0,rooms=0;const skipK=/^(dado|panelling|cornice|rug
         K.atWall(kind,o,side,ac,{dy:y0-f-B.y0,proud:hasD?.36:.04});occ.push(ns?{x0:ac-w/2,x1:ac+w/2,z0:sl.z0,z1:sl.z1,y0,y1}:{z0:ac-w/2,z1:ac+w/2,x0:sl.x0,x1:sl.x1,y0,y1});n++;got++;i++;a=ac+w/2+1.5}}
     if(got)rooms++}
   SETTLE.upper={rooms,pieces:n}}
+/* vx3-M (v1.8.2, VOXEL III's ruling): the cloth stays a painting, the frame is carved. Each portrait gets a carved gilt frame (portraitFrame) and each tapestry a carved pole
+   (tapestryPole), built to its own w and h and hung in the very same place, with their backs on the same wall plane, so the flat painting is seen framed. Rooms in PICFRAME only,
+   one part at a time; __vx.settle.frames counts them */
+const PICFRAME=new Set(['The Great Hall']);
+function settleFrames(){let n=0;const rooms=[];for(let b=1;b<BLD.length;b++)for(const R of BLD[b].rooms)if(PICFRAME.has(R.n))rooms.push([b,R]);if(!rooms.length)return;
+  for(const it of PQ.slice()){if(it.dead||!it.r||(it.r.kind!=='portrait'&&it.r.kind!=='tapestry'))continue;if(!rooms.some(([b,R])=>b===it.bid&&it.x>=R.x0&&it.x<=R.x1&&it.z>=R.z0&&it.z<=R.z1&&it.y>=R.y&&it.y<=(R.yt||R.y+20)+1))continue;
+    const fk=it.r.kind==='portrait'?'portraitFrame':'tapestryPole',o={w:(it.r.o&&it.r.o.w)||undefined,h:(it.r.o&&it.r.o.h)||undefined},f=propGet(fk,o);
+    const dP=-(it.r.b.z0-.5)*it.r.unit,dF=-(f.b.z0-.5)*f.unit,d=dP-dF,sx=Math.sin(it.th),sz=Math.cos(it.th);
+    queueProp(fk,o,it.x-d*sx,it.y,it.z-d*sz,it.th,it.bid,it.band,false);n++}
+  SETTLE.frames=n}
 /* rugs */
 function settleRugs(){let cut=0,gone=0,same=0,shared=0,rewoven=0;const rugs=PQ.filter(it=>it.r.rtex&&!it.dead),nat=it=>{const r=it.r;return[(r.b.x1-r.b.x0+1)*r.unit,(r.b.z1-r.b.z0+1)*r.unit]},
     ext=it=>{const n=nat(it),w=it.rw?it.rw*2:n[0],d=it.rd?it.rd*2:n[1],q=Math.round(it.th/HP)&1;return q?[d,w,q]:[w,d,q]};
@@ -5841,7 +6462,7 @@ function settleGroups(){const D=doorList(),st={rooms:0,groups:0,hearth:0,centre:
     if(comps(R)>c0){/* the floor was cut in two: the room goes back as it was */st.undone++;for(const g of groups)for(const it of mem(g))lift(it);for(const[it,o]of orig){it.x=o[0];it.z=o[1];it.th=o[2]}for(const g of groups)for(const it of mem(g))drop(it)}
     st.log.push(R.n+':'+groups.length)}
   return st}
-function settle(){const t0=performance.now();try{settleGroups()}catch(e){SETTLE.groupsErr=String(e&&e.message||e)}settlePlants();settlePass();settleAxis();settleRugs();settleHang();settleUpper();settleDoors();settleCeil();for(let i=PQ.length-1;i>=0;i--)if(PQ[i].dead)PQ.splice(i,1);SETTLE.ms=Math.round(performance.now()-t0);return SETTLE}
+function settle(){const t0=performance.now();try{settleGroups()}catch(e){SETTLE.groupsErr=String(e&&e.message||e)}settlePlants();settlePass();settleAxis();settleRugs();settleHang();settleUpper();try{settleFrames()}catch(e){SETTLE.framesErr=String(e&&e.message||e)}settleDoors();settleCeil();for(let i=PQ.length-1;i>=0;i--)if(PQ[i].dead)PQ.splice(i,1);SETTLE.ms=Math.round(performance.now()-t0);return SETTLE}
 
 /* ---------- v1.18: the contours. The Depot's v15 kit dresses the outside of every estate building ---------- */
 const CSKINS=[],CSTYLE=[[/Euphrates Hall/,'hall'],[/State Wing/,'state'],[/Service Wing/,'service'],[/Chapel/,'chapel'],[/Greenhouse/,'glass'],[/Stable/,'stable'],[/Gatehouse/,'gate'],[/Lodge/,'lodge'],[/Farm/,'farm']];
