@@ -4392,7 +4392,9 @@ const SAL=(o,q,mid)=>{const k=kit(),G1=C.gilt,G2=C.giltD,GL='#d6e8f2',GL2='#a9c6
   /* the short rod and the canopy cup that meets the rose */
   for(let y=TC+1;y<=TC+ROD;y++){const kn=Math.abs(y-TC-ROD/2)<1;hd(k,cx,y,cz,kn?3:2,kn?G2:G1)}const TT=TC+ROD+1;if(mid){for(let t=0;t<=2;t++)hd(k,cx,TT+t,cz,6,G1)}else{hd(k,cx,TT,cz,4,G1);hd(k,cx,TT+1,cz,6,G2);hd(k,cx,TT+2,cz,7,G1)}
   return k.V};
-def('chandelierSaloon',{label:'The great chandelier of the Saloon',room:'The Saloon',act:'light',hang:true},o=>({V:SAL(o,2,false),mid:SAL(o,8,true),unit:U,glow:true,anchor:'top'}));
+def('chandelierSaloon',{label:'The great chandelier of the Saloon',room:'The Saloon',act:'light',hang:true},o=>{const V=SAL(o,2,false),M=SAL(o,8,true);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of V.values()){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2])}
+  for(const[key,v]of M)if(v[0]<x0||v[0]>x1||v[2]<z0||v[2]>z1)M.delete(key);   /* the middle tier's coarse hoops are kept inside the fine carving's box, so the swap between tiers does not move the outline (pinst_test) */
+  return{V,mid:M,unit:U,glow:true,anchor:'top'}});
 })(PROPS);
 
 /* v1.22: the Depot's room planner (v20), so the Estate can plan a room again from its own register */
