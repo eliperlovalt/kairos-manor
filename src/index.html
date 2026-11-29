@@ -3101,7 +3101,10 @@ function youLine(){const e=$('#nextAct');if(!e||!VISITOR)return;const g=youNext(
    for a visitor five are their own ("The Study" reads "Your Study"), and the Crypt Study stays as it is */
 const RNK={'The Study':'your-study','The Belvedere':'your-belvedere','The Bedchamber':'your-bedchamber','The Dressing Room':'your-dressing-room','The Bathroom':'your-bath','The Crypt Study':'crypt-study'},
   RNRE=/The (?:Study|Belvedere|Bedchamber|Dressing Room|Bathroom|Crypt Study)\b/g;
-const RN=n=>String(n).replace(RNRE,m=>{const k=RNK[m];if(OWNER){const r=PRIV.rooms&&PRIV.rooms[k];return r||m}return k==='crypt-study'?m:m.replace(/^The /,'Your ')});
+/* and three places of the grounds by their neutral names (VOXEL III's ruling): on his device his own names from the pack's places; a visitor sees these */
+const PLK={'Lower Manor':'lower-manor','Manor Green':'manor-green','The Manor Arms':'manor-arms'},PLRE=/Lower Manor|Manor Green|The Manor Arms/g;
+const RN=n=>{const t=String(n).replace(RNRE,m=>{const k=RNK[m];if(OWNER){const r=PRIV.rooms&&PRIV.rooms[k];return r||m}return k==='crypt-study'?m:m.replace(/^The /,'Your ')});
+  return OWNER&&PRIV.places?t.replace(PLRE,m=>PRIV.places[PLK[m]]||m):t};
 function youOpen(scr,sel){youLoad();YOU.scr=scr||(YOU.d?'house':'welcome');YOU.sel=sel==null?-1:sel;YOU.arm=0;if(YOU.scr==='welcome')YOU.draft={name:YOU.d?YOU.d.name:'',goals:[0,1,2,3,4].map(i=>YOU.d&&YOU.d.goals[i]?YOU.d.goals[i].t:'')};SHEET=true;$('#goal').hidden=false;youPaint()}
 function youPaint(){const P=$('#goalP'),X='<button class="x" data-y="close" aria-label="Close">&times;</button>',D=YOU.d,nm=D&&D.name?gEsc(D.name):'';let h='';
   if(YOU.scr==='welcome'){const F=YOU.draft;h=X+'<h2>'+(D?'Your name and your goals':'Welcome to Kairos Manor.')+'</h2><p class="sub">'+(D?'Change what you like. A blank line is dropped.':'I am Kairos, the butler. The house is yours. What shall I call you?')+'</p><input type="text" id="yName" maxlength="40" placeholder="Your name" value="'+gEsc(F.name)+'"><p class="sub">Up to five things you mean to get done. Leave any blank.</p>';
@@ -5328,7 +5331,7 @@ const packKeys=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.keys(o).filte
 function packClean(j){const map=(o,f)=>{const r={};for(const k of packKeys(o)){const v=f(o[k]);if(v!=null)r[k]=v}return r},id=x=>typeof x==='string'&&/^[\w:-]{1,60}$/.test(x);
   return{v:j.v|0,issued:typeof j.issued==='string'?j.issued.slice(0,40):'',urls:map(j.urls,packURL),docs:map(j.docs,packURL),
     housedocs:map(j.housedocs,a=>Array.isArray(a)?a.map(d=>Array.isArray(d)&&packTxt(d[0],120)&&packURL(d[1])?[d[0],d[1]]:null).filter(Boolean):null),
-    rooms:map(j.rooms,t=>packTxt(t,60)),house:packTxt(j.house,60),titles:map(j.titles,t=>packTxt(t,160)),
+    rooms:map(j.rooms,t=>packTxt(t,60)),house:packTxt(j.house,60),places:map(j.places,t=>packTxt(t,60)),titles:map(j.titles,t=>packTxt(t,160)),
     records:map(j.records,r=>{if(!r||typeof r!=='object'||!packTxt(r.label,160)||!Array.isArray(r.act)||!PACTS[r.act[0]])return null;const a=r.act[0],x=r.act[1];
       if((a==='nx'||a==='v23'||a==='doc')&&!id(x)||a==='cat'&&!(x==null||typeof x==='string'&&/^[\w*]{1,20}$/.test(x))||a==='info'&&!packTxt(x,240))return null;
       return{label:r.label,act:[a,x==null?null:x]}}),
@@ -6181,7 +6184,7 @@ function roomAt(bid,l,x,z){const B=BLD[bid];if(!B)return null;return B.rooms.fin
    UI: places, floors, labels, cards
    ========================================================= */
 const OUT=[{n:'The Great Cedar',p:[-50,26,125],obj:0},{n:'The Deer Park',p:[105,6,-172]},{n:'The Lake',p:[-120,4,90]},{n:'Lower Manor',p:[-150,28,276]},{n:'Manor Green',p:[150,28,276]}];
-function rail(){const r=$('#rail');r.innerHTML=BLD.slice(1).filter(b=>!b.hideWith).map(b=>`<button class="b" data-b="${b.bid}">${esc(b.short||b.name)}</button>`).join('')+OUT.map((o,i)=>`<button class="b" data-o="${i}">${esc(o.n)}</button>`).join('');
+function rail(){const r=$('#rail');r.innerHTML=BLD.slice(1).filter(b=>!b.hideWith).map(b=>`<button class="b" data-b="${b.bid}">${esc(b.short||b.name)}</button>`).join('')+OUT.map((o,i)=>`<button class="b" data-o="${i}">${esc(RN(o.n))}</button>`).join('');
   r.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>openB(+e.dataset.b));r.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const o=OUT[+e.dataset.o];close();fly(o.p,48);if(e.dataset.o==='0')showObjCard(OBJ.find(x=>x.out))})}
 function lvbar(){const e=$('#lvbar');if(OPEN_B==null||MODE!=='over'){e.hidden=true;return}const B=BLD[OPEN_B];let h=B.levels.map((l,i)=>`<button class="b${i===OPEN_L?' on':''}" data-l="${i}">${esc(l.n)}</button>`).join('');
   const tw=BLD.find(b=>b&&b.hideWith===OPEN_B);if(tw)h+=`<button class="b" data-tw="${tw.bid}">${esc(tw.name)}</button>`;if(B.hideWith)h=`<button class="b" data-tw="${B.hideWith}">${esc(BLD[B.hideWith].short||BLD[B.hideWith].name)}</button>`+h;
@@ -6191,7 +6194,7 @@ function openB(bid,l){const B=BLD[bid];OPEN_B=bid;OPEN_L=l!=null?l:(B.main||0);O
 function close(){OPEN_B=null;applyVis();lvbar();$('#card').hidden=true}
 function frameOpen(){const B=BLD[OPEN_B];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const b of B.boxes){x0=Math.min(x0,b.x0);x1=Math.max(x1,b.x1);z0=Math.min(z0,b.z0);z1=Math.max(z1,b.z1)}const sz=Math.max(x1-x0,z1-z0);fly([(x0+x1)/2,B.levels[OPEN_L].y+1,(z0+z1)/2],Math.max(28,sz*1.05))}
 let FLY=null;function fly(p,dist){const tgt=new THREE.Vector3(...p);if(ISO){const off=camera.position.clone().sub(controls.target);FLY={t0:performance.now(),a:controls.target.clone(),b:tgt,ca:camera.position.clone(),cb:tgt.clone().add(off),za:camera.zoom,zb:Math.max(1,Math.min(10,170/dist))};return}const dir=camera.position.clone().sub(controls.target);dir.y=Math.max(dir.y,0);dir.normalize();if(dir.y<.55){dir.y=.75;dir.normalize()}FLY={t0:performance.now(),a:controls.target.clone(),b:tgt,ca:camera.position.clone(),cb:tgt.clone().add(dir.multiplyScalar(dist))}}
-const actBtn=(o,i)=>`<button class="b${o.a[0]==='cat'?'':' on'}" data-a="${i}">${esc(o.n)}</button>`;
+const actBtn=(o,i)=>`<button class="b${o.a[0]==='cat'?'':' on'}" data-a="${i}">${esc(RN(o.n))}</button>`;
 let CARD_ACTS=[];
 function showRoomCard(R){const hs=HOUSES[R.h];const acts=OBJ.filter(o=>o.room===R).map(o=>({n:o.n,a:o.a}));if(hs&&!TEMPLATE&&OWNER){for(const d of HOUSEDOCS[R.h]||[])acts.push({n:d[0],a:['doc',d[1]]});acts.push({n:'The '+hs[0]+' toolkits',a:['cat',R.h]})}CARD_ACTS=acts;
   const c=$('#card');c.style.setProperty('--c',hs?hs[2]:'#D4AF37');c.innerHTML=`<button class="x" aria-label="Close">&times;</button><h2>${esc(RN(R.n))}${hs&&hs[1]===R.n?' (main room)':''}</h2><div class="h">${esc(BLD[R.bid].short||BLD[R.bid].name)} . ${esc(BLD[R.bid].levels[R.l].n)}${hs?' . '+esc(hs[0]+', '+hs[1]):''}</div>${R.w&&OWNER?`<p>${esc(R.w)}</p>`:''}<div class="acts">${acts.map(actBtn).join('')||'<span class="meta">Nothing to open here yet.</span>'}</div>`;
@@ -6201,7 +6204,7 @@ function showObjCard(o){if(!o)return;CARD_ACTS=[{n:o.n,a:o.a}];const c=$('#card'
 const LBL=$('#labels');const V3=new THREE.Vector3();let labelEls=[];
 function buildLabels(){LBL.innerHTML='';labelEls=[];if(MODE!=='over')return;
   if(OPEN_B==null){for(const B of BLD.slice(1)){if(B.hideWith)continue;const e=document.createElement('div');e.className='lab';e.textContent=B.short||B.name;e.onclick=()=>openB(B.bid);LBL.appendChild(e);labelEls.push({e,p:B.lab})}
-    for(const o of OUT){const e=document.createElement('div');e.className='lab';e.style.setProperty('--c','#3fa34d');e.textContent=o.n;e.onclick=()=>{fly(o.p,48);if(o.obj===0)showObjCard(OBJ.find(x=>x.out))};LBL.appendChild(e);labelEls.push({e,p:o.p})}}
+    for(const o of OUT){const e=document.createElement('div');e.className='lab';e.style.setProperty('--c','#3fa34d');e.textContent=RN(o.n);e.onclick=()=>{fly(o.p,48);if(o.obj===0)showObjCard(OBJ.find(x=>x.out))};LBL.appendChild(e);labelEls.push({e,p:o.p})}}
   else{const B=BLD[OPEN_B];const seen=new Set();for(const R of B.rooms.filter(r=>r.l===OPEN_L)){if(seen.has(R.n))continue;seen.add(R.n);const e=document.createElement('div');e.className='lab room';const hs=HOUSES[R.h];e.style.setProperty('--c',hs?hs[2]:'#D4AF37');e.textContent=R.n;e.onclick=()=>showRoomCard(R);LBL.appendChild(e);labelEls.push({e,p:[R.c[0],R.y+4,R.c[2]]})}}}
 let lblKey='';
 const LBLSZ=new Map();   /* a label's size, measured once by its text: measuring every frame forced the page to lay itself out again */

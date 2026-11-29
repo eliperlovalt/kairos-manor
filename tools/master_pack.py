@@ -36,7 +36,7 @@ V = 2
 LINK_MAX = 32768          # characters of the link's payload; past this the pack travels as a file
 LEFT_OUT = {'obsidian', 'silver', 'pink'}
 HOUSES = {'gold', 'silver', 'white', 'copper', 'blue', 'yellow', 'green', 'violet', 'orange', 'grey', 'obsidian', 'brown', 'pink', 'red'}
-TOP = {'kind', 'v', 'issued', 'registry', 'minHouse', 'source', 'urls', 'docs', 'housedocs', 'rooms', 'titles', 'records', 'book', 'extra', 'house'}
+TOP = {'kind', 'v', 'issued', 'registry', 'minHouse', 'source', 'urls', 'docs', 'housedocs', 'rooms', 'titles', 'records', 'book', 'extra', 'house', 'places'}
 ACTS = {'nx', 'v23', 'cat', 'info', 'doc', 'code'}    # code: a label set in the house's code or a key of PLAIN, not a room row
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the House Book's clean(): beside GOLEM's tools (..\archive), or named by EH_HOUSE_BOOK when these run from the house repo's tools/
@@ -179,6 +179,10 @@ def check(p, stored_issued=None, with_node=True):
     h = p.get('house')
     if h is not None and (not isinstance(h, str) or not 0 < len(h) <= 60 or re.search(r'[<>\x00-\x1f]', h)):
         out.append('house is not a short name (60 characters at most, no markup)')
+    pl = p.get('places', {})
+    if not isinstance(pl, dict) or len(pl) > 8 or any(not re.match(r'^[a-z0-9-]{1,60}$', str(k)) or not isinstance(v, str) or not 0 < len(v) <= 60
+                                                   or re.search(r'[<>\x00-\x1f]', v) for k, v in pl.items()):
+        out.append('places is not a map of neutral ids to short names (8 at most, no markup)')
     ex = p.get('extra', [])
     if not isinstance(ex, list) or len(ex) > 8 or any(
             not isinstance(e, dict) or set(e) != {'room', 'label', 'act'} or not re.match(r'^[a-z0-9-]{1,60}$', str(e['room']))

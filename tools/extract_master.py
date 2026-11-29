@@ -90,6 +90,12 @@ def house_name(src):
     return h if h and h != PUBLIC_HOUSE else None
 
 
+def place_names(src, pairs):
+    """His names for the places of the grounds, from the private map's place entries (not the main building, which is house):
+    {neutral id of the new name: old name} for each old name found in the source at the commit. The tool spells none of them."""
+    return {neutral_id(new): old for old, new in pairs if new != PUBLIC_HOUSE and old in src}
+
+
 def lift(src, register):
     """The three kinds, from the source text and the register text. Returns (titles, records, rooms, others)."""
     plain = set()
@@ -212,6 +218,7 @@ def lifted(p):
     out += [('labels', k, r['label']) for k, r in p['records'].items() if r.get('own')]
     out += [('rooms', 'room #%d (%s)' % (i, k), v) for i, (k, v) in enumerate(p['rooms'].items(), 1)]
     out += [('acts', k, r['act'][1]) for k, r in p['records'].items() if k in LIFT_ACT and r['act'][0] == 'info' and r['act'][1]]
+    out += [('places', k, v) for k, v in (p.get('places') or {}).items() if isinstance(v, str) and v]
     if isinstance(p.get('house'), str) and p['house']:
         out.append(('house', 'house', p['house']))
     return out
@@ -309,6 +316,7 @@ def main(argv=None):
             s.add_argument('--out', required=True)
             s.add_argument('--links')
             s.add_argument('--book')
+            s.add_argument('--map', help='the private room map: its place entries give his names for the places of the grounds')
             s.add_argument('--extra', help='a small JSON file in the vault: [{room, label, url}], records that are not in the source (WO-A3 step 6)')
             s.add_argument('--issued')
     lk = sub.add_parser('leak')
@@ -337,6 +345,10 @@ def main(argv=None):
         p = MP.blank(issued)
         p['source'] = {'commit': o.commit}
         p.update(titles=titles, records=records, rooms=rooms, house=house_name(src))
+        if getattr(o, 'map', None):
+            with open(o.map, encoding='utf-8') as f:
+                m = json.load(f)
+            p['places'] = place_names(src, [(k, v['new']) for k, v in m.items() if not k.startswith('_') and isinstance(v, dict) and v.get('place') is True])
         if o.links:
             with open(o.links, encoding='utf-8') as f:
                 v1 = MP.normalize(json.load(f))
