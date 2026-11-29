@@ -242,6 +242,46 @@ def leak_count(p, files):
     return res, by, keys
 
 
+def words_scan(o):
+    """Each given word (whole word, any case) in every text file of a tree or a commit, in the two groups: line numbers for what a
+    visitor is served and for src/, counts for the rest. The words come from the command line or the private map, and are
+    told by number (#1, #2, ...), never printed. Exit 0: this is for a person to look, not a gate."""
+    words = list(o.words or [])
+    if o.words_map:
+        with open(o.words_map, encoding='utf-8') as f:
+            words += [w for w in json.load(f).get('_words', []) if isinstance(w, str) and w.strip()]
+    if not words:
+        print('leak --words needs words (on the command line, or a _words list in the map)')
+        return 2
+    if o.tree:
+        files = MP.tree_texts(o.tree)
+    elif o.repo and o.commit:
+        files = MP.commit_texts(o.repo, o.commit)
+    else:
+        print('leak --words needs --tree, or --repo and --commit')
+        return 2
+    print('Words: %d; text files read: %d. Words are told by number, in the order given.' % (len(words), len(files)))
+    for i, w in enumerate(words, 1):
+        rx = re.compile(r'(?<![\w])' + re.escape(w) + r'(?![\w])', re.I)
+        near, rest, total = [], [], 0
+        for f in sorted(files):
+            t = files[f]
+            hits = [t.count('\n', 0, m.start()) + 1 for m in rx.finditer(t)]
+            if not hits:
+                continue
+            total += len(hits)
+            if served(f) or f.startswith('src/'):
+                near.append('%s%s lines %s' % (f, ' [served]' if served(f) else '', ', '.join(map(str, sorted(set(hits))[:40]))))
+            else:
+                rest.append('%s (%d)' % (f, len(hits)))
+        print('word #%d: %d in all' % (i, total))
+        for x in near:
+            print('  ' + x)
+        if rest:
+            print('  the rest of the repo: ' + ', '.join(rest))
+    return 0
+
+
 def history(p, o):
     """Every commit reachable from every ref of the repo: each text blob is read once (git cat-file, streamed), every lifted string
     and old room name is looked for in it, and the hits are told by kind, by path (served or the rest) and by commit count. Counts and keys only."""
@@ -320,7 +360,9 @@ def main(argv=None):
             s.add_argument('--extra', help='a small JSON file in the vault: [{room, label, url}], records that are not in the source (WO-A3 step 6)')
             s.add_argument('--issued')
     lk = sub.add_parser('leak')
-    lk.add_argument('--pack', required=True)
+    lk.add_argument('--pack', help='the pack (not needed for --words alone)')
+    lk.add_argument('--words', nargs='+', help='words to count in every text file, for a person to look at (never printed back: told by number)')
+    lk.add_argument('--words-map', help="a private map whose '_words' list gives the words")
     lk.add_argument('--tree')
     lk.add_argument('--repo')
     lk.add_argument('--commit')
@@ -376,6 +418,11 @@ def main(argv=None):
             len(titles), len(records), len(rooms), len(p['urls']), 'a book' if p['book'] else 'no book', mode))
         return 0
 
+    if o.words or o.words_map:
+        return words_scan(o)
+    if not o.pack:
+        print('leak needs --pack')
+        return 2
     with open(o.pack, encoding='utf-8') as f:
         p = json.load(f)
     if o.history:
