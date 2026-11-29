@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+# the split tools' output: a master pack, its link and its file never go into this repo (WO-A3)
+master.json
+*.pack.json
+master-link*.txt
+room_map*.json
+*.PRIVATE.json
+_testwork/

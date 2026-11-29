@@ -1567,40 +1567,40 @@ function genBuildings(){
     doors:[[-1,8,30,1,13,30],[-12,8,-66,-10,13,-66],[-1,8,-66,1,13,-66],[-64,1,-53,-64,5,-52],[-1,39,-32,1,43,-32],[-8,18,30,-7,22,30],[7,18,30,8,22,30]],   /* v1.37: wall plan moves 11 and 12 (A4), glazed doors from the Orange and Grey Bedrooms onto the south balcony; the Depot's contours dress them as balcony door cases */
     rooms:[
      /* below stairs */
-     ['The Kitchen','brown','kitchen',0,-64,-66,-32,-38,'The Household Staff',[['The Pantry Book: the grounds, a meal plan and a prep guide',V('pantry'),'pantry']]],['The Scullery','brown','empty',0,-32,-66,-16,-52,''],['The Still Room','brown','empty',0,-32,-52,-16,-41,''],
+     ['The Kitchen','brown','kitchen',0,-64,-66,-32,-38,'The Household Staff',[['The pantry book',PRow('house:pantry'),'pantry']]],['The Scullery','brown','empty',0,-32,-66,-16,-52,''],['The Still Room','brown','empty',0,-32,-52,-16,-41,''],
      ['The Larders','brown','empty',0,-16,-66,26,-52,''],['The Steward\'s Room','brown','empty',0,26,-66,44,-42,''],['The Beer Cellar','brown','empty',0,44,-66,64,-42,''],
      ['The Butler\'s Pantry','brown','pantry',0,-64,-38,-40,-18,'The Household Staff'],['The Silver Safe','brown','empty',0,-64,-18,-40,-8,''],['The Housekeeper\'s Room','brown','office',0,-64,-8,-40,10,'The Household Staff'],
      ['The Linen Room','brown','empty',0,-64,10,-40,30,''],['The Women\'s Stair',null,'empty',0,-40,-33,-24,-22,''],['The Servants\' Hall','brown','servants',0,-20,-36,20,-4,'The Household Staff'],
      ['The Men\'s Stair',null,'empty',0,24,-36,40,-22,''],['The Wine Cellar','brown','cellar',0,40,-42,64,6,'The Household Staff'],['The Lift to the Servery',null,'empty',0,-40,-8,-26,4,''],
      ['The Boot Room','brown','bootroom',0,-40,10,-20,30,'The Household Staff'],['The Lamp Room','brown','empty',0,-20,10,-4,30,''],['The Brushing Room','brown','empty',0,-4,10,12,30,''],['The Coal Store','brown','empty',0,12,10,28,30,''],
      /* the state floor */
-     ['The Estate Office','silver','P',1,-64,-66,-44,-42,'The Counting House',[['The ledger book',V('ledger'),'ledger'],['The strongbox: the Car Fund',V('ledger'),'box']]],
-     ['The Business Room','silver','P',1,-44,-66,-24,-42,'The Exchange',[['The ticker desk: the Wager Desk',V('wager'),'ticker'],['The Money Desks',V('ledger'),'c']]],
-     ['The Great Hall','gold','P',1,-24,-66,24,-42,'The Hall',[['Kairos, at the Bisellium',V23('kairos'),'kairos'],['The long table: Brief and In-Tray',V('datahub:bridge'),'table']],{tall:2,dd:1}],
-     ['The Map Room','gold','P',1,24,-66,44,-42,'The War Room',[['The map table: the Road to the Summit',V('nepsis'),'c'],['The focus tree',V23('carving'),'globe']]],
-     ['The Muniment Room','white','P',1,44,-66,64,-42,'The Sealed Archive',[['The deed chests: the Rules',V('rules'),'c'],['The sealed chests',INFO('The vault lives on Kitezh only. Nothing sealed is kept in the cloud.'),'chest2']]],
+     ['The Estate Office','silver','P',1,-64,-66,-44,-42,'The Counting House',[['The ledger book',PRow('estate-office:ledger'),'ledger'],['The strongbox',PRow('estate-office:box'),'box']]],
+     ['The Business Room','silver','P',1,-44,-66,-24,-42,'The Exchange',[['The ticker desk',PRow('business-room:ticker'),'ticker'],['The desks',PRow('business-room:c'),'c']]],
+     ['The Great Hall','gold','P',1,-24,-66,24,-42,'The Hall',[['Kairos, at the Bisellium',PRow('great-hall:kairos'),'kairos'],['The long table',PRow('great-hall:table'),'table']],{tall:2,dd:1}],
+     ['The Map Room','gold','P',1,24,-66,44,-42,'The War Room',[['The map table',PRow('map-room:c'),'c'],['The tree of goals',PRow('map-room:globe'),'globe']]],
+     ['The Muniment Room','white','P',1,44,-66,64,-42,'The Sealed Archive',[['The deed chests',PRow('muniment-room:c'),'c'],['The sealed chests',INFO('The vault lives on Kitezh only. Nothing sealed is kept in the cloud.'),'chest2']]],
      ['The State Dining Room',null,'P',1,-64,-42,-40,-12,'',[],{dd:1}],['The Servery',null,'empty',1,-64,-12,-40,6,''],
      ['The Oak Stair',null,'empty',1,-40,-42,-20,-22,''],['The Billiard Room',null,'P',1,-40,-22,-20,0,''],
-     ['The Saloon','gold','P',1,-20,-36,20,-4,'The Forum',[['The week in review',V('datahub:desk'),'c']],{tall:2,dd:1}],
+     ['The Saloon','gold','P',1,-20,-36,20,-4,'The Forum',[['The side table',PRow('saloon:c'),'c']],{tall:2,dd:1}],
      ['The Grand Stair',null,'empty',1,20,-42,40,-18,''],['The Gun Room',null,'P',1,20,-18,40,0,''],
-     ['The Double Library','copper','P',1,40,-42,64,6,'The Scriptorium',[['The card catalog: every toolkit',CAT(null),'catalog'],['The house files',CAT('*'),'files'],['The shelves: Reading List and Quotes',V('library'),'shelves'],['The Manual',['doc',(PRIV.docs||{}).manual||null],'manual']]],
-     ['The Drawing Room','pink','P',1,-64,6,-34,30,'The Court',[['The portrait wall: Public Figures',V('datahub:fig'),'portraits'],['The Thought Web',V23('people'),'c']]],
+     ['The Double Library','copper','P',1,40,-42,64,6,'The Scriptorium',[['The card catalog',PRow('double-library:catalog'),'catalog'],['The cabinet of files',PRow('double-library:files'),'files'],['The shelves',PRow('double-library:shelves'),'shelves'],['The house book',PRow('double-library:manual'),'manual']]],
+     ['The Drawing Room','pink','P',1,-64,6,-34,30,'The Court',[['The portrait wall',PRow('drawing-room:portraits'),'portraits'],['The cabinet',PRow('drawing-room:c'),'c']]],
      ['The Music Room',null,'P',1,-34,6,-12,30,''],['The Entrance Hall',null,'P',1,-12,6,12,30,'',[],{dd:1}],['The Smoking Room',null,'P',1,12,6,34,30,''],
-     ['The Morning Room','pink','P',1,34,6,64,30,'The Heart',[['The address book: the Circle',V('people'),'book']]],
+     ['The Morning Room','pink','P',1,34,6,64,30,'The Heart',[['The address book',PRow('morning-room:book'),'book']]],
      /* the first floor */
      ['The Gold Bedroom',null,'P',2,-64,-66,-44,-46,''],
-     ['The Long Gallery','violet','P',2,-44,-66,44,-52,'The Margin, The Press, The Atelier',[['The writing desk: Marginalia',V('library'),'desk']]],
+     ['The Long Gallery','violet','P',2,-44,-66,44,-52,'The Margin, The Press, The Atelier',[['The writing desk',PRow('long-gallery:desk'),'desk']]],
      ['The Silver Bedroom',null,'P',2,44,-66,64,-46,''],['The White Bedroom',null,'P',2,-64,-46,-40,-28,''],['The Copper Bedroom',null,'P',2,-64,-28,-40,-11,''],
      ['The Blue Bedroom',null,'P',2,-64,-11,-40,6,''],['The Oak Stair Landing',null,'empty',2,-40,-46,-24,-28,''],['The Red Stair',null,'empty',2,-40,-28,-24,-12,''],['The Yellow Bedroom',null,'P',2,-40,-12,-24,6,''],
      ['The Saloon Gallery','gold','P',2,-24,-42,24,0,'The Forum',[],{tall:1}],['The Grand Stair Landing',null,'empty',2,24,-46,40,-22,''],['The Green Bedroom',null,'P',2,24,-22,40,0,''],
-     ['The Calendar Room','copper','P',2,40,-46,64,-28,'The Calendar',[['The wall calendar: the Day and Deadlines',V('orders'),'cal'],['Orders by Color',V23('orders'),'c']]],
-     ['The Registry','copper','P',2,40,-28,64,-12,'The Registry',[['The bound register: the roster',V('roster'),'book']]],
-     ['The Schoolroom','gold','P',2,40,-12,64,6,'The Institute',[['The slate: set a goal',['goal'],'slate'],['The reading list',V('library'),'c']]],
+     ['The Calendar Room','copper','P',2,40,-46,64,-28,'The Calendar',[['The wall calendar',PRow('calendar-room:cal'),'cal'],['The orders board',PRow('calendar-room:c'),'c']]],
+     ['The Registry','copper','P',2,40,-28,64,-12,'The Registry',[['The bound register',PRow('registry:book'),'book']]],
+     ['The Schoolroom','gold','P',2,40,-12,64,6,'The Institute',[['The slate: set a goal',['goal'],'slate'],['The reading list',PRow('schoolroom:c'),'c']]],
      ['The Violet Bedroom',null,'P',2,-64,6,-40,30,''],['The Pink Bedroom',null,'P',2,-40,6,-18,30,''],['The Orange Bedroom',null,'P',2,-18,6,0,30,''],['The Grey Bedroom',null,'P',2,0,6,16,30,''],
-     ['The Dressing Room',null,'P',2,16,6,34,14,''],['The Bathroom',null,'P',2,16,14,34,22,''],['The Study',null,'P',2,16,22,34,30,'',[['The commonplace book: his Notes',V('notes'),'desk']]],
-     ['The Bedchamber',null,'P',2,34,6,64,30,'',[['The bedside journal: the Day and the Night Watch',V('orders'),'journal']]],
+     ['The Dressing Room',null,'P',2,16,6,34,14,''],['The Bathroom',null,'P',2,16,14,34,22,''],['The Study',null,'P',2,16,22,34,30,'',[['The commonplace book',PRow('schoolroom:desk'),'desk']]],
+     ['The Bedchamber',null,'P',2,34,6,64,30,'',[['The bedside journal',PRow('schoolroom:journal'),'journal']]],
      /* the second floor */
-     ['The Day Nursery','pink','empty',3,-64,-66,-40,-46,''],['The Night Nursery','pink','empty',3,-40,-66,-16,-46,''],['The Governess\'s Room','gold','empty',3,-16,-66,0,-50,''],['The Genizah Writing Room','green','empty',3,0,-66,16,-50,'',[['The writing table: the Genizah',V('genizah'),'desk']]],
+     ['The Day Nursery','pink','empty',3,-64,-66,-40,-46,''],['The Night Nursery','pink','empty',3,-40,-66,-16,-46,''],['The Governess\'s Room','gold','empty',3,-16,-66,0,-50,''],['The Genizah Writing Room','green','empty',3,0,-66,16,-50,'',[['The writing table',PRow('schoolroom:desk-2'),'desk']]],
      ['The Laboratory','yellow','lab',3,16,-66,40,-46,'The Laboratory'],['The Convalescent Ward','yellow','ward',3,40,-66,64,-34,'The Medicae'],['The Sewing Room','brown','empty',3,40,-34,64,-22,''],['The Upper Linen Room','brown','empty',3,40,-22,64,-10,''],
      ['The Red Staircase',null,'empty',3,-40,-28,-25,-12,''],['The Bachelors\' Corridor',null,'empty',3,-64,6,64,14,''],...guests,
      /* the attics */
@@ -1608,8 +1608,8 @@ function genBuildings(){
      ['The Box Room','brown','empty',4,-24,14,0,30,''],['The Cistern Room','brown','empty',4,0,14,24,30,''],
      /* the towers */
      ['The Flag Room','gold','empty',5,-64,-66,-44,-46,''],['The Clock Room','copper','empty',5,44,-66,64,-46,''],['The Water Tower','orange','empty',5,-64,10,-44,30,''],['The Belvedere',null,'empty',5,44,10,64,30,''],
-     ['The Wireless Room','blue','wireless',5,-12,-32,12,-8,'The Bridge',[['The wireless set: the Edition',V('datahub:edition'),'set'],['The alert desk: Desks and Alerts',V('datahub:desk'),'desk']]],
-     ['The Observatory','blue','observatory',6,-12,-32,12,-8,'The Helm',[['The holo globe',V('datahub:globe'),'globe'],['The AI Frontier',V('datahub:ai'),'c']]]]});
+     ['The Wireless Room','blue','wireless',5,-12,-32,12,-8,'The Bridge',[['The wireless set',PRow('schoolroom:set'),'set'],['The desk',PRow('schoolroom:desk-3'),'desk']]],
+     ['The Observatory','blue','observatory',6,-12,-32,12,-8,'The Helm',[['The holo globe',PRow('schoolroom:globe'),'globe'],['The cabinet',PRow('schoolroom:c-2'),'c']]]]});
   const B1=hall.bid;
   /* the Saloon: two storeys, a railed gallery round it, a glass lantern over it */
   CUR=B1;fill(-19,17,-35,19,24,-5,0);
@@ -1690,11 +1690,11 @@ function genBuildings(){
   const chp=building({name:'The Chapel',lab:[-158,22,-88],levels:[{n:'The crypt',y:-5},{n:'The nave',y:0}],floor0:P('#7d7468'),floorN:P('#b8b0a2'),part:C.chapel,
     boxes:[{x0:-176,z0:-91,x1:-168,z1:-85,roofY:24,roof:'spire',wall:C.chapel,roofC:C.chapelRoof,trim:P('#e9e4d8')},{x0:-168,z0:-94,x1:-142,z1:-82,roofY:14,roof:'gableX',ov:[0,1,1,1],wall:C.chapel,roofC:C.chapelRoof,trim:P('#e9e4d8'),winRows:[2,9],winEvery:4}],
     doors:[[-176,1,-89,-176,4,-87],[-168,1,-88,-168,4,-86],[-156,1,-82,-154,5,-82]],   /* v1.37: wall plan move 23, the nave door one south, clear of the porch stair */
-    rooms:[['The Crypt Study','white','crypt',0,-168,-94,-142,-82,'Pardes',[['The study table: the Pardes',V('pardes'),'table']]],['The Vestry','white','empty',0,-176,-91,-168,-85,'The Chapel'],
+    rooms:[['The Crypt Study','white','crypt',0,-168,-94,-142,-82,'Pardes',[['The study table',PRow('schoolroom:table'),'table']]],['The Vestry','white','empty',0,-176,-91,-168,-85,'The Chapel'],
            ['The Nave','white','nave',1,-168,-94,-142,-82,'The Chapel',[['The altar',INFO('A quiet place. Kairos keeps no sermons here.'),'altar']]],['The Tower Porch','white','porch',1,-176,-91,-168,-85,'The Chapel']]});
   building({name:'The Greenhouse',lab:[168,18,-33],levels:[{n:'The Greenhouse',y:0}],part:C.white,
     boxes:[{x0:146,z0:-44,x1:190,z1:-22,roofY:8,roof:'arch',glassWalls:true}],doors:[[167,1,-22,169,5,-22],[146,1,-34,146,5,-32]],
-    rooms:[['The Engine Room','green','engine',0,146,-44,158,-22,'The Core, The Wire'],['The Orangery Laboratory','green','orangery',0,158,-44,178,-22,'The Mind, The Black Ice',[['The workbench terminal: the AI Frontier',V('datahub:ai'),'bench']]],['The Genizah','green','genizah',0,178,-44,190,-22,'The Genizah']]});
+    rooms:[['The Engine Room','green','engine',0,146,-44,158,-22,'The Core, The Wire'],['The Orangery Laboratory','green','orangery',0,158,-44,178,-22,'The Mind, The Black Ice',[['The workbench',PRow('schoolroom:bench'),'bench']]],['The Genizah','green','genizah',0,178,-44,190,-22,'The Genizah']]});
   const lodg=[];const lx=[72,83,94,105,116,126,136];for(let i=0;i<6;i++)lodg.push(['Lodging '+RN[i],'obsidian','empty',1,lx[i],-112,lx[i+1],-98,'']);
   const lz=[-98,-89,-81,-72,-64];for(let i=0;i<4;i++)lodg.push(['Lodging '+RN[i+6],'obsidian','empty',1,72,lz[i],86,lz[i+1],'']);
   const BRN=P('#3d3a40');
@@ -1922,7 +1922,7 @@ function lampsClear(){if(!KIT||!LAMPXZ.length)return 0;let moved=0,out=0;const l
   TREES=TREEPL.length;return{moved,out}}
 function genTreesKit(){CUR=0;const room=(x,z,r)=>{for(let a=0;a<8;a++)if(blocked(Math.round(x+Math.cos(a*.785)*r),Math.round(z+Math.sin(a*.785)*r)))return false;return true};
   /* the Great Oak, the largest tree on the estate */
-  plantTree('greatCedar',-50,125,1.25);OBJ.push({n:'The Great Cedar: the Great Tree',a:['nx','tree'],x:-50,y:1,z:125,bid:0,l:0,room:null,out:'The Great Cedar'});
+  plantTree('greatCedar',-50,125,1.25);OBJ.push({n:PLab('code:1','The Great Cedar'),a:['nx','tree'],x:-50,y:1,z:125,bid:0,l:0,room:null,out:'The Great Cedar'});
   /* the cypress avenue, from the forecourt to the gate and on to the village road */
   for(let z=92;z<=188;z+=9)for(const x of[-8,8])plantTree('cypress',x,z,1);for(let z=216;z<=264;z+=12)for(const x of[-9,9])plantTree('cypress',x,z,.9);
   /* the park: oaks in open ground, cedars as specimens, willows by the water, olives and cypresses for the south */
@@ -1938,7 +1938,7 @@ function genTrees(){CUR=0;if(KIT){genTreesKit();return}
   /* the Great Oak */
   if(ST.cards)INTREE=1;{const x=-50,z=125;for(let y=1;y<=11;y++)fill(x-1,y,z-1,x+1,y,z+1,C.woodD);for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]])for(let k=1;k<=5;k++)S(x+dx*(1+k),9+Math.floor(k/2),z+dz*(1+k),C.woodD);
    for(let dx=-10;dx<=10;dx++)for(let dy=-6;dy<=7;dy++)for(let dz=-10;dz<=10;dz++){const d=Math.hypot(dx,dy*1.4,dz);if(d<=10.2&&d>8.4&&rnd()>.1)S(x+dx,15+dy,z+dz,LEAF.gold[Math.floor(rnd()*3)])}
-   OBJ.push({n:'The Great Cedar: the Great Tree',a:['nx','tree'],x,y:1,z,bid:0,l:0,room:null,out:'The Great Cedar'})}INTREE=0;if(ST.cards)TLIST.push({x:-50,z:125,g:1,kind:'oak',s:1});
+   OBJ.push({n:PLab('code:2','The Great Cedar'),a:['nx','tree'],x,y:1,z,bid:0,l:0,room:null,out:'The Great Cedar'})}INTREE=0;if(ST.cards)TLIST.push({x:-50,z:125,g:1,kind:'oak',s:1});
   for(let z=92;z<=188;z+=9)for(const x of[-8,8])if(tree(x,z,'green',.95))TREES++;
   const inner=(x,z)=>Math.abs(x)<WALL-4&&Math.abs(z)<WALL-4;
   for(let i=0;i<3600&&TREES<680;i++){const x=Math.round(-WALL+6+rnd()*(2*WALL-12)),z=Math.round(-WALL+6+rnd()*(2*WALL-12));if(blocked(x,z))continue;
@@ -3096,8 +3096,11 @@ function youStore(){try{if(YOU.d)localStorage.setItem(YOU.k,JSON.stringify(YOU.d
 const youClean=o=>{if(!o||typeof o!=='object'||!Array.isArray(o.goals))return null;const cut=(t,n)=>String(t==null?'':t).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);return{v:1,name:cut(o.name,40),seen:1,goals:o.goals.slice(0,5).map(g=>({t:cut(g&&g.t,80),step:cut(g&&g.step,120),done:Math.max(0,Math.min(999,(g&&g.done)|0))})).filter(g=>g.t)}};
 const youNext=()=>{if(!YOU.d)return null;for(const g of YOU.d.goals)if(g.t)return g;return null};
 function youLine(){const e=$('#nextAct');if(!e||!VISITOR)return;const g=youNext(),on=!!g&&MODE!=='walk';e.textContent=on?'Next: '+(g.step||g.t):'';e.hidden=!on}
-/* a room of the owner's is the visitor's own: "The Study" reads "Your Study" */
-const RN=n=>VISITOR?String(n).replace(/His Grace's/g,'Your'):n;
+/* WO-A3: the six rooms of the owner's carry neutral names in this file. On his device each reads his own name from the pack's rooms (by neutral id);
+   for a visitor five are their own ("The Study" reads "Your Study"), and the Crypt Study stays as it is */
+const RNK={'The Study':'your-study','The Belvedere':'your-belvedere','The Bedchamber':'your-bedchamber','The Dressing Room':'your-dressing-room','The Bathroom':'your-bath','The Crypt Study':'crypt-study'},
+  RNRE=/The (?:Study|Belvedere|Bedchamber|Dressing Room|Bathroom|Crypt Study)\b/g;
+const RN=n=>String(n).replace(RNRE,m=>{const k=RNK[m];if(OWNER){const r=PRIV.rooms&&PRIV.rooms[k];return r||m}return k==='crypt-study'?m:m.replace(/^The /,'Your ')});
 function youOpen(scr,sel){youLoad();YOU.scr=scr||(YOU.d?'house':'welcome');YOU.sel=sel==null?-1:sel;YOU.arm=0;if(YOU.scr==='welcome')YOU.draft={name:YOU.d?YOU.d.name:'',goals:[0,1,2,3,4].map(i=>YOU.d&&YOU.d.goals[i]?YOU.d.goals[i].t:'')};SHEET=true;$('#goal').hidden=false;youPaint()}
 function youPaint(){const P=$('#goalP'),X='<button class="x" data-y="close" aria-label="Close">&times;</button>',D=YOU.d,nm=D&&D.name?gEsc(D.name):'';let h='';
   if(YOU.scr==='welcome'){const F=YOU.draft;h=X+'<h2>'+(D?'Your name and your goals':'Welcome to Kairos Manor.')+'</h2><p class="sub">'+(D?'Change what you like. A blank line is dropped.':'I am Kairos, the butler. The house is yours. What shall I call you?')+'</p><input type="text" id="yName" maxlength="40" placeholder="Your name" value="'+gEsc(F.name)+'"><p class="sub">Up to five things you mean to get done. Leave any blank.</p>';
@@ -3324,7 +3327,7 @@ def('bookcase',{label:'Library bookcase',room:'Double Library, Business Room',ac
   for(let x=-W;x<=W;x+=2)k.put(x,H+2,3,C.gilt);return{V:k.V,size:[(2*W+1)/8.7,(H+3)/8.7,.7]}});
 def('cardCatalog',{label:'Card catalog',room:'Double Library',act:'touch: all 141 toolkits'},o=>{const k=kit();
   k.box(-6,0,-3,6,3,3,C.oak);k.box(-7,4,-4,7,17,3,C.oak);for(let x=-6;x<=5;x+=3)for(let y=5;y<=16;y+=3){k.box(x,y,4,x+1,y+1,4,C.oakL,'door');k.put(x,y,5,C.brass)}k.box(-7,18,-4,7,18,4,C.oakL);return{V:k.V,size:[1.7,2.1,.9]}});
-def('deedChest',{label:'Deed chest',room:'Muniment Room',act:'open: the Rules'},o=>{const k=kit();
+def('deedChest',{label:'Deed chest',room:'Muniment Room',act:'open: a record'},o=>{const k=kit();
   k.box(-6,0,-4,6,7,4,C.oak);for(const x of[-6,-2,2,6])k.box(x,0,-4,x,7,4,C.iron);k.box(-6,8,-4,6,10,4,C.oakL,'lid');k.box(-6,9,-4,6,9,4,C.iron,'lid');k.box(-1,5,5,1,7,5,C.brass);k.put(0,6,6,C.black);return{V:k.V,size:[1.5,1.2,1]}});
 def('strongbox',{label:'Strongbox and ledger',room:'Estate Office',act:'open: the treasury'},o=>{const k=kit();
   k.box(-5,0,-4,5,9,4,C.slate);k.box(-4,1,5,4,8,5,C.ironL,'door');k.disc(0,5,6,1,C.brass);k.put(0,5,7,C.brass);k.box(-5,10,-4,5,10,4,C.iron);
@@ -3390,7 +3393,7 @@ def('globe',{label:'Globe on a stand',room:'Schoolroom, Map Room, Library',act:'
   for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++)for(let z=-5;z<=5;z++){const q=x*x+y*y+z*z;if(q>30||q<14)continue;const n=Math.sin(x*.9+sd+y*.5)+Math.cos(z*.8-y*.6+sd*.6)+Math.sin((x+z)*.45+sd*1.3);
     k.put(x,cy+y,z,Math.abs(y)>=5?'#eef2f4':n>1.55?'#c9b88a':n>.75?((x+y+z)&1?'#5f8a4a':'#6b9654'):((x*3+y+z*5)%4?sea:sea2),'face')}
   for(let x=-7;x<=7;x++)for(let y=-7;y<=7;y++){const q=x*x+y*y;if(q>=37&&q<=50)k.put(x,cy+y,0,G)}k.put(0,cy+6,0,G);k.put(0,cy-6,0,G);k.put(0,cy+8,0,G);return{V:k.V,size:[1.5,2.8,1.3]}});
-def('wireless',{label:'The wireless set',room:'Wireless Room',act:'touch: the Edition and alerts'},o=>{const k=kit();
+def('wireless',{label:'The wireless set',room:'Wireless Room',act:'touch: a record'},o=>{const k=kit();
   k.box(-8,0,-4,8,10,4,C.wal);k.box(-7,11,-4,7,20,3,C.wal);k.box(-6,12,4,6,19,4,'#c9b28a','face');for(let x=-5;x<=5;x+=2)for(let y=13;y<=18;y+=2)k.put(x,y,5,C.wal);
   for(const x of[-5,0,5]){k.disc(x,7,5,1,C.brass);k.put(x,7,6,C.black)}k.box(-3,3,5,3,4,5,C.flame,'flame');k.box(0,21,0,0,30,0,C.brass);k.box(-6,30,0,6,30,0,C.brass);return{V:k.V,size:[2,3.6,1]}});
 def('telescope',{label:'Telescope',room:'Observatory',act:'look'},o=>{const k=kit();
@@ -3613,7 +3616,7 @@ def('lectern',{label:'Eagle lectern',room:'Chapel',act:'read'},o=>{const k=kit()
   k.box(-3,19,-2,3,19,2,C.damask);k.box(-3,20,-2,3,20,2,C.paper,'face');return{V:k.V,size:[1.2,2.4,1]}});
 def('candleStand',{label:'Candle stand',room:'Chapel, crypt',act:'light'},o=>{const k=kit();k.disc(0,0,0,3,C.brass);k.box(0,1,0,0,12,0,C.brass);k.disc(0,13,0,4,C.brass);const r=rng(3);for(let i=0;i<9;i++){const a=i/9*6.28;const x=Math.round(Math.cos(a)*3),z=Math.round(Math.sin(a)*3);const h=1+Math.floor(r()*3);k.box(x,14,z,x,13+h,z,C.white);k.put(x,14+h,z,C.flame,'flame')}
   return{V:k.V,size:[1,2,1]}});
-def('studyTable',{label:'Crypt study table',room:'Chapel crypt (the Pardes)',act:'touch: the Pardes journal'},o=>{const k=kit();
+def('studyTable',{label:'Crypt study table',room:'Chapel crypt (the crypt study)',act:'touch: a record'},o=>{const k=kit();
   k.box(-9,0,-5,-8,8,-4,C.ebony);k.box(8,0,-5,9,8,-4,C.ebony);k.box(-9,0,4,-8,8,5,C.ebony);k.box(8,0,4,9,8,5,C.ebony);k.box(-10,9,-6,10,9,6,C.ebony);
   k.box(-6,10,-3,0,10,3,C.paper,'face');k.box(-6,10,0,0,11,0,C.leather);k.box(2,10,-3,6,13,-2,C.leather);k.box(5,10,2,5,13,2,C.white);k.put(5,14,2,C.flame,'flame');return{V:k.V,size:[2.4,1.7,1.5]}});
 
@@ -4042,7 +4045,7 @@ D('pianoStool','Piano stool',F+': at any piano','sit',k=>{legs(k,2,2,4,C.ebony);
 
 /* ---------------- signature record props (one per record; labels only) ---------------- */
 const REC={record:true};
-D('seeingStone','The Seeing Stone (touch it and GOLEM opens)','Record: The Belvedere','use',k=>{k.box(-5,0,-5,5,1,5,C.stoneD);k.box(-4,2,-4,4,9,4,C.stone);for(const y of[4,7])k.box(-4,y,-4,4,y,4,C.stoneD);k.box(-5,10,-5,5,10,5,C.stoneD);
+D('seeingStone','The seeing stone (touch it and GOLEM opens)','Record: The Belvedere','use',k=>{k.box(-5,0,-5,5,1,5,C.stoneD);k.box(-4,2,-4,4,9,4,C.stone);for(const y of[4,7])k.box(-4,y,-4,4,y,4,C.stoneD);k.box(-5,10,-5,5,10,5,C.stoneD);
   for(const[x,z]of[[-4,-4],[4,-4],[-4,4],[4,4]]){k.box(x,11,z,x,13,z,COP);k.put(Math.sign(x)*3,14,Math.sign(z)*3,COP)}sp(k,0,16,0,4,(x,y,z)=>(x+y*2+z*3+60)%7===0?'#6a3ad8':(x*x+y*y+z*z<6?'#3a1a6a':'#14101e'),'face')},Object.assign({top:0},REC));
 D('wallCalendar','Wall calendar','Record: the Calendar Room (the wall calendar)','read',k=>{k.box(-7,10,0,7,26,0,C.oak);k.box(-6,11,1,6,22,1,PAP);k.box(-6,23,1,6,25,1,RED);for(let x=-5;x<=5;x+=2)for(let y=12;y<=20;y+=2)k.put(x,y,1,(x===1&&y===16)?RED:'#bdb6a4')},Object.assign({wall:true},REC));
 D('tickerMachine','Stock ticker under glass','Record: the Business Room (the ticker desk)','read',k=>{k.box(-3,0,-3,3,1,3,C.mah);k.box(-1,2,-1,1,12,1,C.mah);k.box(-4,13,-4,4,13,4,C.mah);k.box(-2,14,-2,2,17,2,C.brass);k.disc(0,18,0,2,C.brass);for(let y=14;y<=21;y++)k.ring(0,y,0,3,C.glass);k.disc(0,22,0,3,C.glass);k.box(3,6,0,3,16,0,PAP);k.box(3,0,0,5,0,2,PAP)},REC);
@@ -4055,7 +4058,7 @@ D('pigeonholes','Wall of pigeonholes','Record: house files (Muniment Room, Regis
 D('editorsDesk','Editor\'s desk with typewriter','Record: the newsletter (a writing room)','sit',k=>{tb(k,10,5,8,C.oak);k.box(-10,2,-5,-5,7,5,C.oak);k.box(-4,9,-2,3,11,2,C.ebony);k.box(-3,12,-2,2,12,-1,C.ebony);k.box(-3,13,-2,2,15,-2,PAP);k.box(6,9,-3,9,11,1,PAP);k.box(-9,9,-3,-7,9,0,PAP);k.box(7,9,3,7,12,3,GRN)},Object.assign({top:8},REC));
 D('printingPress','Hand printing press','Record: the newsletter (press room)','use',k=>{k.box(-6,0,-4,6,1,4,C.iron);for(const x of[-5,5])k.box(x,2,-1,x,20,1,C.iron);k.box(-5,8,-3,5,9,3,C.iron);k.box(-4,10,-2,4,10,2,PAP);k.box(-4,13,-2,4,14,2,C.iron);k.box(-1,15,-1,1,19,1,C.brass);k.box(-5,20,-2,5,21,2,C.iron);k.box(1,17,0,8,17,0,C.oak);k.put(0,22,0,C.gilt)},REC);
 D('workbenchTerminal','Workbench terminal','Record: the Laboratory (the workbench terminal)','use',k=>{tb(k,10,4,8,C.oak);k.box(-5,9,-3,5,10,-1,C.iron);k.box(-5,11,-3,5,18,-2,C.iron);k.box(-4,12,-1,4,17,-1,'#1a3a2a','face');for(const y of[13,15,16])k.box(-3,y,0,y%2?2:0,y,0,'#5ad88a','face');k.box(-5,9,1,3,9,3,C.ebony);k.box(7,9,-2,8,12,-1,COP)},Object.assign({top:8},REC));
-D('noticeBoard','Notice board','Record: Orders by Color, the rota (any corridor)','read',k=>{k.box(-9,10,0,9,24,0,C.oak);k.box(-8,11,1,8,23,1,'#a8824e');for(const[x,y,c]of[[-6,18,PAP],[-1,19,'#e3b23c'],[4,17,PAP],[-5,12,'#e8a0b4'],[1,13,PAP],[5,12,'#9fc0d8']])k.box(x,y,2,x+2,y+3,2,c)},Object.assign({wall:true},REC));
+D('noticeBoard','Notice board','Record: the orders board, the rota (any corridor)','read',k=>{k.box(-9,10,0,9,24,0,C.oak);k.box(-8,11,1,8,23,1,'#a8824e');for(const[x,y,c]of[[-6,18,PAP],[-1,19,'#e3b23c'],[4,17,PAP],[-5,12,'#e8a0b4'],[1,13,PAP],[5,12,'#9fc0d8']])k.box(x,y,2,x+2,y+3,2,c)},Object.assign({wall:true},REC));
 D('despatchBox','Red despatch box','Record: the in-tray (on any desk)','open',k=>{k.box(-4,0,-3,4,3,3,RED);k.box(-4,4,-3,4,4,3,'#6a1212','lid');k.box(-1,4,-1,1,5,1,C.brass);k.put(0,2,4,C.brass)},Object.assign({},SM,REC));
 D('ledgerDesk','Clerk\'s high desk with ledger','Record: the Estate Office (the ledger book)','sit',k=>{legs(k,6,3,11,C.oak);k.box(-7,12,-4,7,12,4,C.oak);for(let i=0;i<4;i++)k.box(-7,13+i,-4+i*2,7,13+i,-3+i*2,C.oak);k.box(-4,15,-1,4,16,2,GRN);k.box(-3,17,0,3,17,2,PAP);k.box(5,13,3,5,15,3,C.ebony)},REC);
 
@@ -4229,7 +4232,7 @@ D('wingChairFine','Wing chair, double resolution','Fine detail: hero pieces seen
   for(const s of[-1,1]){for(let z=-9;z<=8;z++)for(let y=12;y<=19;y++){const round=(z===8&&(y===12||y===19));if(round)continue;k.put(s*9,y,z,c);k.put(s*10,y,z,(y===19||z===8)?cl:c)}
     for(let y=14;y<=18;y+=2)k.put(s*10,y,9,C.brass);for(let y=20;y<=31;y++){const d=Math.round(5-((y-20)/11)*4+Math.sin((y-20)/11*3.14)*2);for(let z=-9;z<=-9+d+4;z++){k.put(s*9,y,z,c);k.put(s*10,y,z,z===-9+d+4?cl:c)}}}
   return{unit:FU,size:[1.2,1.9,1.15]}});
-D('seeingStoneFine','The Seeing Stone, double resolution','Fine detail: hero pieces seen from inches away','use',k=>{
+D('seeingStoneFine','The seeing stone, double resolution','Fine detail: hero pieces seen from inches away','use',k=>{
   for(let y=0;y<=3;y++)k.box(-10+Math.floor(y/2),y,-10+Math.floor(y/2),10-Math.floor(y/2),y,10-Math.floor(y/2),y%2?C.stone:C.stoneD);
   for(let y=4;y<=18;y++)for(let x=-8;x<=8;x++)for(let z=-8;z<=8;z++){const e=Math.max(Math.abs(x),Math.abs(z));if(e<8)continue;const cx=Math.abs(x)===8&&Math.abs(z)===8;const band=y>=9&&y<=13;const t=Math.abs(x)===8?z:x;const mark=band&&!cx&&(((t+8)%4===1&&y!==11)||((t+8)%4===3&&y===11)||((t+8)%8===5&&y>9&&y<13));k.put(x,y,z,cx?C.stoneD:mark?'#3a3640':band?'#9a9488':C.stone)}
   k.box(-7,4,-7,7,18,7,C.stoneD);for(let y=19;y<=21;y++)k.box(-10+(21-y),y,-10+(21-y),10-(21-y),y,10-(21-y),y===20?C.stoneD:C.stone);
@@ -5302,15 +5305,53 @@ function fxStep(ts){if(!fxDrop)return;let k=0;for(const f of FOUNTS)for(let i=0;
 
 /* ---------- v1.5: GOLEM moves into the house. Records open their real pages; every house room shelves its works ---------- */
 const TEMPLATE=false;
-/* v1.46: His Grace's private links are not in the public page (GOLEM's rule 5). On his own device they come from 'eh-links' in local storage, set once by opening the Estate at #links=<his private blob>; the address is cleared at once. A stranger's page holds no link and no private title; every record says it is not yet linked */
-const PRIV=(()=>{try{const h=location.hash||'';if(h.indexOf('#links=')===0){const t=h.slice(7).replace(/-/g,'+').replace(/_/g,'/');const j=decodeURIComponent(escape(atob(t)));JSON.parse(j);localStorage.setItem('eh-links',j);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}try{return JSON.parse(localStorage.getItem('eh-links')||'null')||{}}catch(e){return{}}})();
+/* v1.46, remade in WO-A3 (the split): nothing of the owner's is in this file: no link, no page, no title, no label of his, no room name of his.
+   His device reads them from a master pack kept in local storage ('eh-links'), set once by a key link (#links=, the address cleared at once) or by
+   loading the key in the house sheet. A v1 pack (links only) still reads. A pack past 32 KB comes as a stub that names its file and the file's
+   SHA-256; the file is then chosen once and checked before it is kept. A pack is data: every field is checked and what fails is left out;
+   no act outside the five known forms ever runs. A stranger's page holds none of it */
+const PKEY='eh-links',PSTUB='eh-links-stub',PACTS={nx:1,v23:1,cat:1,info:1,doc:1,code:1},PKS=new Set();
+const packURL=u=>typeof u==='string'&&u.length<2048&&/^https:\/\/[^\s"'<>\\`]+$/.test(u)?u:null;
+const packTxt=(t,n)=>typeof t==='string'&&t.length>0&&t.length<=n&&!/[<>\u0000-\u001f\u007f]/.test(t)?t:null;
+const packKeys=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.keys(o).filter(k=>k!=='__proto__'&&k!=='constructor'&&k!=='prototype'&&/^[\w:.#-]{1,80}$/.test(k)):[];
+function packClean(j){const map=(o,f)=>{const r={};for(const k of packKeys(o)){const v=f(o[k]);if(v!=null)r[k]=v}return r},id=x=>typeof x==='string'&&/^[\w:-]{1,60}$/.test(x);
+  return{v:j.v|0,issued:typeof j.issued==='string'?j.issued.slice(0,40):'',urls:map(j.urls,packURL),docs:map(j.docs,packURL),
+    housedocs:map(j.housedocs,a=>Array.isArray(a)?a.map(d=>Array.isArray(d)&&packTxt(d[0],120)&&packURL(d[1])?[d[0],d[1]]:null).filter(Boolean):null),
+    rooms:map(j.rooms,t=>packTxt(t,60)),titles:map(j.titles,t=>packTxt(t,160)),
+    records:map(j.records,r=>{if(!r||typeof r!=='object'||!packTxt(r.label,160)||!Array.isArray(r.act)||!PACTS[r.act[0]])return null;const a=r.act[0],x=r.act[1];
+      if((a==='nx'||a==='v23'||a==='doc')&&!id(x)||a==='cat'&&!(x==null||typeof x==='string'&&/^[\w*]{1,20}$/.test(x))||a==='info'&&!packTxt(x,240))return null;
+      return{label:r.label,act:[a,x==null?null:x]}})}}
+function packRead(){try{const j=JSON.parse(localStorage.getItem(PKEY)||'null');return j&&typeof j==='object'&&!Array.isArray(j)?packClean(j):{}}catch(e){return{}}}
+/* the text of a key: a whole link, its #links= part, the base64url payload, or the pack's JSON */
+function packDecode(s){s=String(s||'').trim();const i=s.indexOf('#links=');if(i>=0)s=s.slice(i+7);if(s[0]==='{')return s;
+  try{return decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))}catch(e){return null}}
+/* the one check for every way in (the link, a file, a paste). Returns {ok} or {why}, or {stub, why} when the key names a file to choose */
+function packTake(t){let j;if(typeof t!=='string'||t.length>4e6)return{why:'That is not a house key.'};try{j=JSON.parse(t)}catch(e){return{why:'That is not a house key: it does not read as one.'}}
+  if(!j||typeof j!=='object'||Array.isArray(j))return{why:'That is not a house key.'};
+  if(j.kind!=null&&j.kind!=='kairos-manor/master')return{why:'That is not a house key.'};
+  if(j.kind&&!(j.v>=1&&j.v<=2))return{why:'That key is for a newer house than this one.'};
+  if(j.kind&&j.file!=null&&j.urls==null){const f=packTxt(j.file,120),h=typeof j.sha256==='string'&&/^[0-9a-f]{64}$/.test(j.sha256)?j.sha256:null;if(!f||!h)return{why:'That key is damaged.'};
+    try{localStorage.setItem(PSTUB,JSON.stringify({file:f,sha256:h}))}catch(e){return{why:'This browser would not keep it.'}}return{stub:1,why:'This key comes with a file, '+f+'. Choose that file to finish.'}}
+  const P=packClean(j);if(!P.urls.golem)return{why:'That key opens nothing in this house.'};
+  const was=packRead();if(was.issued&&P.issued&&P.issued<was.issued)return{why:'That key is older than the one this house already holds.'};
+  try{localStorage.setItem(PKEY,t);localStorage.removeItem(PSTUB)}catch(e){return{why:'This browser would not keep it.'}}return{ok:1}}
+/* a file chosen for a key: if a stub waits, its SHA-256 must match first */
+async function packFile(t){let w=null;try{w=JSON.parse(localStorage.getItem(PSTUB)||'null')}catch(e){}
+  if(w&&w.sha256){let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(t)));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return{why:'This browser cannot check the file.'}}
+    if(h!==w.sha256)return{why:'That file is not the one the key names.'}}
+  const d=packDecode(t);return d==null?{why:'That is not a house key.'}:packTake(d)}
+const PRIV=(()=>{try{const h=location.hash||'';if(h.indexOf('#links=')===0){const d=packDecode(h);if(d!=null)packTake(d);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}return packRead()})();
+/* a record row of the owner's keeps only its plain label; its own label and act come from the pack by the row's neutral key. PLab: a label set in code */
+function PRow(k){PKS.add(k);return['pk',k]}
+function PLab(k,p){PKS.add(k);const r=OWNER&&PRIV.records&&PRIV.records[k];return r?r.label:p}
+const packAct=a=>a[0]==='doc'?['doc',(PRIV.docs||{})[a[1]]||null]:a[0]==='code'?['info','Not linked on this device.']:[a[0],a[1]];
 const URLS=Object.assign({golem:null,datahub:null,globe:null,chat:null,pardes:null},PRIV.urls||{});
 /* v1.70, the Founders' Edition: owner and visitor. The owner's device is the one that holds his private links ('eh-links'); every other browser is a visitor's.
    A visitor sees none of his record names, links or words: each record of the house is theirs to fill, kept in their own browser and sent nowhere */
 const OWNER=!!(PRIV.urls&&PRIV.urls.golem),VISITOR=!OWNER;
-const FOUNDERS=[],FOUNDPAGE='https://kairosmanor.com/founders/';   /* the Founders' wall in the Entrance Hall: a name added here shows in the next frame, in order. One hundred places */   /* v1.69: pardes, the Pardes page's own link (it is not a room of GOLEM). Private like the rest: it comes in the links given to His Grace's device, never from this file */
+const FOUNDERS=[],FOUNDPAGE='https://kairosmanor.com/founders/';   /* the Founders' wall in the Entrance Hall: a name added here shows in the next frame, in order. One hundred places */   /* v1.69: pardes, a page's own link (it is not a room of GOLEM). Private like the rest: it comes in the pack on the owner's device, never from this file */
 /* v1.6: every record opens its own room in GOLEM, not the front page */
-const ROOMOF={people:'people','v23:people':'people',roster:'people',nepsis:'carving',tree:'carving','v23:carving':'carving',library:'library',ledger:'ledger',wager:'ledger',orders:'orders','v23:orders':'orders',rules:'rules','v23:kairos':'kairos',genizah:'genizah',pantry:'pantry',notes:'notes',carving:'carving'};   /* v1.52: the Genizah, the Pantry Book and his Notes open their rooms in GOLEM, on his device only (the link is private) */
+const ROOMOF={people:'people','v23:people':'people',roster:'people',nepsis:'carving',tree:'carving','v23:carving':'carving',library:'library',ledger:'ledger',wager:'ledger',orders:'orders','v23:orders':'orders',rules:'rules','v23:kairos':'kairos',genizah:'genizah',pantry:'pantry',notes:'notes',carving:'carving'};   /* v1.52: three more records open their rooms in GOLEM, on the owner's device only (the link is private) */
 const DHOF={'datahub:globe':'globe'};
 const VIEWURL=k=>{if(TEMPLATE||!URLS.golem)return null;k=String(k);if(k==='pardes'&&URLS.pardes)return URLS.pardes;if(k==='datahub:globe')return URLS.globe;if(k.indexOf('datahub')===0)return URLS.datahub+'#'+(DHOF[k]||'brief');return URLS.golem+(ROOMOF[k]?'#'+ROOMOF[k]:'')};
 const HOUSEDOCS=TEMPLATE?{}:(PRIV.housedocs||{});
@@ -5378,7 +5419,7 @@ const POSTX={
 for(const n in POSTX){const o=RPOST[n],f=POSTX[n];RPOST[n]=(K,Q)=>{if(o)o(K,Q);f(K,Q)}}
 {const lib0=RPOST['The Double Library'];RPOST['The Double Library']=(K,Q)=>{if(lib0)lib0(K,Q);placeFree(Q,'wingChairFine',{},K.inner.cx-4,K.inner.cz+6,HP);placeFree(Q,'wingChairFine',{c:'#2f4a3a'},K.inner.cx+4,K.inner.cz+6,-HP)}}
 RPOST['The Morning Room']=(K,Q)=>teaOn(Q,K.R.bid,K.band);RPOST['The Drawing Room']=(K,Q)=>teaOn(Q,K.R.bid,K.band);
-RPOST["The Belvedere"]=(K,Q)=>{const R=K.R,p=placeFree(Q,'seeingStoneFine',{},K.inner.cx,K.inner.cz,0);if(p)OBJ.push({n:'The Seeing Stone: the whole of GOLEM',a:['doc',URLS.golem],k:'stone',x:Math.round(p[0]),y:R.y+1,z:Math.round(p[1]),bid:R.bid,l:R.l,room:R})};
+RPOST["The Belvedere"]=(K,Q)=>{const R=K.R,p=placeFree(Q,'seeingStoneFine',{},K.inner.cx,K.inner.cz,0);if(p)OBJ.push({n:PLab('code:4','The seeing stone'),a:['doc',URLS.golem],k:'stone',x:Math.round(p[0]),y:R.y+1,z:Math.round(p[1]),bid:R.bid,l:R.l,room:R})};
 /* ---------- v1.11: no bare halls. Every passage between rooms, and every room the plans left empty, is dressed from the Depot:
    wall covering, runners and carpets, pictures in two rows, sconces and lanterns, and furniture along the walls.
    Standing pieces go through the same fitter as the rooms, so nothing blocks a door, an arch or a stair. ---------- */
@@ -5484,15 +5525,18 @@ function genHalls(){const t0=performance.now();let halls=0,bare=0,top=0,pieces=0
     if(c===0){pieces+=hallDress(R,hallTheme(R),'bare');bare++}else if(c*100/area<3.2||/Stair|Landing|Corridor/.test(R.n)){pieces+=hallDress(R,hallTheme(R),'top');top++}}
   for(const R of hallGaps()){HALLS.push(R);pieces+=hallDress(R,hallTheme(R),'hall');halls++}
   DSTAT.halls={halls,bare,top,pieces,ms:Math.round(performance.now()-t0)};return DSTAT.halls}
-function visitorWire(){if(!VISITOR)return;const PLAIN={'The Money Desks':'The desks','The week in review':'The side table','The house files':'The cabinet of files','The Manual':'The house book','The Thought Web':'The cabinet','Orders by Color':'The orders board','The alert desk':'The desk','The AI Frontier':'The cabinet','The workbench terminal':'The workbench','The focus tree':'The tree of goals','The Pantry Book':'The pantry book','The Seeing Stone':'The seeing stone'};
+function visitorWire(){if(!VISITOR)return;   /* WO-A3: every label in this file is already the plain one, so the visitor's table of plain names is gone */
   const SLOT=o=>!o.room?-1:o.room.n==='The Map Room'&&/map table/.test(o.n)?0:o.room.n==="The Study"?1:o.room.n==='The Estate Office'&&o.k==='ledger'?2:o.room.n==='The Calendar Room'&&o.k==='cal'?3:o.room.n==='The Long Gallery'?4:-1;
-  for(const o of OBJ){if(o.vw||o.k==='founders')continue;o.vw=1;if(o.k==='kairos'){o.n='Kairos: speak with him';o.a=['kbutler',0];continue}const sl=SLOT(o),b=o.n.split(':')[0];o.n=(PLAIN[b]||b)+(sl===0?': your goals':sl===1?': your next step':sl>1?': a goal of yours':'');o.a=o.k==='altar'?['info','A quiet place.']:['you',sl]}}   /* run more than once: a record that joins the list late (the Great Cedar, the wall) is wired when it comes */
-function wireRecords(){for(const o of OBJ){if(o.k==='kairos'&&!TEMPLATE){o.n='Kairos: speak with him';o.a=['kchat',0]}if(o.room&&o.room.n==='The Map Room'&&o.k==='globe'){OBJ.push(Object.assign({},o,{n:'The focus tree',k:'c2'}));o.n='The globe: the newest Globe';o.a=['doc',URLS.globe]}
-    if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'){o.n='The holo globe: the newest Globe';o.a=['doc',URLS.globe]}}
-  /* v1.16: every globe in the estate, wherever it stands, opens the newest Globe */
-  if(!TEMPLATE){for(const o of OBJ)if(o.k==='globe'&&o.a&&o.a[0]==='doc'&&String(o.a[1]).indexOf(URLS.datahub)===0){o.a=['doc',URLS.globe];o.n='The globe: the newest Globe'}
+  for(const o of OBJ){if(o.vw||o.k==='founders')continue;o.vw=1;if(o.k==='kairos'){o.n='Kairos: speak with him';o.a=['kbutler',0];continue}const sl=SLOT(o),b=o.n.split(':')[0];o.n=b+(sl===0?': your goals':sl===1?': your next step':sl>1?': a goal of yours':'');o.a=o.k==='altar'?['info','A quiet place.']:['you',sl]}}   /* run more than once: a record that joins the list late (the Great Cedar, the wall) is wired when it comes */
+function wireRecords(){
+  /* WO-A3: a row of the owner's (PRow) takes its label and act from the pack on his device; with no pack, or a v1 pack, it keeps its plain label and opens nothing */
+  for(const o of OBJ)if(o.a&&o.a[0]==='pk'){o.pk=o.a[1];const r=OWNER&&PRIV.records&&PRIV.records[o.pk];if(r){o.n=r.label;o.a=packAct(r.act)}else o.a=['info','Not linked on this device.']}
+  for(const o of OBJ){if(o.k==='kairos'&&!TEMPLATE){o.n='Kairos: speak with him';o.a=['kchat',0]}if(o.room&&o.room.n==='The Map Room'&&o.k==='globe'){OBJ.push(Object.assign({},o,{n:PLab('plain:9','The tree of goals'),k:'c2'}));o.n=PLab('code:5','The globe');o.a=['doc',URLS.globe]}
+    if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'){o.n=PLab('code:6','The holo globe');o.a=['doc',URLS.globe]}}
+  /* v1.16: every globe in the estate, wherever it stands, opens the globe page */
+  if(!TEMPLATE){for(const o of OBJ)if(o.k==='globe'&&o.a&&o.a[0]==='doc'&&String(o.a[1]).indexOf(URLS.datahub)===0){o.a=['doc',URLS.globe];o.n=PLab('code:7','The globe')}
     for(const it of PQ){if(it.r.kind!=='globe'||!it.bid)continue;const fy=Math.round(it.y-.5),R=BLD[it.bid].rooms.find(r=>r.y===fy&&it.x>r.x0&&it.x<r.x1&&it.z>r.z0&&it.z<r.z1);if(!R)continue;
-      if(OBJ.some(o=>o.k==='globe'&&o.bid===it.bid&&Math.abs(o.x-it.x)<2.5&&Math.abs(o.z-it.z)<2.5&&Math.abs(o.y-(fy+1))<2))continue;OBJ.push({n:'The globe: the newest Globe',a:['doc',URLS.globe],k:'globe',x:Math.round(it.x),y:fy+1,z:Math.round(it.z),bid:it.bid,l:R.l,room:R})}}
+      if(OBJ.some(o=>o.k==='globe'&&o.bid===it.bid&&Math.abs(o.x-it.x)<2.5&&Math.abs(o.z-it.z)<2.5&&Math.abs(o.y-(fy+1))<2))continue;OBJ.push({n:PLab('code:8','The globe'),a:['doc',URLS.globe],k:'globe',x:Math.round(it.x),y:fy+1,z:Math.round(it.z),bid:it.bid,l:R.l,room:R})}}
   if(TEMPLATE)for(const o of OBJ){o.n=o.n.split(':')[0].replace('Kairos','The Steward');o.a=['info','Empty. This record is yours to fill.']}
   /* v1.70: a visitor's house. Each record keeps its furniture and loses the owner's title: the name before the colon, or a plain one where that name was his.
      Five of them carry the visitor's goals (the map table, the study desk, the ledger, the calendar, the gallery desk); every other one opens their house. Nothing opens a link */
@@ -6174,7 +6218,6 @@ function run(a){if(!a)return;if(a[0]==='soul')return soulCard(a[1]);if(VISITOR&&
   else if(t==='doc'){const a2=document.createElement('a');a2.href=v;a2.target='_blank';a2.rel='noopener';document.body.appendChild(a2);a2.click();a2.remove()}
   else if(t==='info')toast(v);
   else if(t==='kz')konetz()}
-const TITLE={'people':'The Circle','datahub:fig':'Public Figures','datahub:bridge':'Brief and In-Tray','nepsis':'The Road to the Summit','datahub:desk':'Desks and Alerts','library':'The Library shelves','ledger':'The Ledger','wager':'The Wager Desk','orders':'The Day','rules':'The Rules','datahub:edition':'The Edition','datahub:globe':'The Holo Globe','datahub:ai':'The AI Frontier','pardes':'The Pardes','tree':'The Great Tree','v23:kairos':'The Spire','v23:carving':'The focus tree','v23:people':'The Thought Web','v23:orders':'Orders by Color','roster':'The Registry roll'};
 function konetz(){toast('Konetz acknowledged. Standing down.');return;const b=$('#bKz');if(kz){kz=0;b.textContent='Konetz';toast('Konetz acknowledged. Standing down.')}else{kz=1;b.textContent='Tap again to stand down';setTimeout(()=>{kz=0;b.textContent='Konetz'},4000)}}
 $('#bTabs').hidden=true;tourInit();kchatInit();goalInit();youInit();cmdInit();if(!PRIV.urls&&!/[?&]stats/.test(location.search))$('#bStats').hidden=true;   /* v1.48: Stats is a tool for His Grace's device (or ?stats), not for visitors */
 /* the catalog */
@@ -6182,8 +6225,8 @@ let KJ=null,CATS=[];
 async function catalog(h){$('#cat').classList.add('on');SHEET=true;CATS=[];if(!KJ){$('#catBody').innerHTML='<p class="meta">Opening the drawers...</p>';try{KJ=await (await fetch('kits.json')).json()}catch(e){$('#catBody').innerHTML='<p>The catalog could not be read on this connection.</p>';return}}
   if(h&&h!=='*'&&KJ[h])catList(h,false);else catHouses(h==='*')}
 function catPush(f){CATS.push(f)}
-function catHouses(files){$('#catT').textContent=files?'The house files':'The Catalog';CATS=[];const b=$('#catBody');
-  b.innerHTML=`<input id="catQ" placeholder="Search every toolkit: osint, budget, video..." autocomplete="off"><div class="hs">${Object.keys(HOUSES).filter(k=>KJ[k]).map(k=>`<button class="hc" data-h="${k}" style="--c:${HOUSES[k][2]}"><b>${HOUSES[k][0]}</b><span>${HOUSES[k][1]} . ${KJ[k].length} kits</span></button>`).join('')}</div><div id="catR"></div>`;
+function catHouses(files){$('#catT').textContent=files?PLab('plain:10','The cabinet of files'):'The Catalog';CATS=[];const b=$('#catBody');
+  b.innerHTML=`<input id="catQ" placeholder="Search the kits: osint, budget, video..." autocomplete="off"><div class="hs">${Object.keys(HOUSES).filter(k=>KJ[k]).map(k=>`<button class="hc" data-h="${k}" style="--c:${HOUSES[k][2]}"><b>${HOUSES[k][0]}</b><span>${HOUSES[k][1]} . ${KJ[k].length} kits</span></button>`).join('')}</div><div id="catR"></div>`;
   b.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{catPush(()=>catHouses(files));catList(e.dataset.h,true)});
   const q=b.querySelector('#catQ');q.oninput=()=>{const s=q.value.trim().toLowerCase();const out=$('#catR');if(s.length<2){out.innerHTML='';b.querySelector('.hs').style.display='';return}b.querySelector('.hs').style.display='none';
     const hits=[];for(const k in KJ)for(const kit of KJ[k]){const txt=(kit.title+' '+kit.use+' '+kit.tools+' '+kit.keeper+' '+kit.wing).toLowerCase();if(txt.includes(s))hits.push([k,kit])}
@@ -6924,7 +6967,7 @@ function stringClear(){let n=0,sealed=0,side=0;for(const f of FLIGHTS){if(!f.les
     for(let c=-1;c<=f.L;c++){const pp=start+f.dir*c;for(const l of[f.l0-1,f.l1+1]){const x=zx?l:pp,z=zx?pp:l;if(onWall(x,z)&&!outDoor(x,z)&&fr(G(x,y+1,z))&&fr(G(x,y+2,z))){for(let k=1;k<=5;k++){const g=G(x,y+k,z);if(!g||isInv(g))S(x,y+k,z,B.part||C.cream)}sealed++;continue}   /* a door that opened onto the side of a stair is walled up, as the house rule has it */
       let near=false;for(let dx=-2;dx<=2&&!near;dx++)for(let dz=-2;dz<=2;dz++)if(door(x+dx,z+dz)){near=true;break}if(!near)continue;for(let k=1;k<=3;k++){const g=G(x,y+k,z);if(g&&isInv(g)){S(x,y+k,z,0);n++}}}}CUR=0}}return{cleared:n,sealed,side}}
 function wallPlanDoors(){const B=BLD[1];if(!B)return[];CUR=1;const out=[];const wall=B.part||C.cream;
-  const HG=/^His Grace's (Dressing Room|Bath|Study)$/,BED=/Bedroom|^His Grace's/,NURS=/Day Nursery|Night Nursery|Governess/,WARDS=/Schoolroom Annexe|Genizah Writing Room|Laboratory|Convalescent Ward|Sewing Room|Upper Linen Room/,BOX=/^The (Box|Cistern) Room$/;
+  const HG=/^The (Dressing Room|Bathroom|Study)$/,BED=/Bedroom|^The (Study|Bedchamber|Dressing Room|Bathroom|Belvedere)$/,NURS=/Day Nursery|Night Nursery|Governess/,WARDS=/Schoolroom Annexe|Genizah Writing Room|Laboratory|Convalescent Ward|Sewing Room|Upper Linen Room/,BOX=/^The (Box|Cistern) Room$/;
   const shut=(a,b2)=>{const A=a.n,Bn=b2.n,y=a.y;
     if(y===17){if(/Bedchamber/.test(A)&&HG.test(Bn)||/Bedchamber/.test(Bn)&&HG.test(A))return false;if(HG.test(A)&&HG.test(Bn))return true;if(BED.test(A)&&BED.test(Bn))return true;return false}
     if(y===25){if(NURS.test(A)&&NURS.test(Bn))return false;if(/Guest Bedroom/.test(A)&&/Guest Bedroom/.test(Bn))return true;if(WARDS.test(A)||WARDS.test(Bn))return !(/Corridor|Stair/.test(A+Bn));return false}
