@@ -40,6 +40,9 @@ ACT = (r"(?P<act>V\(\s*'(?P<nx>[^']*)'\s*\)|V23\(\s*'(?P<v23>[^']*)'\s*\)|CAT\(\
 ROW_RE = re.compile(r"\[\s*" + STR.format(n='label') + r"\s*,\s*" + ACT + r"\s*,\s*(?P<kq>['\"])(?P<key>[\w-]*)(?P=kq)\s*\]")
 PLAIN_RE = re.compile(r"\bPLAIN\s*=\s*\{(?P<body>[^}]*)\}")
 PAIR_RE = re.compile(STR.format(n='k') + r"\s*:\s*" + STR.format(n='v'))
+# the house's own name: the name of the main building (the building() call with main:1), by rule, never by spelling
+HOUSE_RE = re.compile(r"building\(\{\s*name\s*:\s*" + STR.format(n='h') + r"[^}]*?\bmain\s*:\s*1\b")
+PUBLIC_HOUSE = 'Kairos Manor'
 CODE_LABEL_RE = re.compile(r"(?:\.n\s*=\s*" + STR.format(n='s') + r"|\{\s*n\s*:\s*" + STR.format(n='t') + r"\s*,\s*a\s*:)")   # o.n='...', and records {n:'...',a:...}
 
 
@@ -76,6 +79,13 @@ def his_rooms(register):
         if (n.startswith("His Grace's ") or re.match(r"^[A-Z][a-z]+, the [a-z]", n)) and n not in names:
             names.append(n)
     return names
+
+
+def house_name(src):
+    """The main building's name at this commit, or None when it is already the public name (or not a literal)."""
+    m = HOUSE_RE.search(src)
+    h = unq(m.group('h')) if m else None
+    return h if h and h != PUBLIC_HOUSE else None
 
 
 def lift(src, register):
@@ -199,6 +209,8 @@ def lifted(p):
     out = [('titles', k, v) for k, v in p['titles'].items()]
     out += [('labels', k, r['label']) for k, r in p['records'].items() if r.get('own')]
     out += [('rooms', 'room #%d (%s)' % (i, k), v) for i, (k, v) in enumerate(p['rooms'].items(), 1)]
+    if isinstance(p.get('house'), str) and p['house']:
+        out.append(('house', 'house', p['house']))
     return out
 
 
@@ -314,14 +326,14 @@ def main(argv=None):
         reg = git_show(o.repo, o.commit, 'room-register.json')
         titles, records, rooms, others = lift(src, reg)
         if o.cmd == 'dry':
-            print('Would lift: %d titles, %d record labels and acts, %d room names (commit %s).' % (len(titles), len(records), len(rooms), o.commit))
+            print('Would lift: %d titles, %d record labels and acts, %d room names, %d house name (commit %s).' % (len(titles), len(records), len(rooms), 1 if house_name(src) else 0, o.commit))
             for k, (n, lines) in others.items():
                 print('  looks like his, fits none of the three: %s: %d (lines %s)' % (k, n, ', '.join(map(str, lines[:30])) or 'none'))
             return 0
         issued = o.issued or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
         p = MP.blank(issued)
         p['source'] = {'commit': o.commit}
-        p.update(titles=titles, records=records, rooms=rooms)
+        p.update(titles=titles, records=records, rooms=rooms, house=house_name(src))
         if o.links:
             with open(o.links, encoding='utf-8') as f:
                 v1 = MP.normalize(json.load(f))
