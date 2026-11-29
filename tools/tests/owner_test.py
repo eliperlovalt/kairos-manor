@@ -7,6 +7,7 @@ Every name and value here is invented: no real pack, link, title or room name of
      what fails is left out, drawn as the plain row; no act outside the known forms; nothing polluted.
   4. A v1 pack (links only) still opens the house, with plain rows and neutral room names.
   4b. The pack's extra record joins its room on his device; with a v1 pack (or none) nothing shows.
+  4c. The house's own name: the pack's on his device (title, brand line, main building); Kairos Manor with none, a v1 pack or a bad name.
   5. A stub (a pack past 32 KB) is kept and asks for its file; a wrong file is refused by its SHA-256, the right one is kept.
 Exit 1 on any failure."""
 import sys, os, json, base64, hashlib
@@ -31,10 +32,10 @@ def invented(keys, issued):
             rec[k] = {'label': 'Invented record %d: invented title %d' % (i, i), 'act': ACTS[i % 5](i)}
             tit[k] = 'invented title %d' % i
     return {'kind': KIND, 'v': 2, 'issued': issued, 'source': {'commit': 'invented'}, 'urls': dict(URLS, **{'extra:1': 'https://extra.invalid/map'}), 'docs': {'manual': 'https://docs.invalid/manual'},
-            'housedocs': {}, 'rooms': {r: 'Invented Room %s' % c for r, c in zip(RID, 'ABCDEF')}, 'titles': tit, 'records': rec,
+            'housedocs': {}, 'house': 'Invented House Name', 'rooms': {r: 'Invented Room %s' % c for r, c in zip(RID, 'ABCDEF')}, 'titles': tit, 'records': rec,
             'extra': [{'room': 'your-belvedere', 'label': 'An invented extra record', 'act': ['url', 'extra:1']}]}
 def text(p): return json.dumps(p, separators=(',', ':'))
-SNAP = "()=>({objs:__vx.OBJ.map(o=>({n:o.n,a:o.a,pk:o.pk||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null})" % json.dumps(SIX)
+SNAP = "()=>({objs:__vx.OBJ.map(o=>({n:o.n,a:o.a,pk:o.pk||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null,house:{title:document.title,brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''}})" % json.dumps(SIX)
 def reload(pg):
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_function('window.__vx && window.__vx.BLD', timeout=180000); pg.wait_for_timeout(2500)
 take = lambda pg, t: pg.evaluate('(t)=>__vx.pack.take(t)', t)
@@ -76,6 +77,8 @@ with serve(folder) as base, sync_playwright() as p:
     urls = pg.evaluate("(ks)=>ks.map(k=>__vx.viewUrl(k))", nx)
     check('owner: every page key gives a link (%d)' % len(nx), nx and all(u and u.startswith('https://golem.invalid/') for u in urls), str(urls[:3]))
     check('owner: this device is the owner\'s', O['owner'] is True)
+    hn = O['house']
+    check('owner: the house takes its name from the pack (title, brand line, main building)', hn['title'] == 'Invented House Name' and hn['brand'].startswith('Invented House Name v') and hn['main'] == 'Invented House Name', str(hn))
     ex = pg.evaluate("()=>__vx.OBJ.filter(o=>o.k==='extra').map(o=>({n:o.n,a:o.a,room:o.room.n}))")
     check('owner: the extra record joins its room, and opens its link', ex == [{'n': 'An invented extra record', 'a': ['doc', 'https://extra.invalid/map'], 'room': 'The Belvedere'}], str(ex))
     kinds = {o['a'][0] for o in O['objs'] if o['a']}
@@ -87,7 +90,7 @@ with serve(folder) as base, sync_playwright() as p:
     H['records'][r3] = {'label': 'Invented plain three', 'act': ['doc', '../../x']}
     H['records']['__proto__'] = {'label': 'x', 'act': ['nx', 'a']}
     H['urls'] = dict(URLS, globe='javascript:alert(1)'); H['docs'] = {'manual': 'javascript:alert(1)'}
-    H['rooms'] = dict(H['rooms'], **{'your-study': '<b>x</b>'})
+    H['rooms'] = dict(H['rooms'], **{'your-study': '<b>x</b>'}); H['house'] = '<b>Invented</b>'
     t = text(H).replace('"records":{', '"records":{"__proto__":{"polluted":"yes"},', 1).replace('"urls":{', '"urls":{"__proto__":{"polluted":"yes"},', 1)
     r = take(pg, t); check('a hostile pack with a good golem address is taken, and cleaned', bool(r.get('ok')), str(r))
     reload(pg); X = pg.evaluate(SNAP)
@@ -99,11 +102,15 @@ with serve(folder) as base, sync_playwright() as p:
     check('hostile: no javascript: address anywhere', 'javascript:' not in json.dumps(X), '')
     check('hostile: the bad globe address is dropped', X['urls'].get('globe') is None, str(X['urls'].get('globe')))
     check('hostile: nothing polluted', X['polluted'] is None, str(X['polluted']))
+    hx = X['house']
+    check('hostile: a house name with markup is refused: Kairos Manor in all three places', hx['title'] == 'Kairos Manor' and hx['brand'].startswith('Kairos Manor v') and hx['main'] == 'Kairos Manor', str(hx))
     check('hostile: a room name with markup is left out, the rest kept', X['rooms'][0] == 'The Study' and X['rooms'][1] == 'Invented Room B', str(X['rooms']))
     # 4. a v1 pack
     pg.evaluate("(t)=>localStorage.setItem('eh-links',t)", text({'urls': URLS})); reload(pg); V1 = pg.evaluate(SNAP)
     v1 = [o for o in V1['objs'] if o['pk'] and not o['pk'].startswith(('code:', 'plain:'))]
     check('a v1 pack still opens the house as the owner\'s', V1['owner'] is True and len(v1) == len(pko))
+    h1 = V1['house']
+    check('v1: the house is Kairos Manor in all three places', h1['title'] == 'Kairos Manor' and h1['brand'].startswith('Kairos Manor v') and h1['main'] == 'Kairos Manor', str(h1))
     check('v1: no extra record', not any('invented extra' in o['n'] for o in V1['objs']))
     check('v1: the rows are plain and open nothing; the rooms keep neutral names', all(o['a'][0] == 'info' and ':' not in o['n'] for o in v1) and V1['rooms'] == SIX, str(V1['rooms']))
     # 5. a stub

@@ -42,6 +42,8 @@ with serve(folder) as base, sync_playwright() as p:
     pg.wait_for_selector('#goal:not([hidden])',timeout=20000)
     Vs=pg.evaluate(SNAP)
     check('visitor: the page is named Kairos Manor', Vs['title']=='Kairos Manor', Vs['title'])
+    hv=pg.evaluate("()=>({brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''})")
+    check('visitor: the brand line and the main building read Kairos Manor', hv['brand'].startswith('Kairos Manor v') and hv['main']=='Kairos Manor', str(hv))
     check('visitor: no private links in this browser', Vs['links'] is None)
     kinds={o['a'][0] for o in Vs['objs'] if o['a']}
     check('visitor: no record opens a link or a page of the owner\'s', kinds<= {'you','kbutler','founders','info'}, str(kinds))
