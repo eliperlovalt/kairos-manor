@@ -21,11 +21,15 @@ const F={U:P.PU2,
   turn:(k,cx,cz,prof,c,p)=>{for(const[y0,y1,r,cc]of prof)for(let y=y0;y<=y1;y++)F.disc(k,cx,y,cz,r,cc||c,p)},
   /* a fluted shaft: a turned column with vertical flutes cut in a second tone (the State Bed's posts) */
   flute:(k,cx,cz,y0,y1,r,c,c2)=>{for(let y=y0;y<=y1;y++)for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++)for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++){const d=Math.hypot(x-cx,z-cz);if(d>r+.01)continue;const a=Math.atan2(z-cz,x-cx);k.put(x,y,z,d>r-.9&&Math.floor((a+Math.PI)/(Math.PI/4))%2?c2:c)}},
+  /* the lean cabriole (WO-M5): the same S in four straight boxes (a knee swelling out toward (dx,dz), a shank, an ankle drawn in, a pad foot), about 55 triangles
+     a leg against about 100 for F.cabriole: use it on pieces capped at 600 to 900 */
+  cabrioleLean:(k,x,z,h,dx,dz,c,w)=>{w=w||2;const a=Math.round(h*.68),b=Math.round(h*.3);k.box(x,a,z,x+w-1,h-1,z+w-1,c);k.box(x+dx,b+1,z+dz,x+dx+w-1,a-1,z+dz+w-1,c);k.box(x,2,z,x+w-1,b,z+w-1,c);k.box(x-(dx<0?1:0),0,z-(dz<0?1:0),x+w-(dx<0?1:0),1,z+w-(dz<0?1:0),c)},
   /* a cabriole leg (Queen Anne, Georgian): w cells square, h tall, the knee swelling out toward (dx,dz) and the ankle drawn in, on a pad foot */
   cabriole:(k,x,z,h,dx,dz,c,w)=>{w=w||2;for(let y=0;y<h;y++){const t=y/(h-1),o=Math.round(Math.sin(t*Math.PI*1.1-.2)*1.6),ww=y<2?w+1:t>.75?w+1:w;for(let a=0;a<ww;a++)for(let b=0;b<ww;b++)k.put(x+a+dx*o-(y<2?(dx>0?0:dx<0?1:0):0),y,z+b+dz*o-(y<2?(dz>0?0:dz<0?1:0):0),c)}},
   /* a sabre leg (Regency): a slender leg sweeping out at the foot toward (dx,dz) */
   sabre:(k,x,z,h,dx,dz,c,w)=>{w=w||2;for(let y=0;y<h;y++){const o=Math.round(Math.pow(1-y/h,2)*3);for(let a=0;a<w;a++)for(let b=0;b<w;b++)k.put(x+a+dx*o,y,z+b+dz*o,c)}},
-  /* a brass castor under a leg */
+  /* a brass castor under a leg (two stepped discs, about 46 triangles); F.castorLean is one 2x2x2 block, 10 */
+  castorLean:(k,x,z,c)=>k.box(x,0,z,x+1,1,z+1,c||'#b8913a'),
   castor:(k,cx,cz,c)=>{F.disc(k,cx,0,cz,1.2,c||'#b8913a');F.disc(k,cx,1,cz,1.6,c||'#b8913a')},
   /* a scrolled arm (sofa, armchair): along z from z0 to z1 at x, rising from y0 to the top y1, the front rolled outward toward sx (-1 or 1) */
   scrollArm:(k,x,z0,z1,y0,y1,sx,c,c2)=>{for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)k.put(x,y,z,c);for(let z=z0;z<=z1;z++){k.put(x+sx,y1,z,c);k.put(x+sx,y1-1,z,c2||c)}for(let y=y0;y<=y1;y++)k.put(x+sx,y,z1,c2||c);k.put(x+2*sx,y1-1,z1,c2||c)},
