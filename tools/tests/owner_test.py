@@ -6,6 +6,7 @@ Every name and value here is invented: no real pack, link, title or room name of
   3. A hostile pack (markup in a label and a room name, a javascript: address, an unknown act, a bad page id, __proto__):
      what fails is left out, drawn as the plain row; no act outside the known forms; nothing polluted.
   4. A v1 pack (links only) still opens the house, with plain rows and neutral room names.
+  4b. The pack's extra record joins its room on his device; with a v1 pack (or none) nothing shows.
   5. A stub (a pack past 32 KB) is kept and asks for its file; a wrong file is refused by its SHA-256, the right one is kept.
 Exit 1 on any failure."""
 import sys, os, json, base64, hashlib
@@ -29,8 +30,9 @@ def invented(keys, issued):
         else:
             rec[k] = {'label': 'Invented record %d: invented title %d' % (i, i), 'act': ACTS[i % 5](i)}
             tit[k] = 'invented title %d' % i
-    return {'kind': KIND, 'v': 2, 'issued': issued, 'source': {'commit': 'invented'}, 'urls': URLS, 'docs': {'manual': 'https://docs.invalid/manual'},
-            'housedocs': {}, 'rooms': {r: 'Invented Room %s' % c for r, c in zip(RID, 'ABCDEF')}, 'titles': tit, 'records': rec}
+    return {'kind': KIND, 'v': 2, 'issued': issued, 'source': {'commit': 'invented'}, 'urls': dict(URLS, **{'extra:1': 'https://extra.invalid/map'}), 'docs': {'manual': 'https://docs.invalid/manual'},
+            'housedocs': {}, 'rooms': {r: 'Invented Room %s' % c for r, c in zip(RID, 'ABCDEF')}, 'titles': tit, 'records': rec,
+            'extra': [{'room': 'your-belvedere', 'label': 'An invented extra record', 'act': ['url', 'extra:1']}]}
 def text(p): return json.dumps(p, separators=(',', ':'))
 SNAP = "()=>({objs:__vx.OBJ.map(o=>({n:o.n,a:o.a,pk:o.pk||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null})" % json.dumps(SIX)
 def reload(pg):
@@ -74,6 +76,8 @@ with serve(folder) as base, sync_playwright() as p:
     urls = pg.evaluate("(ks)=>ks.map(k=>__vx.viewUrl(k))", nx)
     check('owner: every page key gives a link (%d)' % len(nx), nx and all(u and u.startswith('https://golem.invalid/') for u in urls), str(urls[:3]))
     check('owner: this device is the owner\'s', O['owner'] is True)
+    ex = pg.evaluate("()=>__vx.OBJ.filter(o=>o.k==='extra').map(o=>({n:o.n,a:o.a,room:o.room.n}))")
+    check('owner: the extra record joins its room, and opens its link', ex == [{'n': 'An invented extra record', 'a': ['doc', 'https://extra.invalid/map'], 'room': 'The Belvedere'}], str(ex))
     kinds = {o['a'][0] for o in O['objs'] if o['a']}
     # 3. a hostile pack
     H = invented(keys, '2026-11-28T11:00:00Z'); r0, r1, r2, r3 = rows[0], rows[1], rows[2], rows[3]
@@ -100,6 +104,7 @@ with serve(folder) as base, sync_playwright() as p:
     pg.evaluate("(t)=>localStorage.setItem('eh-links',t)", text({'urls': URLS})); reload(pg); V1 = pg.evaluate(SNAP)
     v1 = [o for o in V1['objs'] if o['pk'] and not o['pk'].startswith(('code:', 'plain:'))]
     check('a v1 pack still opens the house as the owner\'s', V1['owner'] is True and len(v1) == len(pko))
+    check('v1: no extra record', not any('invented extra' in o['n'] for o in V1['objs']))
     check('v1: the rows are plain and open nothing; the rooms keep neutral names', all(o['a'][0] == 'info' and ':' not in o['n'] for o in v1) and V1['rooms'] == SIX, str(V1['rooms']))
     # 5. a stub
     F = text(P); stub = {'kind': KIND, 'v': 2, 'issued': P['issued'], 'file': 'invented.pack.json', 'sha256': hashlib.sha256(F.encode('utf-8')).hexdigest()}

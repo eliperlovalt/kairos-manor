@@ -36,10 +36,10 @@ V = 2
 LINK_MAX = 32768          # characters of the link's payload; past this the pack travels as a file
 LEFT_OUT = {'obsidian', 'silver', 'pink'}
 HOUSES = {'gold', 'silver', 'white', 'copper', 'blue', 'yellow', 'green', 'violet', 'orange', 'grey', 'obsidian', 'brown', 'pink', 'red'}
-TOP = {'kind', 'v', 'issued', 'registry', 'minHouse', 'source', 'urls', 'docs', 'housedocs', 'rooms', 'titles', 'records', 'book'}
+TOP = {'kind', 'v', 'issued', 'registry', 'minHouse', 'source', 'urls', 'docs', 'housedocs', 'rooms', 'titles', 'records', 'book', 'extra'}
 ACTS = {'nx', 'v23', 'cat', 'info', 'doc', 'code'}    # code: a label set in the house's code or a key of PLAIN, not a room row
 HERE = os.path.dirname(os.path.abspath(__file__))
-# the House Book's clean(): beside GOLEM's tools (..rchive), or named by EH_HOUSE_BOOK when these run from the house repo's tools/
+# the House Book's clean(): beside GOLEM's tools (..\archive), or named by EH_HOUSE_BOOK when these run from the house repo's tools/
 HOUSE_BOOK = os.environ.get('EH_HOUSE_BOOK') or os.path.normpath(os.path.join(HERE, '..', 'archive', 'house-book.js'))
 ISO_RE = re.compile(r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?Z$')
 
@@ -173,6 +173,15 @@ def check(p, stored_issued=None, with_node=True):
             if not ok:
                 out.append('records has an entry that is not {label, act}')
                 break
+    # WO-A3 step 6: records that are not in the source, given by KAIROS II at extract time (8 at most): a neutral room id,
+    # a label, and the act ['url', <a key of urls>], which opens that link on his device
+    ex = p.get('extra', [])
+    if not isinstance(ex, list) or len(ex) > 8 or any(
+            not isinstance(e, dict) or set(e) != {'room', 'label', 'act'} or not re.match(r'^[a-z0-9-]{1,60}$', str(e['room']))
+            or not isinstance(e['label'], str) or not 0 < len(e['label']) <= 120 or re.search(r'[<>\x00-\x1f]', e['label'])
+            or not (isinstance(e['act'], list) and len(e['act']) == 2 and e['act'][0] == 'url' and e['act'][1] in (p.get('urls') or {}))
+            for e in ex):
+        out.append('extra is not a list of {room, label, act: [url, a key of urls]} (8 at most)')
     book = p.get('book')
     if book is not None:
         if not isinstance(book, dict) or book.get('kind') != 'house' or book.get('app') != 'kairos-manor':

@@ -5330,7 +5330,8 @@ function packClean(j){const map=(o,f)=>{const r={};for(const k of packKeys(o)){c
     rooms:map(j.rooms,t=>packTxt(t,60)),titles:map(j.titles,t=>packTxt(t,160)),
     records:map(j.records,r=>{if(!r||typeof r!=='object'||!packTxt(r.label,160)||!Array.isArray(r.act)||!PACTS[r.act[0]])return null;const a=r.act[0],x=r.act[1];
       if((a==='nx'||a==='v23'||a==='doc')&&!id(x)||a==='cat'&&!(x==null||typeof x==='string'&&/^[\w*]{1,20}$/.test(x))||a==='info'&&!packTxt(x,240))return null;
-      return{label:r.label,act:[a,x==null?null:x]}})}}
+      return{label:r.label,act:[a,x==null?null:x]}}),
+    extra:(Array.isArray(j.extra)?j.extra.slice(0,8):[]).map(e=>e&&typeof e==='object'&&typeof e.room==='string'&&/^[a-z0-9-]{1,60}$/.test(e.room)&&packTxt(e.label,120)&&Array.isArray(e.act)&&e.act[0]==='url'&&j.urls&&packKeys(j.urls).includes(e.act[1])&&packURL(j.urls[e.act[1]])?{room:e.room,label:e.label,url:j.urls[e.act[1]]}:null).filter(Boolean)}}
 function packRead(){try{const j=JSON.parse(localStorage.getItem(PKEY)||'null');return j&&typeof j==='object'&&!Array.isArray(j)?packClean(j):{}}catch(e){return{}}}
 /* the text of a key: a whole link, its #links= part, the base64url payload, or the pack's JSON */
 function packDecode(s){s=String(s||'').trim();const i=s.indexOf('#links=');if(i>=0)s=s.slice(i+7);if(s[0]==='{')return s;
@@ -5540,6 +5541,10 @@ function visitorWire(){if(!VISITOR)return;   /* WO-A3: every label in this file 
   for(const o of OBJ){if(o.vw||o.k==='founders')continue;o.vw=1;if(o.k==='kairos'){o.n='Kairos: speak with him';o.a=['kbutler',0];continue}const sl=SLOT(o),b=o.n.split(':')[0];o.n=b+(sl===0?': your goals':sl===1?': your next step':sl>1?': a goal of yours':'');o.a=o.k==='altar'?['info','A quiet place.']:['you',sl]}}   /* run more than once: a record that joins the list late (the Great Cedar, the wall) is wired when it comes */
 function wireRecords(){
   /* WO-A3: a row of the owner's (PRow) takes its label and act from the pack on his device; with no pack, or a v1 pack, it keeps its plain label and opens nothing */
+  /* WO-A3 step 6: a record of his that is not in this file (the pack's extra): it joins its room's records on his device, at the room's middle. No prop: that is VOXEL III's */
+  if(OWNER&&PRIV.extra&&!wireRecords.ex){wireRecords.ex=1;const rid=n=>RNK[n]||String(n).toLowerCase().replace(/^the /,'').replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    for(const e of PRIV.extra){let R=null;for(let b=1;b<BLD.length&&!R;b++)R=(BLD[b].rooms||[]).find(r=>rid(r.n)===e.room)||null;
+      if(R)OBJ.push({n:e.label,a:['doc',e.url],k:'extra',x:Math.round((R.x0+R.x1)/2),y:R.y+1,z:Math.round((R.z0+R.z1)/2),bid:R.bid,l:R.l,room:R})}}
   for(const o of OBJ)if(o.a&&o.a[0]==='pk'){o.pk=o.a[1];const r=OWNER&&PRIV.records&&PRIV.records[o.pk];if(r){o.n=r.label;o.a=packAct(r.act)}else o.a=['info','Not linked on this device.']}
   for(const o of OBJ){if(o.k==='kairos'&&!TEMPLATE){o.n='Kairos: speak with him';o.a=['kchat',0]}if(o.room&&o.room.n==='The Map Room'&&o.k==='globe'){OBJ.push(Object.assign({},o,{n:PLab('plain:9','The tree of goals'),k:'c2'}));o.n=PLab('code:5','The globe');o.a=['doc',URLS.globe]}
     if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'){o.n=PLab('code:6','The holo globe');o.a=['doc',URLS.globe]}}

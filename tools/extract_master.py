@@ -47,6 +47,11 @@ def unq(s):
     return re.sub(r"\\(.)", r"\1", s)
 
 
+# the six rooms by their new names (after the rename), to the neutral ids the pack's rooms are keyed by
+NEW_ROOM_IDS = {'The Study': 'your-study', 'The Belvedere': 'your-belvedere', 'The Bedchamber': 'your-bedchamber',
+                'The Dressing Room': 'your-dressing-room', 'The Bathroom': 'your-bath', 'The Crypt Study': 'crypt-study'}
+
+
 def neutral_id(name):
     """A room's neutral id: "His Grace's Study" is your-study; "Name, the crypt study" is crypt-study; "The Map Room" is map-room."""
     s = name.lower()
@@ -289,6 +294,7 @@ def main(argv=None):
             s.add_argument('--out', required=True)
             s.add_argument('--links')
             s.add_argument('--book')
+            s.add_argument('--extra', help='a small JSON file in the vault: [{room, label, url}], records that are not in the source (WO-A3 step 6)')
             s.add_argument('--issued')
     lk = sub.add_parser('leak')
     lk.add_argument('--pack', required=True)
@@ -323,6 +329,15 @@ def main(argv=None):
         if o.book:
             with open(o.book, encoding='utf-8') as f:
                 p['book'] = MP.filter_book(json.load(f), issued)
+        if o.extra:
+            with open(o.extra, encoding='utf-8') as f:
+                ex = json.load(f)
+            p['extra'] = []
+            for i, e in enumerate(ex if isinstance(ex, list) else [ex], 1):
+                room = NEW_ROOM_IDS.get(e.get('room'), e.get('room'))
+                room = room if re.match(r'^[a-z0-9-]{1,60}$', str(room)) else neutral_id(str(room))
+                p['urls']['extra:%d' % i] = e.get('url')
+                p['extra'].append({'room': room, 'label': e.get('label'), 'act': ['url', 'extra:%d' % i]})
         problems, mode = MP.check(p)
         if problems:
             print('Not written: the pack fails its check.')
