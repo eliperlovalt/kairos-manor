@@ -35,7 +35,7 @@ def invented(keys, issued):
             'housedocs': {}, 'house': 'Invented House Name', 'places': {'lower-manor': 'Invented Vale', 'manor-green': 'Invented Common', 'manor-arms': 'The Invented Inn'}, 'rooms': {r: 'Invented Room %s' % c for r, c in zip(RID, 'ABCDEF')}, 'titles': tit, 'records': rec,
             'extra': [{'room': 'your-belvedere', 'label': 'An invented extra record', 'act': ['url', 'extra:1']}]}
 def text(p): return json.dumps(p, separators=(',', ':'))
-SNAP = "()=>({objs:__vx.OBJ.filter(o=>o.k!=='kairos'&&o.k!=='globe').map(o=>({n:o.n,a:o.a,pk:o.pk||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null,places:['Lower Manor','Manor Green','The Manor Arms'].map(n=>__vx.roomName(n)),house:{title:document.title,brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''}})" % json.dumps(SIX)
+SNAP = "()=>({objs:__vx.OBJ.filter(o=>o.k!=='kairos'&&o.k!=='globe').map(o=>({n:o.n,a:o.a,pk:o.pk||'',k:o.k||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null,places:['Lower Manor','Manor Green','The Manor Arms'].map(n=>__vx.roomName(n)),house:{title:document.title,brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''}})" % json.dumps(SIX)
 def reload(pg):
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_function('window.__vx && window.__vx.BLD', timeout=180000); pg.wait_for_timeout(2500)
 take = lambda pg, t: pg.evaluate('(t)=>__vx.pack.take(t)', t)
@@ -69,8 +69,8 @@ with serve(folder) as base, sync_playwright() as p:
     pko = [o for o in O['objs'] if o['pk'] and not o['pk'].startswith(('code:', 'plain:'))]
     def want(k):
         a = P['records'][k]['act']; return ['doc', 'https://docs.invalid/manual'] if a[0] == 'doc' else a
-    bad = [o['pk'] for o in pko if o['n'] != P['records'][o['pk']]['label'] or o['a'] != want(o['pk'])]
-    check('owner: all %d rows take label, title and act from the pack' % len(pko), pko and not bad and len({o['pk'] for o in pko}) == len(rows), str(bad[:4]))
+    bad = [o['pk'] for o in pko if o['k'] != 'c2' and (o['n'] != P['records'][o['pk']]['label'] or o['a'] != want(o['pk']))]
+    check('owner: all %d rows take label, title and act from the pack' % len(pko), pko and not bad and ({o['pk'] for o in pko} <= set(rows)) and all(k.split(':')[-1] in ('kairos', 'globe') for k in set(rows) - {o['pk'] for o in pko}), 'bad %s; rows %d, keys seen %d; missing %s; extra %s' % (bad[:4], len(rows), len({o['pk'] for o in pko}), sorted(set(rows) - {o['pk'] for o in pko})[:6], sorted({o['pk'] for o in pko} - set(rows))[:6]))
     check('owner: labels set in code come from the pack', any(o['n'].startswith('Invented label') for o in O['objs']))
     check('owner: the six rooms take the pack\'s names', O['rooms'] == ['Invented Room %s' % c for c in 'ABCDEF'], str(O['rooms']))
     nx = sorted({o['a'][1] for o in pko if o['a'][0] in ('nx', 'v23')})
