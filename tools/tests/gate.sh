@@ -119,6 +119,13 @@ if python3 tools/tests/extras_test.py src > "$tmp/ex.log" 2>&1; then
 else
   echo "gate: FAIL extras_test src"; grep -v ' ok ' "$tmp/ex.log" | head -20; fail=1
 fi
+# v1.8.0: the Settings button and the web keys, as a computer and as a phone (the built copy, which is what visitors get).
+s=$(date +%s)
+if python3 tools/tests/settings_test.py . > "$tmp/se.log" 2>&1; then
+  echo "gate: ok   settings_test . ($(( $(date +%s) - s ))s) $(grep -c ' ok ' "$tmp/se.log") checks"
+else
+  echo "gate: FAIL settings_test ."; grep -v ' ok ' "$tmp/se.log" | head -20; fail=1
+fi
 # v1.76: the phone. The page as an iPhone gets it (its own budget, the lighter house after a failed start, the messages), on both copies; then the walker bot once on the phone budget.
 for f in src .; do
   s=$(date +%s)

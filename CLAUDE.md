@@ -1,6 +1,6 @@
 # Kairos Manor: the Voxel Estate
 
-One big self-contained three.js (0.160.0) voxel page. Live at https://kairosmanor.com/ (this repo's root `index.html`, served by GitHub Pages from `main`). Current version: v1.7.9 (from here a point for each step: 1.7.9, then 1.8.0 to 1.8.9). The brand line in the page says the version; bump it on every release.
+One big self-contained three.js (0.160.0) voxel page. Live at https://kairosmanor.com/ (this repo's root `index.html`, served by GitHub Pages from `main`). Current version: v1.8.0 (from here a point for each step: 1.7.9, then 1.8.0 to 1.8.9). The brand line in the page says the version; bump it on every release.
 
 ## Where things are
 - `src/index.html`: THE SOURCE (about 760 KB, one file, ES module importing three from a CDN). Edit this, never the root file.
