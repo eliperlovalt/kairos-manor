@@ -215,6 +215,65 @@ def leak_count(p, files):
     return res, by, keys
 
 
+def history(p, o):
+    """Every commit reachable from every ref of the repo: each text blob is read once (git cat-file, streamed), every lifted string
+    and old room name is looked for in it, and the hits are told by kind, by path (served or the rest) and by commit count. Counts and keys only."""
+    g = ['git', '-C', o.repo]
+    refs = [r for r in subprocess.run(g + ['for-each-ref', '--format=%(refname)'], capture_output=True, text=True, check=True).stdout.split() if r]
+    commits = [c for c in subprocess.run(g + ['rev-list', '--all'], capture_output=True, text=True, check=True).stdout.split() if c]
+    where = {}                          # blob -> {path: [commits]}
+    for c in commits:
+        ls = subprocess.run(g + ['ls-tree', '-r', '-z', c], capture_output=True, check=True).stdout
+        for e in ls.split(b'\0'):
+            if not e:
+                continue
+            meta, path = e.split(b'\t', 1)
+            mode, kind, sha = meta.split()
+            if kind == b'blob':
+                where.setdefault(sha.decode(), {}).setdefault(path.decode('utf-8', 'replace'), []).append(c)
+    items = [(k, key, variants(s)) for k, key, s in lifted(p)]
+    hit_items, by_path, bad_commits, texts = set(), {}, set(), 0
+    cat = subprocess.Popen(g + ['cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    try:
+        for sha, paths in where.items():
+            cat.stdin.write(sha.encode() + b'\n')
+            cat.stdin.flush()
+            head = cat.stdout.readline().split()
+            size = int(head[2])
+            body = cat.stdout.read(size)
+            cat.stdout.read(1)
+            t = MP._text(body)
+            if t is None:
+                continue
+            texts += 1
+            found = [(k, key) for k, key, vs in items if any(v in t for v in vs)]
+            if not found:
+                continue
+            hit_items.update(found)
+            for path, cs in paths.items():
+                by_path[path] = by_path.get(path, set()) | {key for _, key in found}
+                bad_commits.update(cs)
+    finally:
+        cat.stdin.close()
+        cat.wait()
+    kinds = {}
+    for k, key, _ in items:
+        n, h = kinds.get(k, (0, 0))
+        kinds[k] = (n + 1, h + ((k, key) in hit_items))
+    print('History: %d refs, %d commits, %d text blobs read once each.' % (len(refs), len(commits), texts))
+    print('Lifted strings: %d; still present somewhere in the history: %d (%s).' % (len(items), len(hit_items), ', '.join('%s %d of %d' % (k, h, n) for k, (n, h) in kinds.items())))
+    print('Commits holding any of them: %d of %d.' % (len(bad_commits), len(commits)))
+    first = {f: len(v) for f, v in by_path.items() if served(f)}
+    rest = {f: len(v) for f, v in by_path.items() if not served(f)}
+    print('Served to a visitor (at some commit): ' + (', '.join('%s (%d strings)' % (f, n) for f, n in sorted(first.items())) or 'none'))
+    print('The rest of the repo (at some commit): ' + (', '.join('%s (%d strings)' % (f, n) for f, n in sorted(rest.items())) or 'none'))
+    if o.keys:
+        for k, key in sorted(hit_items):
+            print('  still present: %s %s' % (k, key))
+    bad = first or any(f.startswith('src/') for f in rest) or (o.strict and rest)
+    return 1 if bad else 0
+
+
 def served(path):
     return path in MP.SERVED
 
@@ -236,6 +295,7 @@ def main(argv=None):
     lk.add_argument('--tree')
     lk.add_argument('--repo')
     lk.add_argument('--commit')
+    lk.add_argument('--history', action='store_true', help='with --repo: every commit reachable from every ref (WO-A2 part 4); point it at a fresh clone')
     lk.add_argument('--strict', action='store_true', help='also fail on what is left in the rest of the repo')
     lk.add_argument('--keys', action='store_true', help='print the neutral key of each string still present (never the string)')
     o = a.parse_args(argv)
@@ -276,6 +336,11 @@ def main(argv=None):
 
     with open(o.pack, encoding='utf-8') as f:
         p = json.load(f)
+    if o.history:
+        if not o.repo:
+            print('leak --history needs --repo (a fresh clone of the remote)')
+            return 2
+        return history(p, o)
     if o.tree:
         files = MP.tree_texts(o.tree)
     elif o.repo and o.commit:
