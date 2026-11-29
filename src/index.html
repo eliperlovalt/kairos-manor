@@ -2754,12 +2754,15 @@ const cmdKairos=()=>LIFE.find(e=>e.kh)||null;
 /* where a servant stands to report: free floor before Kairos's chair, or before His Grace */
 function cmdSpot(x,z,y,fx,fz,id,far){for(const d of far?[3.8,4.6,3,5.4,2.4]:[2.6,3.4,2,4.2,1.4])for(const sd of[0,.9,-.9,1.8,-1.8]){const px=x+fx*d-fz*sd,pz=z+fz*d+fx*sd,cx=Math.round(px),cz=Math.round(pz);if(rtFree(cx,y,cz)&&rtFloor(cx,y,cz)&&!rtStood(cx,y,cz)&&soulOpen(cx,y,cz))return{id,x:cx,y,z:cz,yaw:Math.atan2(x-cx,z-cz),rn:null,k:'report'}}return null}
 /* an order: Kairos names the servant and the task; the nearest fit servant not already on an errand takes it. Returns the order, or null if nobody can */
+/* vx3-M (28 Nov, for v1.79): every state an order passes is kept on it, with the house's clock (tt) and the order's own age, in o.states: [[state, tt, age], ...]. A test reads the list
+   and need not catch the frame in which a short state (doing lasts six of the order's seconds) is current, so a slow frame cannot hide it */
+function cmdTrack(o){let st='given';o.states.push([st,+tt.toFixed(2),0]);Object.defineProperty(o,'state',{enumerable:true,get:()=>st,set:v=>{if(v!==st){st=v;o.states.push([v,+tt.toFixed(2),+(o.age||0).toFixed(2)])}}})}
 function cmdOrder(verb,thing,opt){opt=opt||{};const V=CMDV[verb];if(!V||!SOUL.ready)return null;const K=cmdKairos(),kx=K?K.x:0,kz=K?K.z:-54,spec=V.things[thing]||V.things[Object.keys(V.things)[0]];if(!V.things[thing])thing=Object.keys(V.things)[0];
   const role=verb==='summon'?new RegExp('^('+spec+')$'):V.role;let best=null,bd=1e9;
   for(const e of SOUL.list){const s=e.soul;if(!s.plan||s.errand||!role.test(s.role||''))continue;if(e.gone&&!opt.wake)continue;const d=Math.hypot(e.x-kx,e.z-kz)+Math.abs(e.y-8)*6+(e.gone?500:0)+(verb==='summon'&&/^(First|Head)/.test(s.title)?-300:0);if(d<bd){bd=d;best=e}}
   if(!best){cmdSay('Kairos',verb==='summon'?'There is nobody to send, '+(cmdYou()||'I regret')+'. The household is abed.':'The household is abed'+(cmdYou()?', '+cmdYou():'')+'. It shall be done at six.');return null}
   const e=best,s=e.soul;if(e.gone){e.gone=false;const p0=soulPool(SH,'floor')[0];if(p0){s.tn='stand';soulPut(e,p0)}}
-  const o={id:++CMD.seq,verb,thing,e,ph:0,t:0,state:'given',spec,to:opt.to||null};CMD.orders.push(o);if(CMD.orders.length>30)CMD.orders.shift();s.errand=o;cmdSign(e,V.icon);
+  const o={id:++CMD.seq,verb,thing,e,ph:0,t:0,spec,to:opt.to||null,states:[]};cmdTrack(o);CMD.orders.push(o);if(CMD.orders.length>30)CMD.orders.shift();s.errand=o;cmdSign(e,V.icon);
   const rm=verb==='summon'?'':(spec[0].replace(/^The /,'the ')+': ');
   cmdSay('Kairos',s.short+'. '+(verb==='summon'?cmdWho()+' wishes to see you.':verb==='fetch'?thing.charAt(0).toUpperCase()+thing.slice(1)+', for '+cmdWho()+'.':verb==='prepare'?'Prepare '+thing+'.':verb==='tidy'?'See to '+thing+'.':verb==='light'?'Light '+thing+'.':'Enter '+thing+'.'));
   if(K&&KH){KH.look=[e.x,e.z];KH.lookT=tt+4}CMD.last=tt;return o}

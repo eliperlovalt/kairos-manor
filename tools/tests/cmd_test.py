@@ -15,7 +15,7 @@ folder=sys.argv[1]; fails=[]
 def check(name, ok, detail=''):
     print('  %-78s %s %s'%(name,'ok' if ok else 'FAIL',detail if not ok else ''))
     if not ok: fails.append(name)
-ST="()=>{const o=window.__o;if(!o)return null;const e=o.e,V=__vx,R=n=>{for(const B of V.BLD.slice(1))for(const r of B.rooms)if(r.n===n)return r};const L=R('The Double Library'),K=V.life.find(q=>q.kh);return {state:o.state,ph:o.ph,x:e.x,y:e.y,z:e.z,st:e.soul.st,sign:!!e.sign,errand:!!e.soul.errand,carry:e.soul.carry,inLib:!!(L&&e.x>=L.x0&&e.x<=L.x1&&e.z>=L.z0&&e.z<=L.z1&&Math.abs(e.y-L.y-1)<=1),dk:K?Math.hypot(e.x-K.x,e.z-K.z):99,dp:Math.hypot(e.x-V.PL.x,e.z-V.PL.z),cap:(document.querySelector('#cmdcap')||{}).textContent||'',log:V.cmd.C.log.slice(-8),free:!V.G(Math.round(e.x),e.y,Math.round(e.z))}}"
+ST="()=>{const o=window.__o;if(!o)return null;const e=o.e,V=__vx,R=n=>{for(const B of V.BLD.slice(1))for(const r of B.rooms)if(r.n===n)return r};const L=R('The Double Library'),K=V.life.find(q=>q.kh);return {state:o.state,states:(o.states||[]).map(x=>x[0]),stRn:o.st?o.st.rn:null,ph:o.ph,x:e.x,y:e.y,z:e.z,st:e.soul.st,sign:!!e.sign,errand:!!e.soul.errand,carry:e.soul.carry,inLib:!!(L&&e.x>=L.x0&&e.x<=L.x1&&e.z>=L.z0&&e.z<=L.z1&&Math.abs(e.y-L.y-1)<=1),dk:K?Math.hypot(e.x-K.x,e.z-K.z):99,dp:Math.hypot(e.x-V.PL.x,e.z-V.PL.z),cap:(document.querySelector('#cmdcap')||{}).textContent||'',log:V.cmd.C.log.slice(-8),free:!V.G(Math.round(e.x),e.y,Math.round(e.z))}}"
 with serve(folder) as base, sync_playwright() as p:
     b,pg,err=open_estate(p,base,w=844,h=390)
     def tick(n=4):
@@ -35,6 +35,8 @@ with serve(folder) as base, sync_playwright() as p:
         lib=lib or q['inLib']
         if not q['free']: bad+=1
         if q['state'] in('done','failed'): break
+    if last and last.get('states'): seen=last['states'][1:]   # v1.79: the order keeps every state it passed (o.states), so a short 'doing' is not lost between two slow frames
+    lib=lib or bool(last and 'doing' in seen and last.get('stRn')=='The Double Library')   # 'doing' is reached only at the station he was sent to (4bb92aa)
     check('he goes, does it, comes back and reports (%s)'%' > '.join(seen), seen[-1]=='done' and 'doing' in seen and 'returning' in seen and 'reporting' in seen, str(last)[:300])
     check('he went to the Library and came back to Kairos (%.1f blocks from him)'%last['dk'], lib and last['dk']<8, str(last)[:200])
     check('every step on free floor', bad==0, str(bad))
