@@ -4394,7 +4394,7 @@ const SAL=(o,q,mid)=>{const k=kit(),G1=C.gilt,G2=C.giltD,GL='#d6e8f2',GL2='#a9c6
   return k.V};
 def('chandelierSaloon',{label:'The great chandelier of the Saloon',room:'The Saloon',act:'light',hang:true},o=>{const V=SAL(o,2,false),M=SAL(o,8,true);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of V.values()){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2])}
   for(const[key,v]of M)if(v[0]<x0||v[0]>x1||v[2]<z0||v[2]>z1)M.delete(key);   /* the middle tier's coarse hoops are kept inside the fine carving's box, so the swap between tiers does not move the outline (pinst_test) */
-  return{V,mid:M,unit:U,glow:true,anchor:'top'}});
+  return{V,mid:M,unit:U,glow:true,anchor:'top',fineR:26}});   /* its near carving drawn to 26 blocks: from anywhere in the Saloon and on its gallery */
 })(PROPS);
 
 /* v1.22: the Depot's room planner (v20), so the Estate can plan a room again from its own register */
@@ -4695,7 +4695,7 @@ function pinstWrite(ims,L,o){let same=!!o.last&&o.last.length===L.length;if(same
   for(const im of ims){const a=im.instanceMatrix.array;for(let i=0;i<L.length;i++)a.set(L[i].pm,i*16);im.count=L.length;im.visible=L.length>0;im.instanceMatrix.needsUpdate=true;if(L.length)im.computeBoundingSphere()}}
 function pinstStep(walk,px,pz){if(!PINST.pools.length)return;const t0=performance.now();PINST.step++;PINST.walk=walk;
   for(const c of PINST.cells)c.cut=c.d===2?cutD2(c,walk,px,pz):cutD1(c,walk,px,pz);
-  const cand=[];for(const P of PINST.pools){P.on=P.gr.v!==false;if(!P.on||!walk||!FINE.on||!P.r.half)continue;for(const it of P.items){if(it.cg.cut)continue;const d=Math.hypot(it.x-px,it.z-pz);if(d<(it.fine?FINE.r2:FINE.r))cand.push([d,it])}}
+  const cand=[];for(const P of PINST.pools){P.on=P.gr.v!==false;if(!P.on||!walk||!FINE.on||!P.r.half)continue;for(const it of P.items){if(it.cg.cut)continue;const d=Math.hypot(it.x-px,it.z-pz);const fr=it.r.fineR||FINE.r;if(d<(it.fine?fr+(FINE.r2-FINE.r):fr))cand.push([d,it])}}
   cand.sort((a,b)=>a[0]-b[0]);let nf=0,tf=0,made=false;const want=new Set();
   for(const c of cand){const it=c[1],F=FINE.M.get(it.r);if(!F)continue;if(!F.geos){if(made)continue;made=true;if(!fineBuild(F))continue}if(nf>=FINE.max||tf+F.tris>FINE.tris)continue;want.add(it);nf++;tf+=F.tris;F.seen=PINST.step}   /* the nearest first; one carving made a step */
   FINE.shown=nf;FINE.trisShown=tf;for(const P of PINST.pools)for(const it of P.items)it.fine=P.on&&want.has(it)?1:0;
@@ -6773,8 +6773,10 @@ function wellCourses(){const B=BLD[1];if(!B||!B.main)return 0;const sol=(x,y,z)=
     const fb=new FB(),K=stairKit(fb,(u,yy,v)=>[u,yy,v]),x0=xw+.5,x1=xe-.5,z0=zn+.5,z1=zs-.5,yb=fy===SCY?fy-1.3:fy-.7,dc=hx(.95),lc=hx(1.16);
     /* the band, the bead over it, the cornice's corona and its cap, on each face, mitred by running each to the corners */
     const ring=(d,ya,h,col)=>{K.box(x0,ya,z0,x0+d,ya+h,z1,col);K.box(x1-d,ya,z0,x1,ya+h,z1,col);K.box(x0+d,ya,z0,x1-d,ya+h,z0+d,col);K.box(x0+d,ya,z1-d,x1-d,ya+h,z1,col)};
-    ring(.5,yb,.5,dc);ring(.4,yb+.5,.07,hx(.5));ring(.64,yb+.57,.16,lc);ring(.72,yb+.73,.07,lc);   /* F041: a proper band half a block deep, a dark shadow line over it, then the cornice */
-    if(!fb.n)continue;quads+=fb.n;const m=new THREE.Mesh(fb.geo(),wellCourses.mat||(wellCourses.mat=new THREE.MeshLambertMaterial({vertexColors:true,emissive:new THREE.Color('#4a4234')})));m.receiveShadow=false;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.k='wellCourse';   /* its own material with a little warmth of its own: in the court every face that looks down reads near black, and the course is all soffits from below */   /* no shadow on it: its underside lay in the court's shadow and read as a black gap */scene.add(m);
+    const cl=fy===SCY&&SALOON_CEIL==='solid';   /* v1.7.9 (VOXEL III): under the solid ceiling this course is the ceiling's own cornice, seen from the Saloon floor: cream plaster and a gilt bead, no dark face */
+    if(cl){ring(.5,yb,.5,'#efe6d2');ring(.4,yb+.5,.07,'#c9a227');ring(.64,yb+.57,.16,'#f1ede4');ring(.72,yb+.73,.07,'#c9a227')}
+    else{ring(.5,yb,.5,dc);ring(.4,yb+.5,.07,hx(.5));ring(.64,yb+.57,.16,lc);ring(.72,yb+.73,.07,lc)}   /* F041: a proper band half a block deep, a dark shadow line over it, then the cornice */
+    if(!fb.n)continue;quads+=fb.n;const m=new THREE.Mesh(fb.geo(),cl?(wellCourses.matC||(wellCourses.matC=new THREE.MeshLambertMaterial({vertexColors:true,emissive:new THREE.Color('#8a7e66')}))):wellCourses.mat||(wellCourses.mat=new THREE.MeshLambertMaterial({vertexColors:true,emissive:new THREE.Color('#4a4234')})));m.receiveShadow=false;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.k='wellCourse';   /* its own material with a little warmth of its own: in the court every face that looks down reads near black, and the course is all soffits from below */   /* no shadow on it: its underside lay in the court's shadow and read as a black gap */scene.add(m);
     GROUPS.push({obj:m,bid:1,band:B.band[fy+OY],si:1,x:0,z:cz})}
   return quads}
 function cryptVaults(){let tris=0;   /* vx3-I (v1.80, KAIROS II's sweep): v1.78 gave Pardes and the Vestry plain plaster for the brick-vault picture that read as a brick floor overhead. A crypt keeps its brick: a shallow segmental barrel over the room's short span, modelled; the courses run along the barrel and step up the curve in a running bond over a mortar bed, and a stone springing course runs on each long wall */
@@ -6783,12 +6785,12 @@ function cryptVaults(){let tris=0;   /* vx3-I (v1.80, KAIROS II's sweep): v1.78 
     const h=span/2,Rr=(h*h+rise*rise)/(2*rise),th=Math.asin(Math.min(1,h/Rr)),yc=top-Rr,c0=alongZ?(ax+bx)/2:(az+bz)/2,v0=alongZ?az:ax;
     const P3=(a,r,v)=>alongZ?[c0+r*Math.sin(a),yc+r*Math.cos(a),v]:[v,yc+r*Math.cos(a),c0-r*Math.sin(a)];
     const fb=new FB(),K=stairKit(fb,(u,y,v)=>[u,y,v]),slab=(a0,a1,r0,r1,va,vb,col)=>K.hx([P3(a0,r0,va),P3(a1,r0,va),P3(a0,r1,va),P3(a1,r1,va),P3(a0,r0,vb),P3(a1,r0,vb),P3(a0,r1,vb),P3(a1,r1,vb)],col);
-    const nc=Math.max(6,Math.round(2*th*Rr/.42)),da=2*th/nc,BL=.96,BR=['#8e3e26','#7a3420','#9a4a2e','#6a2c1c'];let sd=R.x0*31+R.z0*17;const rnd=()=>{sd=(sd*16807+11)%2147483647;return sd/2147483647};
-    for(let i=0;i<nc;i++){const a0=-th+i*da,a1=a0+da;slab(a0,a1,Rr,Rr+.05,v0,v0+len,'#b3ab98');   /* the mortar bed */
-      const g=da*.09,off=(i%2)*BL/2;for(let v=v0-off;v<v0+len-.01;v+=BL){const va=Math.max(v0,v)+.025,vb=Math.min(v0+len,v+BL)-.025;if(vb-va<.1)continue;slab(a0+g,a1-g,Rr-.045,Rr+.01,va,vb,BR[(rnd()*4)|0])}}
+    const nc=Math.max(6,Math.round(2*th*Rr/.42)),da=2*th/nc,BL=.96,BR=['#a0502f','#94472a','#ab5a35'];let sd=R.x0*31+R.z0*17;const rnd=()=>{sd=(sd*16807+11)%2147483647;return sd/2147483647};   /* v1.7.9 (VOXEL III): three close warm tones, so the courses show and the whole reads as brick */
+    for(let i=0;i<nc;i++){const a0=-th+i*da,a1=a0+da;slab(a0,a1,Rr,Rr+.05,v0,v0+len,'#b27a5c');   /* the mortar bed: thin, and only a little lighter than the brick */
+      const g=da*.04,off=(i%2)*BL/2;for(let v=v0-off;v<v0+len-.01;v+=BL){const va=Math.max(v0,v)+.012,vb=Math.min(v0+len,v+BL)-.012;if(vb-va<.1)continue;slab(a0+g,a1-g,Rr-.045,Rr+.01,va,vb,BR[(rnd()*3)|0])}}
     const ys=yc+Rr*Math.cos(th);for(const sgn of[-1,1]){const w=c0+sgn*h;   /* the springing course: a dressed stone band where the vault leaves each long wall */
       if(alongZ)K.box(sgn<0?w:w-.16,ys-.22,v0,sgn<0?w+.16:w,ys+.02,v0+len,'#bdb5a2');else K.box(v0,ys-.22,sgn<0?w:w-.16,v0+len,ys+.02,sgn<0?w+.16:w,'#bdb5a2')}
-    if(!fb.n)continue;tris+=fb.n*2;const m=new THREE.Mesh(fb.geo(),PMAT());m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.k='cryptVault';scene.add(m);
+    if(!fb.n)continue;tris+=fb.n*2;const m=new THREE.Mesh(fb.geo(),cryptVaults.mat||(cryptVaults.mat=new THREE.MeshLambertMaterial({vertexColors:true,emissive:new THREE.Color('#5a3222')})));m.receiveShadow=false;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.k='cryptVault';scene.add(m);   /* v1.7.9: lit a little of its own, as the court's courses are: a vault is all underside, and underground the only light on a face that looks down is the sky's green ground colour, which read as grey-green slats */
     const xc=(R.x0+R.x1)/2,zc=(R.z0+R.z1)/2;GROUPS.push({obj:m,bid:b,band:B.band[R.y+1+OY],si:1,x:(((Math.round(xc)+OX)>>6)<<6)+32-OX,z:(((Math.round(zc)+OZ)>>6)<<6)+32-OZ})}}
   return tris}
 function chapelDossal(){const N=chapelNave();if(!N)return 0;const{b,R}=N,band=BLD[b].band[R.y+1+OY],fb=new FB(),K=stairKit(fb,(u,y,v)=>[u,y,v]),xw=R.x1-.5-.24,zc=(R.z0+R.z1)/2,y0=R.y+1.3,y1=R.y+10.2;   /* vx3-I (VOXEL III, after WO-I2): the east lancet's inside bars and glass stand 0.06 off the wall, and the hanging was in among them (a pale ladder on the red). It hangs 0.24 proud on its rod, clear of them, and comes down to 1.3 to cover the pane's foot behind the altar */
