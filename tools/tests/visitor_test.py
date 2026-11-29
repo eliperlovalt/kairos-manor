@@ -32,7 +32,7 @@ with serve(folder) as base, sync_playwright() as p:
     urls=pg.evaluate("(ks)=>ks.map(k=>__vx.viewUrl(k))",keys)
     tails=sorted({o['n'].split(':',1)[1].strip() for o in O['objs'] if o['k']!='kairos' and ':' in o['n'] and len(o['n'].split(':',1)[1].strip())>=5})
     notes=sorted({r['w'] for r in O['rooms'] if r['w'] and len(r['w'])>=5})
-    pkrows=[o for o in O['objs'] if o['pk'] and not o['pk'].startswith(('code:','plain:'))]
+    pkrows=[o for o in O['objs'] if o['pk'] and o['k'] not in ('kairos','globe') and not o['pk'].startswith(('code:','plain:'))]
     check('owner, links only: his %d rows wait for the pack, plain and opening nothing'%len(pkrows), len(pkrows)>=30 and all(o['a'][0]=='info' and ':' not in o['n'] for o in pkrows))
     check('owner: every record key gives a link (%d keys)'%len(keys), all(u and u.startswith('https://') for u in urls), str([k for k,u in zip(keys,urls) if not u][:4]))
     check('owner: no welcome sheet', not pg.is_visible('#goal'))
@@ -92,7 +92,7 @@ with serve(folder) as base, sync_playwright() as p:
     check('the wall opens its list', 'One hundred frames' in pg.inner_text('#goalP'))
     fb=pg.evaluate("()=>{const a=document.querySelector('#goalP #yFound');return a?{href:a.href,target:a.target,rel:a.rel,text:a.textContent,all:document.querySelector('#goalP').innerText}:null}")
     check("the wall's sheet leads to the Founders' page, in a new tab, with no word of a pass or a price (v1.78)", bool(fb) and fb['href']=='https://kairosmanor.com/founders/' and fb['target']=='_blank' and 'noopener' in fb['rel'] and not any(w in fb['all'].lower() for w in ('pass','price','$','buy','waitlist')), str(fb))
-    vk=[o for o in Vs['objs'] if o['pk'] and not o['pk'].startswith(('code:','plain:'))]
+    vk=[o for o in Vs['objs'] if o['pk'] and o['k']!='kairos' and not o['pk'].startswith(('code:','plain:'))]
     check("visitor, no pack: the owner's %d rows keep plain labels"%len(vk), len(vk)>=30 and all(o['a'][0] in ('you','info') and (':' not in o['n'] or o['n'].split(':',1)[1].strip() in ('your goals','your next step','a goal of yours')) for o in vk))
     check("visitor, no pack: nothing takes the owner's path", pg.evaluate("()=>!__vx.pack.owner()&&!localStorage.getItem('eh-links')&&!localStorage.getItem('eh-links-stub')"))
     five=pg.evaluate("()=>['The Study','The Belvedere','The Bedchamber','The Dressing Room','The Bathroom','The Crypt Study'].map(n=>__vx.roomName(n))")

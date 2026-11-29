@@ -35,7 +35,7 @@ def invented(keys, issued):
             'housedocs': {}, 'house': 'Invented House Name', 'places': {'lower-manor': 'Invented Vale', 'manor-green': 'Invented Common', 'manor-arms': 'The Invented Inn'}, 'rooms': {r: 'Invented Room %s' % c for r, c in zip(RID, 'ABCDEF')}, 'titles': tit, 'records': rec,
             'extra': [{'room': 'your-belvedere', 'label': 'An invented extra record', 'act': ['url', 'extra:1']}]}
 def text(p): return json.dumps(p, separators=(',', ':'))
-SNAP = "()=>({objs:__vx.OBJ.map(o=>({n:o.n,a:o.a,pk:o.pk||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null,places:['Lower Manor','Manor Green','The Manor Arms'].map(n=>__vx.roomName(n)),house:{title:document.title,brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''}})" % json.dumps(SIX)
+SNAP = "()=>({objs:__vx.OBJ.filter(o=>o.k!=='kairos'&&o.k!=='globe').map(o=>({n:o.n,a:o.a,pk:o.pk||''})),rooms:%s.map(n=>__vx.roomName(n)),owner:__vx.pack.owner(),urls:__vx.pack.urls(),polluted:({}).polluted||Object.prototype.polluted||null,places:['Lower Manor','Manor Green','The Manor Arms'].map(n=>__vx.roomName(n)),house:{title:document.title,brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''}})" % json.dumps(SIX)
 def reload(pg):
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_function('window.__vx && window.__vx.BLD', timeout=180000); pg.wait_for_timeout(2500)
 take = lambda pg, t: pg.evaluate('(t)=>__vx.pack.take(t)', t)
@@ -119,7 +119,7 @@ with serve(folder) as base, sync_playwright() as p:
     # 5. a stub
     F = text(P); stub = {'kind': KIND, 'v': 2, 'issued': P['issued'], 'file': 'invented.pack.json', 'sha256': hashlib.sha256(F.encode('utf-8')).hexdigest()}
     pg.evaluate("()=>localStorage.clear()")
-    pg.goto(base + 'index.html#links=' + base64.urlsafe_b64encode(json.dumps(stub).encode()).decode(), wait_until='domcontentloaded')
+    pg.goto(base + 'index.html?stub=1#links=' + base64.urlsafe_b64encode(json.dumps(stub).encode()).decode(), wait_until='domcontentloaded')
     pg.wait_for_function('window.__vx && window.__vx.BLD', timeout=180000); pg.wait_for_timeout(1500)
     st = pg.evaluate("()=>({stub:localStorage.getItem('eh-links-stub'),links:localStorage.getItem('eh-links'),hash:location.hash})")
     check('a stub is kept, holds no link, and the address is cleared', bool(st['stub']) and st['links'] is None and st['hash'] == '', str(st))

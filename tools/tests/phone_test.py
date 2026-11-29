@@ -19,7 +19,7 @@ def check(name, ok, detail=''):
 STATE="""()=>{const V=__vx;let nul=0,kept=0,mb=0;const seen=new Set();V.scene.traverse(o=>{const g=o.geometry;if(!g||seen.has(g))return;seen.add(g);for(const k in g.attributes){const a=g.attributes[k];if(a.array==null)nul++;else{kept++;mb+=a.array.byteLength}}});
  const i=V.renderer.info;let skins=0;V.scene.traverse(o=>{if(o.userData&&o.userData.k==='contour')skins++});return {lite:V.LITE,full:V.FULL.on,far:V.GOV.far,lv:V.GOV.lv,pr:V.renderer.getPixelRatio(),shadow:V.renderer.shadowMap.enabled,keep:V.fig.Q.keep,nul,kept,keptMB:Math.round(mb/1048576),tris:i.render.triangles,calls:i.render.calls,skins,heap:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):0,boot:localStorage.getItem('km-boot'),safe:localStorage.getItem('km-safe')}}"""
 page=open(os.path.join(folder,'index.html'),encoding='utf-8',errors='ignore').read()
-check('the loader says Kairos Manor and nothing of the old names', 'Raising Kairos Manor' in page and 'Raising Kairos Manor' not in page and 'Voxel Estate. Raising' not in page)
+check('the loader says Kairos Manor and nothing of the old names', 'Raising Kairos Manor' in page and 'Voxel Estate. Raising' not in page)
 if os.path.abspath(folder)==os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')):
     check('the home-screen title is Kairos Manor', 'apple-mobile-web-app-title" content="Kairos Manor"' in page)
 with serve(folder) as base, sync_playwright() as p:
