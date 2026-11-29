@@ -787,21 +787,21 @@ null,
 []
 ],
 [
-"His Grace's Dressing Room",
+"The Dressing Room",
 "The Hall",
 "suite",
 0,
 []
 ],
 [
-"His Grace's Bath",
+"The Bathroom",
 "The Hall",
 "suite",
 0,
 []
 ],
 [
-"His Grace's Study",
+"The Study",
 "The Hall",
 "suite",
 0,
@@ -824,7 +824,7 @@ null,
 ]
 ],
 [
-"His Grace's Bedchamber",
+"The Bedchamber",
 "The Hall",
 "suite",
 0,
@@ -984,7 +984,7 @@ null,
 []
 ],
 [
-"His Grace's Belvedere",
+"The Belvedere",
 "The Hall",
 "suite",
 0,
@@ -1143,7 +1143,7 @@ null,
 []
 ],
 [
-"Pardes, the crypt study",
+"The Crypt Study",
 "The Chapel",
 "white",
 0,

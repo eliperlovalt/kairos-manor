@@ -991,7 +991,7 @@
   },
   {
    "id": "study",
-   "name": "His Grace's Study",
+   "name": "The Study",
    "level": "first",
    "floorY": 10,
    "ceiling": 7,
@@ -1010,7 +1010,7 @@
   },
   {
    "id": "bedchamber",
-   "name": "His Grace's Bedchamber",
+   "name": "The Bedchamber",
    "level": "first",
    "floorY": 10,
    "ceiling": 7,
@@ -1543,7 +1543,7 @@
   },
   {
    "id": "belvedere",
-   "name": "His Grace's Belvedere (SE tower)",
+   "name": "The Belvedere (SE tower)",
    "level": "tower",
    "floorY": 31,
    "ceiling": 7,

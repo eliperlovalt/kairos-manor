@@ -4087,7 +4087,7 @@
 "bid": 1,
 "floor": "First floor",
 "y": 17,
-"name": "His Grace's Dressing Room",
+"name": "The Dressing Room",
 "rect": [
 16,
 6,
@@ -4128,7 +4128,7 @@
 "bid": 1,
 "floor": "First floor",
 "y": 17,
-"name": "His Grace's Bath",
+"name": "The Bathroom",
 "rect": [
 16,
 14,
@@ -4163,7 +4163,7 @@
 "bid": 1,
 "floor": "First floor",
 "y": 17,
-"name": "His Grace's Study",
+"name": "The Study",
 "rect": [
 16,
 22,
@@ -4224,7 +4224,7 @@
 "bid": 1,
 "floor": "First floor",
 "y": 17,
-"name": "His Grace's Bedchamber",
+"name": "The Bedchamber",
 "rect": [
 34,
 6,
@@ -7276,7 +7276,7 @@
 "bid": 1,
 "floor": "Tower rooms",
 "y": 38,
-"name": "His Grace's Belvedere",
+"name": "The Belvedere",
 "rect": [
 44,
 10,
@@ -9359,7 +9359,7 @@
 "bid": 4,
 "floor": "The crypt",
 "y": -5,
-"name": "Pardes, the crypt study",
+"name": "The Crypt Study",
 "rect": [
 -168,
 -94,

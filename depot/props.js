@@ -31,7 +31,7 @@ const B={},INFO={};
 function def(name,info,fn){B[name]=fn;INFO[name]=info}
 
 /* ---------------- beds ---------------- */
-def('bed4',{label:'Four-poster bed',room:'State bedrooms, His Grace\'s Bedchamber',act:'lie down'},o=>{const k=kit(),w=o.c||C.damask,wd=o.wood||C.mah,W=10,L=17;
+def('bed4',{label:'Four-poster bed',room:'State bedrooms, The Bedchamber',act:'lie down'},o=>{const k=kit(),w=o.c||C.damask,wd=o.wood||C.mah,W=10,L=17;
   k.box(-W,0,-L,W,4,L,wd);k.box(-W+1,5,-L+1,W-1,7,L-1,C.linen,'seat');k.box(-W+1,8,-L+1,W-1,8,L-6,w,'seat');k.box(-W+1,8,-L+2,W-1,9,-L+5,w);
   k.box(-W+2,8,L-5,W-2,10,L-2,C.white);for(let x=-W+1;x<=W-1;x+=2)k.put(x,8,-L+6,C.gold);
   for(const[x,z]of[[-W,-L],[W,-L],[-W,L],[W,L]]){k.box(x,0,z,x,30,z,wd);k.put(x,31,z,C.gilt)}
