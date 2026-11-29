@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: the "Fire and light" view.
+/* Kairos Manor, Parts Depot: the "Fire and light" view.
    Any furnished room after dark with FIRE.ignite: hearths at seven, candles at dusk, every flame alive. Tap a flame to snuff or light it. */
 export function mountFire(ctx){
 const{THREE,S,R,cam,ctl,lights,list,card,showRoom,getShown,loadLay}=ctx;let ign=null,mode='evening',room='saloon',acc=0,t=0;

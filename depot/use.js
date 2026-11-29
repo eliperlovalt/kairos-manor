@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: USE v9.0 (Depot 9, made to be used)
+/* Kairos Manor, Parts Depot: USE v9.0 (Depot 9, made to be used)
    What every prop needs to become part of the interface. Computed from the prop itself, then frozen in use.json.
    USE.of(kind,o) -> {act, seats:[{x,y,z,face}], parts:{name:{min,max,n}}, hot:{x,y,z,r}, states:[], record, unit}
      act     one verb: sit, lie, open, light, ring, play, read, look, use (or null for trim)

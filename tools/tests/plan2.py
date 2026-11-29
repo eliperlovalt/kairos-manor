@@ -106,7 +106,7 @@ def sheet(d,B,lev,out,tag,extra=(),sub=None,title=None):
     # title block
     ttl=title or '%s.  %s'%(B['name'],lev['n'])
     fig.text(.3/fw,(fh-.38)/fh,ttl,fontsize=15,fontweight='bold',color='#1b1b22',va='center')
-    fig.text(.3/fw,(fh-.72)/fh,'Euphrates Hall, the Voxel Estate %s.  North is up.  One square is one block.'%tag,fontsize=8.5,color='#555',va='center')
+    fig.text(.3/fw,(fh-.72)/fh,'Kairos Manor, the Voxel Estate %s.  North is up.  One square is one block.'%tag,fontsize=8.5,color='#555',va='center')
     # scale bar and north
     ax.plot([bx0+1,bx0+11],[bz1-.2,bz1-.2],color='k',lw=2.2,zorder=11,clip_on=False); ax.text(bx0+6,bz1-1.2,'10 blocks',fontsize=7,ha='center',va='bottom',zorder=11)
     ax.annotate('N',xy=(bx1-2,bz0+1),xytext=(bx1-2,bz0+6.5),ha='center',va='center',fontsize=9,fontweight='bold',arrowprops=dict(arrowstyle='-|>',color='k',lw=1.2),zorder=11)

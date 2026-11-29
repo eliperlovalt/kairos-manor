@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props4.js (Depot 7, repairs and trim, Nov 12, 2026)
+   Kairos Manor Parts Depot: props4.js (Depot 7, repairs and trim, Nov 12, 2026)
    Load after props3.js. It repairs four props His Grace flagged in first person and gives every
    wall trim a cut-to-length option and its corner and end pieces.
 

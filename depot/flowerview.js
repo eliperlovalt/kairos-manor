@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot v14: the "Flowers" view. The flower kit (flowers.js): nine kinds in every colour,
+/* Kairos Manor, Parts Depot v14: the "Flowers" view. The flower kit (flowers.js): nine kinds in every colour,
    near and far, the four stages of the year, and the five layouts planted instanced. */
 export function mountFlowers(ctx){
 const{THREE,S,R,cam,ctl,lights,list,card,floor}=ctx;const SE=SEASONS,F=FLOWERS;

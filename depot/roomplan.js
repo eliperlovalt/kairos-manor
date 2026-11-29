@@ -1,4 +1,4 @@
-/* roomplan.js : Euphrates Hall, Parts Depot v20 (Kairos XI.1, Nov 13 2026). A furnishing plan for any room, by rule.
+/* roomplan.js : Kairos Manor, Parts Depot v20 (Kairos XI.1, Nov 13 2026). A furnishing plan for any room, by rule.
    Plain script, no imports, no network, no randomness beyond a seed taken from the room's own name and place.
 
    ROOMPLAN.plan(row, o) -> a plan in the Depot's plan format (as plans8.json): {key, name, building, floor, type, w, d, ceiling, items, runs, art, audit}

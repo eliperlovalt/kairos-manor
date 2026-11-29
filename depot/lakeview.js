@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: the "Seasons and water" view.
+/* Kairos Manor, Parts Depot: the "Seasons and water" view.
    A worked example of SEASONS + WATER + LIVERY together: the lake, its shore, the boathouse, the fountain,
    the lamp path and the people who use them, all driven by the real calendar and clock. */
 export function mountLake(ctx){

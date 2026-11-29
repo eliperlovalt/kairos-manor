@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: livery.js (batch 4, Nov 12, 2026)
+   Kairos Manor Parts Depot: livery.js (batch 4, Nov 12, 2026)
    House liveries for all 359 agents, in the people's small-cube detail.
    LIVERY.vox(agent) -> Map "x,y,z" -> [x,y,z,color,part], the same format personVox() makes,
    with parts 'b' (body), 'll','lr' (legs, swing when walking), 'al','ar' (arms), 'flame' (lamps).

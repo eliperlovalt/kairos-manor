@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props5.js (Depot 8, Nov 12, 2026): 100 new parts so every room can be full.
+   Kairos Manor Parts Depot: props5.js (Depot 8, Nov 12, 2026): 100 new parts so every room can be full.
    Load after props4.js. Same grid (unit .115, 8.7 cubes a block), front faces +z, wall pieces flat at their back.
    Built from boxes wherever possible so each piece meshes to few quads.
    New info flags: small:true (stands on a table; give it "on" in a plan), top:n (a surface smalls can stand on, height in voxels),

@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: layout.js (batch 2, Nov 12, 2026)
+   Kairos Manor Parts Depot: layout.js (batch 2, Nov 12, 2026)
    Dresses a room from rooms.json with props from props.js and props2.js.
    LAYOUT.furnish(room, PROPS) -> {id,w,d,ceiling,items:[{k,o,x,y,z,r}],runs:[{k,o,wall,a,b,y}]}
    Coordinates are in blocks, local to the room: x from its west wall, z from its north wall,

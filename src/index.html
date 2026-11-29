@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- © 2026 Euphrates Hall. All rights reserved. No licence is granted to use, copy, modify, publish or distribute this code, art or content, in whole or in part, without written permission. -->
+<!-- © 2026 Kairos Manor. All rights reserved. No licence is granted to use, copy, modify, publish or distribute this code, art or content, in whole or in part, without written permission. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -178,7 +178,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 /* v1.12: the Depot's parts, whole and unchanged: seasons (v1.11), the tree kit and the flower kit.
    They sit inside one function so the very same source can also run in a worker, where the trees are grown without holding up the house. */
 function KITS(){
-/* Euphrates Hall, Parts Depot: SEASONS v2 (seasons and nightfall; v20 strengthens the spring)
+/* Kairos Manor, Parts Depot: SEASONS v2 (seasons and nightfall; v20 strengthens the spring)
    New in state(): bud, blossomEarly, candles, petals, spring (0..1 each) and bulbs {snowdrop,crocus,daffodil,primrose,tulip,bluebell}.
    The grass greens three weeks sooner and brighter; young leaf is lime, not olive; blossom shows before the leaf.
    Plain script, no dependencies at load. Works in the browser (window.SEASONS) and in node (require).
@@ -336,7 +336,7 @@ return{state,sky,restyle,lamplighter,sun,riseSet,Sky,Weather,Mist,mix,HOME,EVERG
 
 
 /* =========================================================
-   Euphrates Hall Parts Depot: trees.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v13)
+   Kairos Manor Parts Depot: trees.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v13)
    v20 adds six species. Hero trees, half as large again and a branch order finer: greatOak, greatCedar, greatBeech (TREES.HERO).
    Spring trees: cherry (pink before the leaves), chestnut (white candles in May), and beech (TREES.SPRING lists the flowering ones).
    The five first species grow exactly as before, seed for seed.
@@ -558,7 +558,7 @@ return{build,mesh,geometry,object,forest,clearCache,SPECIES,info:Object.fromEntr
 
 
 /* =========================================================
-   Euphrates Hall Parts Depot: flowers.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v14)
+   Kairos Manor Parts Depot: flowers.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v14)
    v20, a stronger spring: five bulbs and early flowers (snowdrop, crocus, daffodil, primrose, bluebell), three layouts
    (drift, carpet, spring), FLOWERS.inBloom(st) and FLOWERS.SPRING. Snowdrop and crocus flower through the snow.
    The flower kit. Small-voxel flowers with stems, leaves and petals, grown from a seed:
@@ -760,7 +760,7 @@ return{build,mesh,geometry,layout,plant,stage,inBloom,SPRING,clearCache,SPECIES,
 
 const s2l=c=>c<.04045?c*.0773993808:Math.pow(c*.9478672986+.0521327014,2.4);
 /* one tree, dressed for the date, meshed, colours in the Estate's linear space */
-/* ornament.js : Euphrates Hall, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The piece library for the contours.
+/* ornament.js : Kairos Manor, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The piece library for the contours.
    Plain script, no imports, no network. Load after trees.js (pieces are meshed by TREES.mesh). contours.js lays these out.
 
    Every piece stands proud of the wall. None cuts into a wall or changes an opening: a Face never writes a cell
@@ -935,7 +935,7 @@ const KINDS=['pilaster','cornice','window','blind','sill','base','balcony','balu
 return{PAL,STUB,KEY,Skin,Face,P,W,mesh,concat,glazeMesh,build,geometry,KINDS}})();
 if(typeof module!=='undefined')module.exports=ORNAMENT;
 
-/* contours.js : Euphrates Hall, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The contours of every building.
+/* contours.js : Kairos Manor, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The contours of every building.
    Plain script, no imports, no network. Load order: trees.js, ornament.js, contours.js.
 
    One call per building lays the ornament pieces out into a finished skin: plinth, a string course per floor, bays and
@@ -1561,7 +1561,7 @@ function genBuildings(){
   maids.push(['The Maids\' Passage','brown','empty',4,-64,-54,-24,-49,'']);men.push(['The Footmen\'s Passage','brown','empty',4,24,-54,64,-49,''])
   const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
   const guests=[];for(let i=0;i<8;i++)guests.push(['Guest Bedroom '+RN[i],null,'empty',3,-64+i*16,14,-48+i*16,30,'']);
-  const hall=building({name:'Euphrates Hall',short:'The Hall',lab:[0,72,-20],main:1,levels:LM,floor0:C.stone,part:C.cream,
+  const hall=building({name:'Kairos Manor',short:'The Hall',lab:[0,72,-20],main:1,levels:LM,floor0:C.stone,part:C.cream,
     boxes:[{x0:-64,z0:-66,x1:64,z1:30,roofY:38,roof:'flat',winEvery:5,winW:2,roofC:LEAD},TW(-64,-66),TW(44,-66),TW(-64,10),TW(44,10),
       {x0:-12,z0:-32,x1:12,z1:-8,yb:38,roofY:54,roof:'dome',winEvery:4,winW:2}],
     doors:[[-1,8,30,1,13,30],[-12,8,-66,-10,13,-66],[-1,8,-66,1,13,-66],[-64,1,-53,-64,5,-52],[-1,39,-32,1,43,-32],[-8,18,30,-7,22,30],[7,18,30,8,22,30]],   /* v1.37: wall plan moves 11 and 12 (A4), glazed doors from the Orange and Grey Bedrooms onto the south balcony; the Depot's contours dress them as balcony door cases */
@@ -3237,7 +3237,7 @@ function buildWindowDetail(){const groups=new Map();const fr=lin('#e9dfc4').map(
 
 /* ---------- Parts Depot batch 3 (Nov 12, 2026): props.js v2, props2.js, props3.js, floors.js, inlined ---------- */
 /* =========================================================
-   Euphrates Hall Parts Depot: props.js v2 (Nov 12, 2026); extend with props2.js
+   Kairos Manor Parts Depot: props.js v2 (Nov 12, 2026); extend with props2.js
    Fine-detail furniture, fittings, trim and trees for the mansion.
    Format matches animalVox() in voxel.html: a Map of "x,y,z" -> [x,y,z,color,part].
    Origin: floor centre of the prop, y up, front faces +z.
@@ -3504,7 +3504,7 @@ const api={build,faces,get kinds(){return Object.keys(B)},info:INFO,colors:C,boo
 if(typeof module!=='undefined')module.exports=PROPS;
 
 /* =========================================================
-   Euphrates Hall Parts Depot: props2.js (batch 2, Nov 12, 2026)
+   Kairos Manor Parts Depot: props2.js (batch 2, Nov 12, 2026)
    The small things, house colours, the wings, the stables, the gardens and the villages.
    Load after props.js. Same format and units: furniture on the people's grid (unit .115),
    origin at floor centre, front faces +z. o.house picks a house palette where it applies.
@@ -3728,7 +3728,7 @@ P.dress=function(kind,house,extra){const h=HOUSE[house];return P.build(kind,Obje
 })(typeof PROPS!=='undefined'?PROPS:require('./props.js'));
 
 /* =========================================================
-   Euphrates Hall Parts Depot: props3.js (batch 3, Nov 12, 2026)
+   Kairos Manor Parts Depot: props3.js (batch 3, Nov 12, 2026)
    Richer variants so no two rooms repeat, ceiling and stair pieces, and the villages.
    Load after props.js and props2.js. Same format, units and facing (front faces +z).
    ========================================================= */
@@ -3857,7 +3857,7 @@ P.variants={chairDining:['chairDining','chairHall','windsor'],armchair:['armchai
 })(typeof PROPS!=='undefined'?PROPS:require('./props.js'));
 
 /* =========================================================
-   Euphrates Hall Parts Depot: floors.js (batch 3, Nov 12, 2026)
+   Kairos Manor Parts Depot: floors.js (batch 3, Nov 12, 2026)
    Floors and ceilings as tileable canvas textures, plus which room gets which.
    FLOORS.texture(name, opts) -> a 256 x 256 canvas that tiles; FLOORS.PATTERNS[name].tile is how many
    blocks one copy covers. FLOORS.assign(room) -> {floor:{name,c}, ceiling:{name,c}}.
@@ -3920,7 +3920,7 @@ return{texture,assign,PATTERNS:P,ROOM}})();
 if(typeof module!=='undefined')module.exports=FLOORS;
 
 /* =========================================================
-   Euphrates Hall Parts Depot: props4.js (Depot 7, repairs and trim, Nov 12, 2026)
+   Kairos Manor Parts Depot: props4.js (Depot 7, repairs and trim, Nov 12, 2026)
    Load after props3.js. It repairs four props His Grace flagged in first person and gives every
    wall trim a cut-to-length option and its corner and end pieces.
 
@@ -4014,7 +4014,7 @@ def('tableDining',{label:'State dining table, laid (budget mesh)',room:'State Di
 })(typeof PROPS!=='undefined'?PROPS:require('./props.js'));
 
 /* =========================================================
-   Euphrates Hall Parts Depot: props5.js (Depot 8, Nov 12, 2026): 100 new parts so every room can be full.
+   Kairos Manor Parts Depot: props5.js (Depot 8, Nov 12, 2026): 100 new parts so every room can be full.
    Load after props4.js. Same grid (unit .115, 8.7 cubes a block), front faces +z, wall pieces flat at their back.
    Built from boxes wherever possible so each piece meshes to few quads.
    New info flags: small:true (stands on a table; give it "on" in a plan), top:n (a surface smalls can stand on, height in voxels),
@@ -4261,7 +4261,7 @@ D('teaServiceFine','Tea service on a tray, double resolution','Fine detail: hero
 })(typeof PROPS!=='undefined'?PROPS:require('./props.js'));
 
 /* =========================================================
-   Euphrates Hall Parts Depot: props6.js (Depot v20, Nov 13, 2026): the parts the v20 room plans and the winter dress call for.
+   Kairos Manor Parts Depot: props6.js (Depot v20, Nov 13, 2026): the parts the v20 room plans and the winter dress call for.
    Load after props5.js. Same grid (unit .115, 8.7 cubes a block), front faces +z, wall pieces flat at their back.
 
    For the room plans:   pegRail, pictureLandscape (o.scene 'park'|'sea'|'snow'|'moor', o.seed), pierGlass, wallMap
@@ -4358,7 +4358,7 @@ D('werewolf','Werewolf, prowling','The park and the woods after dark; never indo
   return{glow:true}},{figure:true,light:true});
 })(typeof PROPS!=='undefined'?PROPS:require('./props.js'));
 /* =========================================================
-   Euphrates Hall Parts Depot: props7.js (VOXEL III, MOVEABLES, Nov 27, 2026): the third level begins.
+   Kairos Manor Parts Depot: props7.js (VOXEL III, MOVEABLES, Nov 27, 2026): the third level begins.
    Load after props6.js. Same grid and facing as the others (front faces +z, standing parts from y 0).
    A part that returns unit:P.PU2 (.0575, the figures' fineness) is placed as its middle copy, halved from the carving, and drawn as the carving near the walker.
    ========================================================= */
@@ -4379,7 +4379,7 @@ def('altarRail',{label:'Altar rail with a kneeler',room:'Chapel',act:'look'},o=>
 })(PROPS);
 
 /* v1.22: the Depot's room planner (v20), so the Estate can plan a room again from its own register */
-/* roomplan.js : Euphrates Hall, Parts Depot v20 (Kairos XI.1, Nov 13 2026). A furnishing plan for any room, by rule.
+/* roomplan.js : Kairos Manor, Parts Depot v20 (Kairos XI.1, Nov 13 2026). A furnishing plan for any room, by rule.
    Plain script, no imports, no network, no randomness beyond a seed taken from the room's own name and place.
 
    ROOMPLAN.plan(row, o) -> a plan in the Depot's plan format (as plans8.json): {key, name, building, floor, type, w, d, ceiling, items, runs, art, audit}
@@ -5853,7 +5853,7 @@ function settleGroups(){const D=doorList(),st={rooms:0,groups:0,hearth:0,centre:
 function settle(){const t0=performance.now();try{settleGroups()}catch(e){SETTLE.groupsErr=String(e&&e.message||e)}settlePlants();settlePass();settleAxis();settleRugs();settleHang();settleUpper();settleDoors();settleCeil();for(let i=PQ.length-1;i>=0;i--)if(PQ[i].dead)PQ.splice(i,1);SETTLE.ms=Math.round(performance.now()-t0);return SETTLE}
 
 /* ---------- v1.18: the contours. The Depot's v15 kit dresses the outside of every estate building ---------- */
-const CSKINS=[],CSTYLE=[[/Euphrates Hall/,'hall'],[/State Wing/,'state'],[/Service Wing/,'service'],[/Chapel/,'chapel'],[/Greenhouse/,'glass'],[/Stable/,'stable'],[/Gatehouse/,'gate'],[/Lodge/,'lodge'],[/Farm/,'farm']];
+const CSKINS=[],CSTYLE=[[/Kairos Manor/,'hall'],[/State Wing/,'state'],[/Service Wing/,'service'],[/Chapel/,'chapel'],[/Greenhouse/,'glass'],[/Stable/,'stable'],[/Gatehouse/,'gate'],[/Lodge/,'lodge'],[/Farm/,'farm']];
 /* v1.19: the dressing (4 s on a desk, far longer on a phone) is done by a worker while the estate is still being raised, so the page never stalls on it.
    The worker is the same KITS code, read from this page. If a worker cannot be had, the old way runs: one building at a time on the main thread. */
 function contourJob(CT,s2l,j){const t0=Date.now(),d=j.village?CT.dress(CT.village(j.village),{style:j.village}):CT.dress(j.B,j.o),pieces=[],tr=[];
@@ -5863,7 +5863,7 @@ function contourJob(CT,s2l,j){const t0=Date.now(),d=j.village?CT.dress(CT.villag
   return[{id:j.id,pieces,solids:(d.solids||[]).map(s=>({x0:s.x0,x1:s.x1,y0:s.y0,y1:s.y1,z0:s.z0,z1:s.z1})),tris:d.tris,blind:num(d.blind),cross:num(d.cross),ms:Date.now()-t0},tr]}
 function fitContours(){if(LITE>1){CSKINS.started=1;CSKINS.done=1;CSKINS.jobs=[];CSKINS.inbox=[];return}if(!KIT||!CONTOURS||CSKINS.started)return;CSKINS.started=1;const jobs=[],inbox=[];CSKINS.jobs=jobs;CSKINS.inbox=inbox;CSKINS.t0=performance.now();
   for(let b=1;b<BLD.length;b++){const B=BLD[b],st=(CSTYLE.find(s=>s[0].test(B.name||''))||[])[1];if(!st)continue;const o={style:st};
-    if(st==='hall'){o.neighbours=BLD.slice(1).filter(x=>/State Wing|Service Wing/.test(x.name||''));o.existing=[{x0:-26.5,z0:30.5,x1:26.5,z1:42.5,y1:7.5},{x0:-14.5,z0:-78.5,x1:14.5,z1:-66.5,y1:7.5}]}else if(st==='state'||st==='service')o.neighbours=BLD.slice(1).filter(x=>/Euphrates Hall/.test(x.name||''));
+    if(st==='hall'){o.neighbours=BLD.slice(1).filter(x=>/State Wing|Service Wing/.test(x.name||''));o.existing=[{x0:-26.5,z0:30.5,x1:26.5,z1:42.5,y1:7.5},{x0:-14.5,z0:-78.5,x1:14.5,z1:-66.5,y1:7.5}]}else if(st==='state'||st==='service')o.neighbours=BLD.slice(1).filter(x=>/Kairos Manor/.test(x.name||''));
     jobs.push({id:jobs.length,b,st,B,o})}
   const kinds=new Set();for(const V of VILLAGES)for(const h of V.houses)if(h.kind&&h.q!=null)kinds.add(h.kind);for(const k of kinds)jobs.push({id:jobs.length,village:k});CSKINS.todo=jobs.length;
   const main=()=>{if(CSKINS.mode==='main')return;CSKINS.mode='main';if(CSKINS.w){try{CSKINS.w.terminate()}catch(e){}CSKINS.w=null}
@@ -6619,7 +6619,7 @@ function benchMem(){const m=performance.memory;return m?Math.round(m.usedJSHeapS
 const benchFrames=n=>new Promise(r=>{const ts=[];let last=0;const f=t=>{if(last)ts.push(t-last);last=t;if(ts.length<n)requestAnimationFrame(f);else{ts.sort((a,b)=>a-b);r([ts[ts.length>>1],ts[Math.floor(ts.length*.95)]])}};requestAnimationFrame(f)});
 function benchUI(){if($('#bench'))return;const d=document.createElement('div');d.id='bench';d.style.cssText='position:fixed;right:max(8px,env(safe-area-inset-right));top:8px;z-index:70;max-width:min(calc(100vw - 150px),440px);max-height:80vh;overflow:auto;background:rgba(11,21,48,.94);color:#f1e7c8;font:12px/1.45 ui-monospace,monospace;padding:10px 12px;border:1px solid #c9a227;border-radius:6px;white-space:pre-wrap';
   d.innerHTML='<b>Estate phone test</b>\n<span id="bencht"></span>\n<button id="benchgo" class="b">Run the test</button> <button id="benchcp" class="b" hidden>Copy the numbers</button> <button id="benchfin" class="b">Grain: '+(FIN_ON?'on, switch off':'off, switch on')+'</button> <button id="benchx" class="b">Close</button>';document.body.appendChild(d);
-  const head=()=>'Euphrates Hall '+($('#brandS').textContent.match(/v[0-9.]+/)||[''])[0]+'\nDevice: '+innerWidth+'x'+innerHeight+' at '+(devicePixelRatio||1)+'x, drawn at '+renderer.getPixelRatio().toFixed(2)+'x\nGraphics: '+benchGPU()+'\nBrowser: '+navigator.userAgent.replace(/\s+/g,' ').slice(0,140)+'\nLoad: first frame '+(BENCH.first/1000).toFixed(1)+' s, raising '+((TM.wall||0)/1000).toFixed(1)+' s, ready '+(BENCH.ready?(BENCH.ready/1000).toFixed(1)+' s':'not yet')+'\nMemory: '+benchMem()+'\nGrain: '+(FIN_ON?'on':'off');
+  const head=()=>'Kairos Manor '+($('#brandS').textContent.match(/v[0-9.]+/)||[''])[0]+'\nDevice: '+innerWidth+'x'+innerHeight+' at '+(devicePixelRatio||1)+'x, drawn at '+renderer.getPixelRatio().toFixed(2)+'x\nGraphics: '+benchGPU()+'\nBrowser: '+navigator.userAgent.replace(/\s+/g,' ').slice(0,140)+'\nLoad: first frame '+(BENCH.first/1000).toFixed(1)+' s, raising '+((TM.wall||0)/1000).toFixed(1)+' s, ready '+(BENCH.ready?(BENCH.ready/1000).toFixed(1)+' s':'not yet')+'\nMemory: '+benchMem()+'\nGrain: '+(FIN_ON?'on':'off');
   $('#bencht').textContent=head();$('#benchx').onclick=()=>d.remove();$('#benchfin').onclick=()=>{try{localStorage.setItem('eh-fin',FIN_ON?'0':'1')}catch(e){}location.reload()};   /* v1.51: the grain switch, for His Grace's phone test; the page reloads with it */
   $('#benchgo').onclick=async()=>{const go=$('#benchgo');go.disabled=true;const offWas=GOV.off,lvWas=GOV.lv;GOV.off=true;govSet(0);const rows=[];
     for(const sp of BSPOTS){$('#bencht').textContent=head()+'\n\nMeasuring: '+sp[0]+' ...';if(sp[0]==='overview'){setMode('over');camera.position.set(260,175,340);controls.target.set(0,10,-10);controls.update()}else{setMode('walk');PL.x=sp[1];PL.y=sp[2]+.5;PL.z=sp[3];PL.yaw=sp[4];PL.pitch=.1;PL.vy=0;PL.sit=null}

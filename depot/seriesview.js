@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: series parts 3 and 4.
+/* Kairos Manor, Parts Depot: series parts 3 and 4.
    mountDinner: "Dinner at eight" in the State Dining Room: candles lit one by one, the gong, the household walks in and sits, the gramophone plays.
    mountStone:  the Seeing Stone in The Belvedere: it glows, and a touch opens GOLEM. */
 const GOLEM_URL='[private link: kept off the public repo]';

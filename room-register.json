@@ -4,7 +4,7 @@
 "note": "Rect is [x0,z0,x1,z1] on the wall lines; w and d are the clear floor inside. Doors and windows give the wall and the run of blocks along it. North is -z, east is +x. plan is the Depot v20 room type each room was planned as.",
 "rooms": [
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -125,7 +125,7 @@
 "plan": "kitchen"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -188,7 +188,7 @@
 "plan": "scullery"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -241,7 +241,7 @@
 "plan": "scullery"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -298,7 +298,7 @@
 "plan": "larder"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -366,7 +366,7 @@
 "plan": "upperServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -452,7 +452,7 @@
 "plan": "cellar"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -520,7 +520,7 @@
 "plan": "upperServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -567,7 +567,7 @@
 "plan": "silver"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -615,7 +615,7 @@
 "plan": "upperServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -694,7 +694,7 @@
 "plan": "linen"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -740,7 +740,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -796,7 +796,7 @@
 "plan": "mess"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -847,7 +847,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -940,7 +940,7 @@
 "plan": "cellar"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -991,7 +991,7 @@
 "plan": "servery"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -1056,7 +1056,7 @@
 "plan": "boot"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -1104,7 +1104,7 @@
 "plan": "lamp"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -1153,7 +1153,7 @@
 "plan": "brushing"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Below stairs",
 "y": 0,
@@ -1205,7 +1205,7 @@
 "plan": "coal"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1299,7 +1299,7 @@
 "plan": "office"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1375,7 +1375,7 @@
 "plan": "office"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1495,7 +1495,7 @@
 "plan": "greatHall"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1566,7 +1566,7 @@
 "plan": "map"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1655,7 +1655,7 @@
 "plan": "muniment"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1738,7 +1738,7 @@
 "plan": "dining"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1785,7 +1785,7 @@
 "plan": "servery"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1848,7 +1848,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1913,7 +1913,7 @@
 "plan": "billiard"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -1996,7 +1996,7 @@
 "plan": "saloon"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2065,7 +2065,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2125,7 +2125,7 @@
 "plan": "gun"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2226,7 +2226,7 @@
 "plan": "library"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2329,7 +2329,7 @@
 "plan": "sitting"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2405,7 +2405,7 @@
 "plan": "music"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2486,7 +2486,7 @@
 "plan": "entrance"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2581,7 +2581,7 @@
 "plan": "sitting"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "State floor",
 "y": 7,
@@ -2679,7 +2679,7 @@
 "plan": "sitting"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -2775,7 +2775,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -2937,7 +2937,7 @@
 "plan": "passage"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3038,7 +3038,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3115,7 +3115,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3170,7 +3170,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3219,7 +3219,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3266,7 +3266,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3313,7 +3313,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3369,7 +3369,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3439,7 +3439,7 @@
 "plan": "passage"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3492,7 +3492,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3560,7 +3560,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3636,7 +3636,7 @@
 "plan": "office"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3706,7 +3706,7 @@
 "plan": "office"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3777,7 +3777,7 @@
 "plan": "school"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3866,7 +3866,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -3946,7 +3946,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -4018,7 +4018,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -4083,7 +4083,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -4124,7 +4124,7 @@
 "plan": "dressing"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -4159,7 +4159,7 @@
 "plan": "bath"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -4220,7 +4220,7 @@
 "plan": "office"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "First floor",
 "y": 17,
@@ -4340,7 +4340,7 @@
 "plan": "bedState"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4428,7 +4428,7 @@
 "plan": "nursery"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4502,7 +4502,7 @@
 "plan": "nursery"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4565,7 +4565,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4615,7 +4615,7 @@
 "plan": "school"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4676,7 +4676,7 @@
 "plan": "lab"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4773,7 +4773,7 @@
 "plan": "ward"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4820,7 +4820,7 @@
 "plan": "sewing"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4872,7 +4872,7 @@
 "plan": "linen"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -4925,7 +4925,7 @@
 "plan": "stair"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5023,7 +5023,7 @@
 "plan": "passage"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5090,7 +5090,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5152,7 +5152,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5209,7 +5209,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5267,7 +5267,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5325,7 +5325,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5382,7 +5382,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5444,7 +5444,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Second floor",
 "y": 25,
@@ -5515,7 +5515,7 @@
 "plan": "bedGuest"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5575,7 +5575,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5620,7 +5620,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5667,7 +5667,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5713,7 +5713,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5759,7 +5759,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5795,7 +5795,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5831,7 +5831,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5872,7 +5872,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5945,7 +5945,7 @@
 "plan": "passage"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -5991,7 +5991,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6037,7 +6037,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6084,7 +6084,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6144,7 +6144,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6180,7 +6180,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6216,7 +6216,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6252,7 +6252,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6298,7 +6298,7 @@
 "plan": "bedServant"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6371,7 +6371,7 @@
 "plan": "passage"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6456,7 +6456,7 @@
 "plan": "trunk"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6550,7 +6550,7 @@
 "plan": "linenStore"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6617,7 +6617,7 @@
 "plan": "atticSitting"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6701,7 +6701,7 @@
 "plan": "lumber"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6812,7 +6812,7 @@
 "plan": "atticSitting"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6878,7 +6878,7 @@
 "plan": "box"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Attics",
 "y": 32,
@@ -6943,7 +6943,7 @@
 "plan": "cistern"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Tower rooms",
 "y": 38,
@@ -7054,7 +7054,7 @@
 "plan": "flag"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Tower rooms",
 "y": 38,
@@ -7164,7 +7164,7 @@
 "plan": "clock"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Tower rooms",
 "y": 38,
@@ -7272,7 +7272,7 @@
 "plan": "cistern"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Tower rooms",
 "y": 38,
@@ -7383,7 +7383,7 @@
 "plan": "belvedere"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Tower rooms",
 "y": 38,
@@ -7539,7 +7539,7 @@
 "plan": "wireless"
 },
 {
-"building": "Euphrates Hall",
+"building": "Kairos Manor",
 "bid": 1,
 "floor": "Observatory",
 "y": 46,

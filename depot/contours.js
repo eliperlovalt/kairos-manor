@@ -1,4 +1,4 @@
-/* contours.js : Euphrates Hall, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The contours of every building.
+/* contours.js : Kairos Manor, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The contours of every building.
    Plain script, no imports, no network. Load order: trees.js, ornament.js, contours.js.
 
    One call per building lays the ornament pieces out into a finished skin: plinth, a string course per floor, bays and

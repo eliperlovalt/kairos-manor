@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props3.js (batch 3, Nov 12, 2026)
+   Kairos Manor Parts Depot: props3.js (batch 3, Nov 12, 2026)
    Richer variants so no two rooms repeat, ceiling and stair pieces, and the villages.
    Load after props.js and props2.js. Same format, units and facing (front faces +z).
    ========================================================= */

@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props.js v2 (Nov 12, 2026); extend with props2.js
+   Kairos Manor Parts Depot: props.js v2 (Nov 12, 2026); extend with props2.js
    Fine-detail furniture, fittings, trim and trees for the mansion.
    Format matches animalVox() in voxel.html: a Map of "x,y,z" -> [x,y,z,color,part].
    Origin: floor centre of the prop, y up, front faces +z.

@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: SEASONS v2 (seasons and nightfall; v20 strengthens the spring)
+/* Kairos Manor, Parts Depot: SEASONS v2 (seasons and nightfall; v20 strengthens the spring)
    New in state(): bud, blossomEarly, candles, petals, spring (0..1 each) and bulbs {snowdrop,crocus,daffodil,primrose,tulip,bluebell}.
    The grass greens three weeks sooner and brighter; young leaf is lime, not olive; blossom shows before the leaf.
    Plain script, no dependencies at load. Works in the browser (window.SEASONS) and in node (require).
