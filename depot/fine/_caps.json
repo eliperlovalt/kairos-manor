@@ -1,0 +1,191 @@
+{
+ "_rule": "near and middle triangle caps per kind (SUPER_DOC 3.1; WO-M4). centre: a room's centrepiece (8,000 near, 2,000 middle, fineR to cover its room). newKind: no old piece to keep the footprint of. waive: {side: reason} lets the art director pass a box side that the old piece stretched for a reason the new one does not keep.",
+ "billiard": {
+  "near": 8000,
+  "mid": 2000,
+  "centre": true,
+  "waive": {
+   "x0": "the old box ran one cell further on -x for a cue lying on the rail; the new table is symmetric and its cues are in the rack"
+  }
+ },
+ "billiardLight": {
+  "near": 2400,
+  "mid": 1200
+ },
+ "tableDining": {
+  "near": 8000,
+  "mid": 2000,
+  "centre": true
+ },
+ "globe": {
+  "near": 2400,
+  "mid": 1200
+ },
+ "sofa": {
+  "near": 1400,
+  "mid": 700
+ },
+ "teaTable": {
+  "near": 600,
+  "mid": 300
+ },
+ "chairHall": {
+  "near": 900,
+  "mid": 450
+ },
+ "suitArmor": {
+  "near": 1400,
+  "mid": 700
+ },
+ "hallBench": {
+  "near": 1400,
+  "mid": 700
+ },
+ "tapestry": {
+  "near": 2400,
+  "mid": 1200
+ },
+ "fauteuil": {
+  "near": 900,
+  "mid": 450
+ },
+ "pedestalTable": {
+  "near": 1400,
+  "mid": 700
+ },
+ "clockLong": {
+  "near": 1400,
+  "mid": 700
+ },
+ "torchere": {
+  "near": 600,
+  "mid": 300
+ },
+ "lanternPendant": {
+  "near": 1400,
+  "mid": 700
+ },
+ "banner": {
+  "near": 600,
+  "mid": 300
+ },
+ "settee": {
+  "near": 1400,
+  "mid": 700
+ },
+ "sconce": {
+  "near": 600,
+  "mid": 300
+ },
+ "harp": {
+  "near": 1400,
+  "mid": 700
+ },
+ "musicStand": {
+  "near": 600,
+  "mid": 300
+ },
+ "chandelier": {
+  "near": 2400,
+  "mid": 1200
+ },
+ "overmantelMirror": {
+  "near": 1400,
+  "mid": 700
+ },
+ "grandPiano": {
+  "near": 8000,
+  "mid": 2000,
+  "centre": true
+ },
+ "bed4": {
+  "near": 8000,
+  "mid": 2000,
+  "centre": true
+ },
+ "dressingTable": {
+  "near": 1400,
+  "mid": 700
+ },
+ "wardrobe": {
+  "near": 2400,
+  "mid": 1200
+ },
+ "washstand": {
+  "near": 1400,
+  "mid": 700
+ },
+ "nightTable": {
+  "near": 900,
+  "mid": 450
+ },
+ "bedIron": {
+  "near": 1400,
+  "mid": 700
+ },
+ "pegRail": {
+  "near": 600,
+  "mid": 300
+ },
+ "sideChair": {
+  "near": 900,
+  "mid": 450
+ },
+ "blanketChest": {
+  "near": 900,
+  "mid": 450
+ },
+ "libraryTable": {
+  "near": 1400,
+  "mid": 700
+ },
+ "cueRack": {
+  "near": 600,
+  "mid": 300
+ },
+ "scoreBoard": {
+  "near": 600,
+  "mid": 300
+ },
+ "antlers": {
+  "near": 600,
+  "mid": 300
+ },
+ "windsor": {
+  "near": 700,
+  "mid": 250,
+  "why": "221 placed: the middle near the old piece's cost"
+ },
+ "tallboy": {
+  "near": 1000,
+  "mid": 350,
+  "why": "99 placed"
+ },
+ "armchair": {
+  "near": 900,
+  "mid": 400
+ },
+ "wallLantern": {
+  "near": 300,
+  "mid": 150,
+  "why": "515 placed, the most of any kind: no heavier in the middle than the old (118)"
+ },
+ "bookcase": {
+  "near": 2400,
+  "mid": 1200
+ },
+ "keyCabinet": {
+  "near": 600,
+  "mid": 300,
+  "why": "100 placed"
+ },
+ "coatStand": {
+  "near": 600,
+  "mid": 300,
+  "why": "60 placed"
+ },
+ "coatOfArms": {
+  "near": 1400,
+  "mid": 700
+ }
+}

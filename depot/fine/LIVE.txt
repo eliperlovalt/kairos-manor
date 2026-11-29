@@ -1,0 +1,1 @@
+# The carving line's live pieces (WO-M4): one kind a line. A kind goes in only inside a gated part; tools/fine_sync.py embeds these (and the kit) into src/index.html.
