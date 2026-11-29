@@ -257,5 +257,18 @@
   "mid": 150,
   "newKind": true,
   "why": "a carved pole with finials and brackets over a painted tapestry"
+ },
+ "chaise": {
+  "near": 1400,
+  "mid": 700
+ },
+ "fourPosterOak": {
+  "near": 5000,
+  "mid": 2000,
+  "why": "a state bed variant: hero class"
+ },
+ "chevalMirror": {
+  "near": 1400,
+  "mid": 700
  }
 }
