@@ -53,7 +53,7 @@ NEW_ROOM_IDS = {'The Study': 'your-study', 'The Belvedere': 'your-belvedere', 'T
 
 
 def neutral_id(name):
-    """A room's neutral id: "His Grace's Study" is your-study; "Name, the crypt study" is crypt-study; "The Map Room" is map-room."""
+    """A room's neutral id: the owner's own study is your-study; "Name, the crypt study" is crypt-study; "The Map Room" is map-room."""
     s = name.lower()
     if ', the ' in s:
         s = s.split(', the ', 1)[1]
