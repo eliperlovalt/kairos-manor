@@ -842,6 +842,7 @@ Face.prototype.band=function(v0,v1,wa,wb,c,p,u0,u1){u0=u0==null?0:u0;u1=u1==null
   for(let i=0;i<cuts.length-1;i++){if(cuts[i+1]-cuts[i]<.01)continue;const o=this.off((cuts[i]+cuts[i+1])/2);let a=cuts[i],b=cuts[i+1];if(a<=0&&this.free0)a=-(wb+o);if(b>=this.L&&this.free1)b=this.L+wb+o;this.box(a,v0,wa,b,v1,o+wb,c,p,true)}};
 
 /* ---------- pieces on a face ---------- */
+const RAILK={r:[],p:[]};   /* WO-I5: the rails the fronts draw, carried back with each dressing (this kit also runs in a worker) for __vx.RAILS */
 const P={
  /* a window surround: architrave, sill, and a head that is plain, a hood, a triangle or a curve */
  surround(F,o,k){k=k||{};const a=k.arch==null?.5:k.arch,pr=k.proud||.25,c=k.c||PAL.trim,d=k.deep||PAL.deep,{u0,u1,v0,v1}=o,uc=(u0+u1)/2;let top=v1+a;
@@ -874,8 +875,10 @@ const P={
  /* a railing in face space, between wa and wb out from the wall. kind 'balus' turned balusters, 'open' posts under a rail */
  rail(F,u0,u1,v0,wa,wb,k){k=k||{};const h=k.h||1,c=k.c||PAL.trim,d=k.deep||PAL.deep,kind=k.kind||'balus';if(u1-u0<.5)return;
   if(F.far){F.box(u0,v0,wa,u1,v0+h,wb,c,'rail',true);return}
-  F.box(u0,v0+h-.25,wa,u1,v0+h,wb,d,'rail',true);if(kind==='none')return;const wm=(wa+wb)/2,m0=Math.round((wm-.125)*4)/4,st=k.step||(kind==='balus'?.75:1);
-  for(let u=u0+.25;u+.25<=u1+.01;u+=st)F.box(u,v0,m0,u+.25,v0+h-.25,m0+.25,c,'bal',true)},
+  F.box(u0,v0+h-.25,wa,u1,v0+h,wb,d,'rail',true);const wm=(wa+wb)/2,m0=Math.round((wm-.125)*4)/4,st=k.step||(kind==='balus'?.75:1);
+  const Wp=(u,w)=>F.axis==='x'?[F.o+u,F.f+F.n*w]:[F.f+F.n*w,F.o+u],ra=Wp(u0,wm),rb=Wp(u1,wm);RAILK.r.push([[ra[0],v0+h,ra[1]],[rb[0],v0+h,rb[1]],'facade']);   /* WO-I5: listed in __vx.RAILS (voxel rails; their remake rides with the fronts, v2.2.0 to v2.2.3) */
+  for(const u of[u0,u1-.25]){F.box(u,v0,m0,u+.25,v0+h-.25,m0+.25,d,'bal',true);const pp=Wp(u+.125,wm);RAILK.p.push([pp[0],v0,pp[1],h,.25])}   /* WO-I5: a post at each end, so the rail never runs on past its last baluster into the air */
+  if(kind==='none')return;for(let u=u0+.25;u+.25<=u1-.25+.01;u+=st)F.box(u,v0,m0,u+.25,v0+h-.25,m0+.25,c,'bal',true)},
  die(F,uc,v0,wa,wb,k){k=k||{};const h=k.h||1,c=k.c||PAL.trim;if(F.far)return;F.box(uc-.5,v0,wa,uc+.5,v0+h,wb,c,'die',true);if(!F.far)F.box(uc-.75,v0+h,wa,uc+.75,v0+h+.25,wb,PAL.deep,'die',true)},
  /* a buttress: a deep lower stage, a set-off, a slimmer upper stage, a weathered top */
  buttress(F,uc,v0,v1,k){k=k||{};const c=k.c||PAL.trim,d=k.deep||PAL.deep,m=Math.round((v0+(v1-v0)*.55)*4)/4;if(F.far){F.on(uc-.5,v0,uc+.5,v1-.5,1,c,'butt');return}
@@ -911,7 +914,10 @@ const W={
   else{S.wbox(x-r,y0+.5,z-r+.5,x+r,y1-.5,z+r-.5,c,'cshaft');S.wbox(x-r+.5,y0+.5,z-r,x+r-.5,y1-.5,z+r,c,'cshaft');S.wbox(x-r+.25,y0+.5,z-r+.25,x+r-.25,y1-.5,z+r-.25,c,'cshaft')}},
  /* a railing along world x or z at p */
  rail(S,ax,a0,a1,y,p,k){k=k||{};const h=k.h||1,c=k.c||PAL.trim,d=PAL.deep,kind=k.kind||'open';if(a1-a0<.5)return;const B=(u0,v0,u1,v1,w0,w1,col)=>ax==='x'?S.wbox(u0,v0,p+w0,u1,v1,p+w1,col,'bal'):S.wbox(p+w0,v0,u0,p+w1,v1,u1,col,'bal');
-  if(S.unit>=.5){B(a0,y,a1,y+h,-.25,.25,c);return}B(a0,y+h-.25,a1,y+h,-.25,.25,d);const st=k.step||(kind==='balus'?.75:1);for(let u=a0+.25;u+.25<=a1+.01;u+=st)B(u,y,u+.25,y+h-.25,-.125,.125,c)},
+  if(S.unit>=.5){B(a0,y,a1,y+h,-.25,.25,c);return}B(a0,y+h-.25,a1,y+h,-.25,.25,d);const st=k.step||(kind==='balus'?.75:1);
+  const Wp=u=>ax==='x'?[u,p]:[p,u];RAILK.r.push([[Wp(a0)[0],y+h,Wp(a0)[1]],[Wp(a1)[0],y+h,Wp(a1)[1]],'roofline']);   /* WO-I5: listed in __vx.RAILS */
+  for(const u of[a0,a1-.25]){B(u,y,u+.25,y+h-.25,-.125,.125,d);const pp=Wp(u+.125);RAILK.p.push([pp[0],y,pp[1],h,.25])}   /* WO-I5: a post at each end */
+  for(let u=a0+.25;u+.25<=a1-.25+.01;u+=st)B(u,y,u+.25,y+h-.25,-.125,.125,c)},
  /* a flat shaped piece standing along x (or z): prof(dx) gives the height above y at distance dx from the centre */
  shaped(S,ax,c0,hw,y,p0,p1,prof,c,p){const q=S.q;for(let i=-Math.round(hw*q);i<Math.round(hw*q);i++){const dx=Math.abs((i+.5)/q),h=prof(dx);if(h<=0)continue;const a=c0+i/q,b=c0+(i+1)/q,t=y+Math.round(h*q)/q;if(ax==='x')S.wbox(a,y,p0,b,t,p1,c,p||'gable');else S.wbox(p0,y,a,p1,t,b,c,p||'gable')}},
  /* an eight-sided ogee cap, coarse */
@@ -1227,7 +1233,7 @@ function object(THREE,d,o){o=o||{};const geo=m=>{let g=GEO.get(m);if(!g){g=O.geo
   grp.update=cam=>{for(const it of items){const fa=cam&&it.c.distanceTo(cam)>farAt;if(it.near)it.near.visible=!fa||!it.far;if(it.far)it.far.visible=fa}};grp.setLod=l=>{for(const it of items){if(it.near)it.near.visible=l!=='far'||!it.far;if(it.far)it.far.visible=l==='far'}};
   /* geometry is shared by every object made from the same dressed building; dispose when the last one goes */
   grp.dispose=()=>{for(const p of d.pieces)for(const lod of['near','far'])if(p[lod]&&GEO.has(p[lod])){GEO.get(p[lod]).dispose();GEO.delete(p[lod])}};return grp}
-return{STYLES,VT,openings,rowsFrom,dress,object,village,houseMatrix,sidesOf,_layout:layout,version:'20'}})();
+return{STYLES,VT,openings,rowsFrom,dress,object,village,houseMatrix,sidesOf,_layout:layout,RAILK,version:'20'}})();
 if(typeof module!=='undefined')module.exports=CONTOURS;
 
 function treeMesh(species,seed,lod,date){const st=date?SEASONS.state(new Date(date)):null;const r=TREES.build(species,{seed,lod:lod==='dot'?'far':lod});if(st){const d=SEASONS.restyle(r.V,st,Object.assign({unit:r.unit},r.season));r.V=d.V}
@@ -5949,7 +5955,7 @@ function contourJob(CT,s2l,j){const t0=Date.now(),d=j.village?CT.dress(CT.villag
   for(const p of d.pieces){const o={id:p.id,centre:p.centre};for(const lod of['near','far']){const m=p[lod];if(!m||!m.index||!m.index.length)continue;const k=m.col instanceof Float32Array?1:1/255,col=new Float32Array(m.col.length);for(let i=0;i<col.length;i++)col[i]=s2l(m.col[i]*k);
       const pos=new Float32Array(m.pos),nor=new Float32Array(m.nor),index=new Uint32Array(m.index);o[lod]={pos,col,nor,index};tr.push(pos.buffer,col.buffer,nor.buffer,index.buffer)}pieces.push(o)}
   const num=v=>{try{return v===undefined?null:JSON.parse(JSON.stringify(v))}catch(e){return null}};
-  return[{id:j.id,pieces,solids:(d.solids||[]).map(s=>({x0:s.x0,x1:s.x1,y0:s.y0,y1:s.y1,z0:s.z0,z1:s.z1})),tris:d.tris,blind:num(d.blind),cross:num(d.cross),ms:Date.now()-t0},tr]}
+  return[{id:j.id,pieces,solids:(d.solids||[]).map(s=>({x0:s.x0,x1:s.x1,y0:s.y0,y1:s.y1,z0:s.z0,z1:s.z1})),tris:d.tris,blind:num(d.blind),cross:num(d.cross),rails:CT.RAILK?{r:CT.RAILK.r.splice(0),p:CT.RAILK.p.splice(0),vil:!!j.village}:null,ms:Date.now()-t0},tr]}
 function fitContours(){if(LITE>1){CSKINS.started=1;CSKINS.done=1;CSKINS.jobs=[];CSKINS.inbox=[];return}if(!KIT||!CONTOURS||CSKINS.started)return;CSKINS.started=1;const jobs=[],inbox=[];CSKINS.jobs=jobs;CSKINS.inbox=inbox;CSKINS.t0=performance.now();
   for(let b=1;b<BLD.length;b++){const B=BLD[b],st=(CSTYLE.find(s=>s[0].test(B.name||''))||[])[1];if(!st)continue;const o={style:st};
     if(st==='hall'){o.neighbours=BLD.slice(1).filter(x=>/State Wing|Service Wing/.test(x.name||''));o.existing=[{x0:-26.5,z0:30.5,x1:26.5,z1:42.5,y1:7.5},{x0:-14.5,z0:-78.5,x1:14.5,z1:-66.5,y1:7.5}]}else if(st==='state'||st==='service')o.neighbours=BLD.slice(1).filter(x=>/Kairos Manor/.test(x.name||''));
@@ -5965,7 +5971,7 @@ function fitContours(){if(LITE>1){CSKINS.started=1;CSKINS.done=1;CSKINS.jobs=[];
     CSKINS.watch=()=>{if(CSKINS.mode!=='worker'||CSKINS.hello)return;const n=performance.now();if(!CSKINS.t1)CSKINS.t1=n;if(n-CSKINS.t1>8000)main()}}
   catch(e){CSKINS.werr=String(e&&e.message||e);main()}}
 /* one finished dressing is set in the scene */
-function skinSet(r){const j=CSKINS.jobs[r.id];if(!j||j.got)return;j.got=1;const mat=CSKINS.mat||(CSKINS.mat=Object.assign(SMAT(true),{polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2}));
+function skinSet(r){const j=CSKINS.jobs[r.id];if(!j||j.got)return;j.got=1;if(r.rails&&!r.rails.vil){for(const x of r.rails.r)RAILREG.r.push(x);for(const x of r.rails.p)RAILREG.p.push(x)}   /* WO-I5: the fronts' rails into __vx.RAILS (a village house's are in its own frame, and are left out) */const mat=CSKINS.mat||(CSKINS.mat=Object.assign(SMAT(true),{polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2}));
   const geo=m=>{const g=new THREE.BufferGeometry(),n=m.col.length,c8=new Uint8Array(n),n8=new Int8Array(n);for(let i=0;i<n;i++){c8[i]=Math.max(0,Math.min(255,Math.round(m.col[i]*255)));n8[i]=Math.round(m.nor[i]*127)}   /* v1.76: colours and normals as bytes, as the rest of the world has them: 18 bytes a corner where there were 36 */
     g.setAttribute('position',lean(new THREE.BufferAttribute(m.pos,3)));g.setAttribute('color',lean(new THREE.BufferAttribute(c8,3,true)));g.setAttribute('normal',lean(new THREE.BufferAttribute(n8,3,true)));g.setIndex(new THREE.BufferAttribute(m.index,1));g.computeBoundingSphere();return g};
   if(j.village){let E=CSKINS.find(s=>s.style==='village');if(!E){E={b:0,name:'The villages',style:'village',items:[],houses:0,kinds:0,cells:0,err:''};CSKINS.push(E)}
