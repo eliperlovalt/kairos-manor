@@ -48,6 +48,17 @@ with serve(folder) as base, sync_playwright() as p:
         r = take(pg, t)
         check('refused, with a reason: %s' % name, not r.get('ok') and bool(r.get('why')), str(r))
     check('nothing kept by a refusal', pg.evaluate("()=>localStorage.getItem('eh-links')") is None)
+    # 1b. the fold in the house sheet (step 4): a paste is refused with a reason; the wording names no one; a pasted link is taken and the house reloads
+    pg.evaluate("()=>__vx.run(['you',-1])"); pg.wait_for_timeout(300)
+    if pg.is_visible('#yName'): pg.click('[data-y=skip]'); pg.evaluate("()=>__vx.run(['you',-1])"); pg.wait_for_timeout(300)
+    pg.click('#yKeyD summary'); pg.fill('#yKey', 'not a key at all'); pg.click('[data-y=key]'); pg.wait_for_timeout(200)
+    w = pg.inner_text('#yKeyW'); fold = pg.inner_text('#yKeyD')
+    check('the fold refuses a paste that is no key, and says why', 'not a house key' in w, w)
+    check('the fold names no one (no owner, no form of address)', not any(x in fold for x in ('owner', 'His', 'Grace', 'GOLEM')), fold)
+    pg.fill('#yKey', base + 'index.html#links=' + base64.urlsafe_b64encode(text(P).encode()).decode())
+    with pg.expect_navigation(timeout=30000): pg.click('[data-y=key]')
+    pg.wait_for_function('window.__vx && window.__vx.BLD', timeout=180000); pg.wait_for_timeout(1500)
+    check("a pasted link is taken and the house opens as the owner's", pg.evaluate('()=>__vx.pack.owner()') is True)
     # 2. the invented pack
     r = take(pg, text(P)); check('the invented pack is taken', bool(r.get('ok')), str(r))
     r = take(pg, text(dict(P, issued='2026-11-01T10:00:00Z'))); check('an older key is refused', not r.get('ok') and 'older' in (r.get('why') or ''), str(r))
