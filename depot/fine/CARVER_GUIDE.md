@@ -7,6 +7,8 @@ One file: `depot/fine/<kind>.js`. Nothing else in the repository. Never edit `sr
 
 **Run no browser and no screenshot tool; the no-browser check is your only test.**
 
+Change no file but your own piece, not even for a moment (not the check, not the kit, not _caps.json); if the check needs something, say so in your report.
+
 ```js
 /* <kind>: one line on what it is and what changed */
 (function(P){const{def,kit,colors:C,fk:F}=P;

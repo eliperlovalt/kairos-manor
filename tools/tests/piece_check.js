@@ -36,5 +36,7 @@ for(const k of files){const fail=[],src=fs.readFileSync(path.join(FINE,k+'.js'),
   if(old&&!cap?.newKind){const o=box(old.V,old.unit),T=.12,wv=cap?.waive||{};for(const a of['x0','x1','z0','z1','y1'])if(Math.abs(o[a]-f[a])>T&&!wv[a])fail.push(a+' '+f[a].toFixed(2)+' (old '+o[a].toFixed(2)+')');
     if(o.seat!=null&&(f.seat==null||Math.abs(o.seat-f.seat)>T))fail.push('seat '+(f.seat==null?'none':f.seat.toFixed(2))+' (old '+o.seat.toFixed(2)+')')}
   else if(!old&&!cap?.newKind)fail.push('no old piece of that name (mark newKind in _caps.json if it is new)');
+  /* the house's own options for this kind (cap.opts): each must keep within the caps too */
+  for(const op of(cap&&cap.opts)||[]){try{const r2=NEW.PROPS.build(k,op),n2=NEW.greedyQuads(r2.V,{}).length*2,m2=NEW.greedyQuads(NEW.propHalf(r2.mid||r2.V),{}).length*2,mc=Math.min(cap.mid||1e9,cap.centre?2000:1e9);if(n2>cap.near)fail.push(JSON.stringify(op)+' near '+n2);if(m2>mc)fail.push(JSON.stringify(op)+' middle '+m2)}catch(e){fail.push(JSON.stringify(op)+' build: '+e.message)}}
   if(fail.length)bad++;console.log(k.padEnd(22),String(near).padStart(6),String(cap?cap.near:'-').padStart(6),String(mid).padStart(7),String(cap?Math.min(cap.mid||1e9,cap.centre?2000:1e9):'-').padStart(6),d.toFixed(3).padStart(7),'  '+(fail.length?'FAIL '+fail.join('; '):'ok'))}
 console.log(bad?'piece_check: '+bad+' failed':'piece_check: all '+files.length+' passed');process.exit(bad?1:0);

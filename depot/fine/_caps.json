@@ -15,7 +15,18 @@
  "tableDining": {
   "near": 8000,
   "mid": 2000,
-  "centre": true
+  "centre": true,
+  "opts": [
+   {
+    "len": 113
+   },
+   {
+    "len": 22
+   },
+   {
+    "len": 40
+   }
+  ]
  },
  "globe": {
   "near": 2400,
@@ -172,7 +183,15 @@
  },
  "bookcase": {
   "near": 2400,
-  "mid": 1200
+  "mid": 1200,
+  "opts": [
+   {
+    "seed": 21
+   },
+   {
+    "seed": 51
+   }
+  ]
  },
  "keyCabinet": {
   "near": 600,
@@ -204,5 +223,39 @@
  "pianoStool": {
   "near": 600,
   "mid": 300
+ },
+ "commode": {
+  "near": 1400,
+  "mid": 700
+ },
+ "pierGlass": {
+  "near": 1400,
+  "mid": 700
+ },
+ "wingChair": {
+  "near": 900,
+  "mid": 450
+ },
+ "writingTable": {
+  "near": 1400,
+  "mid": 700
+ },
+ "lanternGreat": {
+  "near": 2400,
+  "mid": 1200,
+  "newKind": true,
+  "why": "the Great Hall's great hanging lanterns (v1.8.2), a new kind scaled to the room"
+ },
+ "portraitFrame": {
+  "near": 500,
+  "mid": 200,
+  "newKind": true,
+  "why": "a carved gilt frame standing proud round a painted portrait (VOXEL III's ruling for part 3: the cloth stays a painting)"
+ },
+ "tapestryPole": {
+  "near": 400,
+  "mid": 150,
+  "newKind": true,
+  "why": "a carved pole with finials and brackets over a painted tapestry"
  }
 }
