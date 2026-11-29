@@ -43,6 +43,8 @@ PAIR_RE = re.compile(STR.format(n='k') + r"\s*:\s*" + STR.format(n='v'))
 # the house's own name: the name of the main building (the building() call with main:1), by rule, never by spelling
 HOUSE_RE = re.compile(r"building\(\{\s*name\s*:\s*" + STR.format(n='h') + r"[^}]*?\bmain\s*:\s*1\b")
 PUBLIC_HOUSE = 'Kairos Manor'
+# rows whose label is public but whose act is his (an information line about his own matters), by neutral key (VOXEL III's ruling)
+LIFT_ACT = {'muniment-room:chest2'}
 CODE_LABEL_RE = re.compile(r"(?:\.n\s*=\s*" + STR.format(n='s') + r"|\{\s*n\s*:\s*" + STR.format(n='t') + r"\s*,\s*a\s*:)")   # o.n='...', and records {n:'...',a:...}
 
 
@@ -116,12 +118,12 @@ def lift(src, register):
             act = ['cat', r.group('cat')]
         else:
             act = ['info', unq(r.group('info'))]
-        if not (title or base in plain or act[0] in ('nx', 'v23', 'doc')):
-            continue
         key = neutral_id(room) + ':' + (r.group('key') or 'r')
         k, i = key, 2
         while k in records:
             k, i = key + '-' + str(i), i + 1
+        if not (title or base in plain or act[0] in ('nx', 'v23', 'doc') or k in LIFT_ACT):
+            continue
         records[k] = {'label': label, 'act': act}
         if title or base in plain:
             records[k]['own'] = True      # the label itself is his wording (a leak if it stays in the public source)
@@ -209,6 +211,7 @@ def lifted(p):
     out = [('titles', k, v) for k, v in p['titles'].items()]
     out += [('labels', k, r['label']) for k, r in p['records'].items() if r.get('own')]
     out += [('rooms', 'room #%d (%s)' % (i, k), v) for i, (k, v) in enumerate(p['rooms'].items(), 1)]
+    out += [('acts', k, r['act'][1]) for k, r in p['records'].items() if k in LIFT_ACT and r['act'][0] == 'info' and r['act'][1]]
     if isinstance(p.get('house'), str) and p['house']:
         out.append(('house', 'house', p['house']))
     return out
