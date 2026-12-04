@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: sets.js (batch 3, Nov 12, 2026)
+   Kairos Manor Parts Depot: sets.js (batch 3, Nov 12, 2026)
    Ready-made outdoor sets and village interiors, stamped wherever the main chat puts them.
    SETS.build(name) -> {name,label,w,d,where,ground:[{x,z,w,d,pattern}],items:[{k,o,x,y,z,r}],runs:[...],floor,ceiling}
    Same conventions as layout.js: blocks, x from the set's west edge, z from its north edge, y up,

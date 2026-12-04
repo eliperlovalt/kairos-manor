@@ -1,6 +1,6 @@
 import json,re,collections,html
 R=json.load(open('/home/claude/room-register.json'))['rooms']; M=json.load(open('/home/claude/wall-moves-v20.json'))
-BN={1:'Euphrates Hall',2:'The State Wing',3:'The Service Wing',4:'The Chapel'}
+BN={1:'Kairos Manor',2:'The State Wing',3:'The Service Wing',4:'The Chapel'}
 def v20(r):
     n=r['name']; s=r['state']
     if re.search(r"Maid's|Footman's",n): return 'Twelve cells become eight rooms, 9 x 11, one door each onto a new passage. New room plan'
@@ -18,7 +18,7 @@ for r in R:
     rows.append({'b':r['building'],'f':r['floor'],'n':r['name'],'s':'%d x %d'%(r['w'],r['d']),'h':r['height'],'d':c(r['doors']),'w':c(r['windows']),'fi':r['fire'] or '','p':r['pieces'],'st':r['state'],'t':tag,'v':v20(r)})
 cnt=collections.Counter(t for x in rows for t in x['t'].split())
 mv=[{'n':m['n'],'w':BN.get(m['building'],'')+', '+{7:'state floor',17:'first floor',25:'second floor',32:'attics',0:'nave'}.get(m['y'],''),'t':m['move']} for m in M]
-page='''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Euphrates Hall: the Estate Register</title>
+page='''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kairos Manor: the Estate Register</title>
 <style>
 :root{--bg:#f6f3ec;--ink:#1d1f27;--mute:#6a6c78;--line:#d9d3c4;--card:#fffdf8;--gold:#8a6a1c;--navy:#1d2f6b;--bad:#a3261d;--warn:#8a5a00;--ok:#2d6a3a}
 @media(prefers-color-scheme:dark){:root{--bg:#12141a;--ink:#ece8dc;--mute:#9a9ca8;--line:#2c303b;--card:#191c24;--gold:#d9b85a;--navy:#9db3ff;--bad:#ff8a80;--warn:#f0c060;--ok:#86d39a}}
@@ -35,7 +35,7 @@ th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);vertic
 td.n{font-family:Georgia,serif;font-size:14px;min-width:150px}td.num{white-space:nowrap}.st{font-weight:600}.t-empty .st,.t-doors .st{color:var(--bad)}.t-sparse .st,.t-same .st{color:var(--warn)}.t-ok .st{color:var(--ok)}
 ol.mv{padding-left:22px}ol.mv li{margin:7px 0}ol.mv small{display:block;color:var(--mute);font:12px system-ui,sans-serif}.note{color:var(--mute);font-size:14px}
 </style></head><body><main>
-<h1>Euphrates Hall: the Estate Register</h1><p class="sub">Every room of every building, read from the Voxel Estate v1.19 as built, with what version 20 does to it. Issued 13 November 2026.</p>
+<h1>Kairos Manor: the Estate Register</h1><p class="sub">Every room of every building, read from the Voxel Estate v1.19 as built, with what version 20 does to it. Issued 13 November 2026.</p>
 <div class="tiles" id="tiles"></div>
 <p class="note">Sizes are the clear floor in blocks, width by depth. Doors and windows are counted by wall: N, S, W, E. Pieces are the things standing on the floor, not what hangs on the walls. The two villages hold 32 more houses (cottages, shops, an inn and a smithy in each), furnished from four kits and not listed room by room.</p>
 <h2>The wall plan for version 20</h2><p class="note">Inner walls and doors only. No outer wall moves. Three rules run through it: no passage under 5 clear on the state and first floors or under 4 elsewhere; a bedroom has one door, onto a passage, unless it is part of a suite; no door stands beside a stair foot, a rail or a column.</p><ol class="mv" id="mv"></ol>

@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot v13: the "Trees" view. The tree kit (trees.js): five species, three levels of detail,
+/* Kairos Manor, Parts Depot v13: the "Trees" view. The tree kit (trees.js): five species, three levels of detail,
    dressed by seasons.js, a grove drawn instanced, and the old props.js trees beside the new for comparison. */
 export function mountTrees(ctx){
 const{THREE,S,R,cam,ctl,lights,list,card,floor}=ctx;const SE=SEASONS,T=TREES;

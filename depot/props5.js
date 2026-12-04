@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props5.js (Depot 8, Nov 12, 2026): 100 new parts so every room can be full.
+   Kairos Manor Parts Depot: props5.js (Depot 8, Nov 12, 2026): 100 new parts so every room can be full.
    Load after props4.js. Same grid (unit .115, 8.7 cubes a block), front faces +z, wall pieces flat at their back.
    Built from boxes wherever possible so each piece meshes to few quads.
    New info flags: small:true (stands on a table; give it "on" in a plan), top:n (a surface smalls can stand on, height in voxels),
@@ -40,13 +40,13 @@ D('pianoStool','Piano stool',F+': at any piano','sit',k=>{legs(k,2,2,4,C.ebony);
 
 /* ---------------- signature record props (one per record; labels only) ---------------- */
 const REC={record:true};
-D('seeingStone','The Seeing Stone (touch it and GOLEM opens)','Record: His Grace\'s Belvedere','use',k=>{k.box(-5,0,-5,5,1,5,C.stoneD);k.box(-4,2,-4,4,9,4,C.stone);for(const y of[4,7])k.box(-4,y,-4,4,y,4,C.stoneD);k.box(-5,10,-5,5,10,5,C.stoneD);
+D('seeingStone','The Seeing Stone (touch it and GOLEM opens)','Record: The Belvedere','use',k=>{k.box(-5,0,-5,5,1,5,C.stoneD);k.box(-4,2,-4,4,9,4,C.stone);for(const y of[4,7])k.box(-4,y,-4,4,y,4,C.stoneD);k.box(-5,10,-5,5,10,5,C.stoneD);
   for(const[x,z]of[[-4,-4],[4,-4],[-4,4],[4,4]]){k.box(x,11,z,x,13,z,COP);k.put(Math.sign(x)*3,14,Math.sign(z)*3,COP)}sp(k,0,16,0,4,(x,y,z)=>(x+y*2+z*3+60)%7===0?'#6a3ad8':(x*x+y*y+z*z<6?'#3a1a6a':'#14101e'),'face')},Object.assign({top:0},REC));
 D('wallCalendar','Wall calendar','Record: the Calendar Room (the wall calendar)','read',k=>{k.box(-7,10,0,7,26,0,C.oak);k.box(-6,11,1,6,22,1,PAP);k.box(-6,23,1,6,25,1,RED);for(let x=-5;x<=5;x+=2)for(let y=12;y<=20;y+=2)k.put(x,y,1,(x===1&&y===16)?RED:'#bdb6a4')},Object.assign({wall:true},REC));
 D('tickerMachine','Stock ticker under glass','Record: the Business Room (the ticker desk)','read',k=>{k.box(-3,0,-3,3,1,3,C.mah);k.box(-1,2,-1,1,12,1,C.mah);k.box(-4,13,-4,4,13,4,C.mah);k.box(-2,14,-2,2,17,2,C.brass);k.disc(0,18,0,2,C.brass);for(let y=14;y<=21;y++)k.ring(0,y,0,3,C.glass);k.disc(0,22,0,3,C.glass);k.box(3,6,0,3,16,0,PAP);k.box(3,0,0,5,0,2,PAP)},REC);
 D('registerStand','Bound register on a stand','Record: the Registry (the bound register)','read',k=>{k.box(-3,0,-3,3,1,3,C.oak);k.box(-1,2,-1,1,11,1,C.oak);for(let i=0;i<5;i++)k.box(-5,12+i,-3+i,5,12+i,-2+i,C.oak);k.box(-4,14,-1,4,15,1,RED);k.box(-3,16,0,3,16,1,PAP)},REC);
 D('addressBook','Address book on its stand','Record: the Morning Room (the address book)','read',k=>{tb(k,4,3,9,C.mah);k.box(-3,10,-2,3,11,2,'#2f5a8a');k.box(-2,12,-2,2,12,2,PAP);k.box(3,10,-1,3,12,1,C.gilt)},REC);
-D('bedsideJournal','Bedside journal on a night table','Record: His Grace\'s Bedchamber (the bedside journal)','read',k=>{cb(k,3,7,5,C.mah);dr(k,3,[5],5,1);k.box(-2,9,1,2,9,4,GRN);k.box(-2,10,1,2,10,4,PAP);k.box(3,9,2,3,11,2,C.brass);k.put(3,12,2,C.flame,'flame')},REC);
+D('bedsideJournal','Bedside journal on a night table','Record: The Bedchamber (the bedside journal)','read',k=>{cb(k,3,7,5,C.mah);dr(k,3,[5],5,1);k.box(-2,9,1,2,9,4,GRN);k.box(-2,10,1,2,10,4,PAP);k.box(3,9,2,3,11,2,C.brass);k.put(3,12,2,C.flame,'flame')},REC);
 D('holoGlobe','Holo globe','Record: the Observatory (the holo globe)','look',k=>{k.box(-4,0,-4,4,1,4,C.iron);k.box(-1,2,-1,1,6,1,C.brass);for(let a=0;a<24;a++){const t=a/24*6.283;k.put(Math.round(Math.cos(t)*8),15,Math.round(Math.sin(t)*8),C.brass);k.put(Math.round(Math.cos(t)*8),15+Math.round(Math.sin(t)*8),0,C.brass)}
   sp(k,0,15,0,6,(x,y,z)=>(Math.abs(x*3+y*5+z*2)%9<3)?'#7ad8f0':'#1f5f8a','face')},REC);
 D('pigeonholes','Wall of pigeonholes','Record: house files (Muniment Room, Registry, offices)','open',k=>{k.box(-12,0,0,12,26,0,C.oak);for(let y=0;y<=26;y+=5)k.box(-12,y,1,12,y,4,C.oak);for(let x=-12;x<=12;x+=4)k.box(x,0,1,x,25,4,C.oak);let i=0;for(let x=-11;x<12;x+=4)for(let y=1;y<25;y+=5){i++;if(i%3)k.box(x,y,2,x+2,y+(i%2),3,i%4?PAP:'#c8b890')}k.box(-12,26,1,12,26,4,C.oak)},Object.assign({wall:true},REC));
@@ -74,7 +74,7 @@ D('bootRack','Boot rack with boots',BS+': the Boot Room','use',k=>{for(const x o
 D('lampShelf','Lamp shelf with lamps and oil can',BS+': the Lamp Room','use',k=>{k.box(-10,0,0,10,0,4,C.oak);for(const y of[7,14])k.box(-10,y,0,10,y,4,C.oak);for(const x of[-10,10])k.box(x,0,0,x,16,4,C.oak);for(let x=-7;x<=7;x+=5)for(const y of[8,15]){k.box(x,y,1,x+1,y+1,2,C.brass);k.box(x,y+2,1,x+1,y+3,2,C.glass)}k.box(-6,1,1,-3,5,3,TIN);k.box(3,1,1,7,3,3,TIN)});
 D('coalHeap','Coal heap with shovel',BS+': the Coal Store','use',k=>{for(let y=0;y<=6;y++)k.disc(0,y,0,9-y,COAL);k.disc(2,6,1,2,'#2a2828');k.box(8,0,-1,8,12,-1,C.oak);k.box(7,0,-2,9,2,-1,C.iron)});
 D('coalScuttle','Coal scuttle',BS+': beside any hearth','use',k=>{k.box(-2,0,-2,2,4,2,COP);k.box(-1,4,-1,1,5,1,COAL);k.box(-3,6,0,3,6,0,C.iron)});
-D('bathTub','Roll-top bath',BS+': His Grace\'s Bath, dressing rooms','use',k=>{for(const[x,z]of[[-4,-9],[4,-9],[-4,9],[4,9]])k.box(x,0,z,x,1,z,C.brass);k.box(-5,2,-11,5,8,11,C.white);k.box(-4,4,-10,4,8,10,'#9fc0d8');k.box(-4,3,-10,4,3,10,C.white);k.box(0,9,-12,0,13,-12,C.brass);k.box(-1,13,-12,1,13,-10,C.brass)});
+D('bathTub','Roll-top bath',BS+': The Bathroom, dressing rooms','use',k=>{for(const[x,z]of[[-4,-9],[4,-9],[-4,9],[4,9]])k.box(x,0,z,x,1,z,C.brass);k.box(-5,2,-11,5,8,11,C.white);k.box(-4,4,-10,4,8,10,'#9fc0d8');k.box(-4,3,-10,4,3,10,C.white);k.box(0,9,-12,0,13,-12,C.brass);k.box(-1,13,-12,1,13,-10,C.brass)});
 D('washBasin','Basin and jug on a stand',BS+': bedrooms, lodgings, attics','use',k=>{tb(k,4,3,8,C.oak);k.box(-3,9,-2,1,10,2,C.white);k.box(-2,10,-1,0,10,1,'#9fc0d8');k.box(2,9,-1,3,12,0,C.white);k.box(-4,4,-3,4,4,3,C.oak);k.box(-2,5,-1,2,6,1,LIN)});
 D('larderShelves','Larder shelves with hams and crocks',BS+': the Larders, Still Room, Dairy','open',k=>{k.box(-12,0,0,12,26,0,C.stoneD);for(const y of[0,8,16,24])k.box(-12,y,1,12,y,5,C.stone);for(const x of[-12,0,12])k.box(x,0,1,x,24,5,C.stone);
   const it=[[-10,1,'#b06a3a',4],[-5,1,C.white,3],[2,1,'#7a5a3a',5],[7,1,'#b06a3a',3],[-9,9,'#d8c070',3],[-4,9,'#8a3a2a',4],[3,9,C.white,4],[8,9,'#c8a878',3],[-10,17,'#8a3a2a',3],[-3,17,'#d8c070',2],[4,17,'#7a5a3a',4]];for(const[x,y,c,h]of it)k.box(x,y,2,x+3,y+h,4,c)});

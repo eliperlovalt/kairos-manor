@@ -1,6 +1,6 @@
-/* Euphrates Hall, Parts Depot: series parts 3 and 4.
+/* Kairos Manor, Parts Depot: series parts 3 and 4.
    mountDinner: "Dinner at eight" in the State Dining Room: candles lit one by one, the gong, the household walks in and sits, the gramophone plays.
-   mountStone:  the Seeing Stone in His Grace's Belvedere: it glows, and a touch opens GOLEM. */
+   mountStone:  the Seeing Stone in The Belvedere: it glows, and a touch opens GOLEM. */
 const GOLEM_URL='[private link: kept off the public repo]';
 function kit(ctx){const{THREE,R,lights}=ctx;const vmat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   const geo=(V,u)=>{const f=PROPS.faces({V,unit:u});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f.pos,3));g.setAttribute('color',new THREE.BufferAttribute(f.col,3));g.setAttribute('normal',new THREE.BufferAttribute(f.nor,3));return g};
@@ -46,7 +46,7 @@ export function mountStone(ctx){const{THREE,S,R,cam,ctl,list,card,showRoom,getSh
   const ray=new THREE.Raycaster(),v2=new THREE.Vector2();let down=null;const pd=e=>{down=[e.clientX,e.clientY]};const pu=e=>{if(!ready||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=R.domElement.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);if(ray.intersectObject(orb).length)wake()};
   R.domElement.addEventListener('pointerdown',pd);R.domElement.addEventListener('pointerup',pu);
   function tick(dt){if(!ready)return;t+=dt;acc+=dt;const p=.5+.5*Math.sin(t*1.4),w=woke?1:0;orb.material.opacity=.06+.07*p+.12*w;orb.scale.setScalar(1+.03*p+.1*w*(.5+.5*Math.sin(t*5)));light.intensity=3+2.5*p+4*w;light.color.setHex(woke?0xc9a2ff:0x8a5aff);
-    if(acc>.5){acc=0;card('The Seeing Stone',['<b>Where:</b> His Grace\'s Belvedere, the top room of the south-east tower.',woke?'<b>It wakes.</b> The gold button below opens GOLEM. In the Estate the touch itself opens it.':'<b>Touch the stone</b> (tap the orb) and GOLEM opens.','<b>For the Estate:</b> kind seeingStone, act use, touch target from USE.of(\'seeingStone\').hot. It points at the newest GOLEM build; change one line when the build moves.','Shown here at double resolution (seeingStoneFine).'])}}
+    if(acc>.5){acc=0;card('The Seeing Stone',['<b>Where:</b> The Belvedere, the top room of the south-east tower.',woke?'<b>It wakes.</b> The gold button below opens GOLEM. In the Estate the touch itself opens it.':'<b>Touch the stone</b> (tap the orb) and GOLEM opens.','<b>For the Estate:</b> kind seeingStone, act use, touch target from USE.of(\'seeingStone\').hot. It points at the newest GOLEM build; change one line when the build moves.','Shown here at double resolution (seeingStoneFine).'])}}
   function dispose(){window.__lightsUp=false;R.domElement.removeEventListener('pointerdown',pd);R.domElement.removeEventListener('pointerup',pu);K.restore();getShown().forEach(o=>S.remove(o))}
   window.__stone={wake,get ready(){return ready}};
   return{tick,mirror(){},dispose,sound:()=>({st:SEASONS.state(new Date(new Date().setHours(22,0,0,0))),indoor:true,bell:false})}}

@@ -1,4 +1,4 @@
-/* ornament.js : Euphrates Hall, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The piece library for the contours.
+/* ornament.js : Kairos Manor, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The piece library for the contours.
    Plain script, no imports, no network. Load after trees.js (pieces are meshed by TREES.mesh). contours.js lays these out.
 
    Every piece stands proud of the wall. None cuts into a wall or changes an opening: a Face never writes a cell

@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: HANDS v2 (hands on everything, and every touch points at real life)
+/* Kairos Manor, Parts Depot: HANDS v2 (hands on everything, and every touch points at real life)
    const h=HANDS.rig(THREE,kind,o,material)  ->  {group, use(), update(dt,camera), on, data, more}
    use() returns {kind, act, on, golem, real}: golem is the part of GOLEM this piece stands for, real is the kind of
    real-world thing it should remind His Grace of. Both are labels; the Estate fills in the live item from GOLEM.

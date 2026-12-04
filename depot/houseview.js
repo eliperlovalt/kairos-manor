@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: "The house responds" view (series part 1 of 4).
+/* Kairos Manor, Parts Depot: "The house responds" view (series part 1 of 4).
    The entrance hall: doors open for whoever walks through, curtains draw at dusk, the long-case clock keeps real time and chimes the quarters,
    candles light themselves after dark. The drive: the gates open, the carriage and pair come up to the front door, the footman comes out to meet it. */
 export function mountHouse(ctx){

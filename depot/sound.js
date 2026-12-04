@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: SOUND v1 (the soundscape)
+/* Kairos Manor, Parts Depot: SOUND v1 (the soundscape)
    Every sound is synthesized live with WebAudio: no files, nothing to download, nothing to license.
    Driven by SEASONS.state, so it follows the real clock and calendar:
      wind (stronger in winter and in weather), rain, water lapping at the shore, a fire's roar and crackle,

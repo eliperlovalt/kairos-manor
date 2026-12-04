@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: FIRE v1 (living fire and light)
+/* Kairos Manor, Parts Depot: FIRE v1 (living fire and light)
    Every 'flame' part in the Depot (hearths, inglenooks, ranges, forges, candles, chandeliers, sconces, lanterns, lamp posts)
    becomes a real flame: it licks and sways, brightens and dims, throws flickering light on the room, and big fires spit sparks.
    Plain script; three.js is passed in.

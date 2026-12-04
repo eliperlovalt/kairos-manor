@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot v11 views: Hands on (87 pieces, each tied to GOLEM and to a real task), The globe (the Watchfloor globe, lifted whole), Chores. */
+/* Kairos Manor, Parts Depot v11 views: Hands on (87 pieces, each tied to GOLEM and to a real task), The globe (the Watchfloor globe, lifted whole), Chores. */
 /* The globe always means the latest Globe: the live artifact, wherever it is. The bundled copy under globe/ is the fallback when a new tab is blocked or there is no connection. */
 export const GLOBE_LIVE='[private link: kept off the public repo]';
 export function openGlobeBundled(){if(document.getElementById('globeframe'))return;const f=document.createElement('iframe');f.id='globeframe';f.src='globe/index.html';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:#050b1a';document.body.appendChild(f);const h=e=>{if(e.data&&e.data.type==='globe-close'){f.remove();removeEventListener('message',h)}};addEventListener('message',h)}

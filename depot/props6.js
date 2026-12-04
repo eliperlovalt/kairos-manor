@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props6.js (Depot v20, Nov 13, 2026): the parts the v20 room plans and the winter dress call for.
+   Kairos Manor Parts Depot: props6.js (Depot v20, Nov 13, 2026): the parts the v20 room plans and the winter dress call for.
    Load after props5.js. Same grid (unit .115, 8.7 cubes a block), front faces +z, wall pieces flat at their back.
 
    For the room plans:   pegRail, pictureLandscape (o.scene 'park'|'sea'|'snow'|'moor', o.seed), pierGlass, wallMap

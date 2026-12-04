@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props2.js (batch 2, Nov 12, 2026)
+   Kairos Manor Parts Depot: props2.js (batch 2, Nov 12, 2026)
    The small things, house colours, the wings, the stables, the gardens and the villages.
    Load after props.js. Same format and units: furniture on the people's grid (unit .115),
    origin at floor centre, front faces +z. o.house picks a house palette where it applies.

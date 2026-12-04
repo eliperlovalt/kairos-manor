@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot v15: the "Contours" view. Every building alone, turnable, near and far, by day and at dusk.
+/* Kairos Manor, Parts Depot v15: the "Contours" view. Every building alone, turnable, near and far, by day and at dusk.
    The plain walls, roofs and panes drawn here are a stand-in for the Estate (flat boxes, as it stands today); the skin on them is the kit. */
 export function mountContours(ctx){
 const{THREE,S,R,cam,ctl,lights,list,card,floor}=ctx,C=CONTOURS,O=ORNAMENT,T=CONTOUR_SPECS;
@@ -34,7 +34,7 @@ function standin(spec,rows,o){const g=new THREE.Group(),B=Batch(),PN=Batch(),GL=
   /* what already stands against it, and the neighbours, plain */
   for(const e of spec.existing||[])B.box(e.x0,G,e.z0,e.x1,e.y1,e.z1,'#cfc3a4');
   for(const k of spec.neighbours||[])for(const b of T.B[k].boxes)if(b.yb==null)B.box(b.x0-.5,G,b.z0-.5,b.x1+.5,b.roofY+.5,b.z1+.5,'#b9b09a');
-  if(spec.name==='Euphrates Hall'){for(const[x0,z0]of[[-64,-66],[44,-66],[-64,10],[44,10]])for(const[x,z]of[[x0,z0],[x0+20,z0],[x0,z0+20],[x0+20,z0+20]]){B.box(x-.5,46.5,z-.5,x+.5,49.5,z+.5,'#efe6cf');B.box(x-.5,49.5,z-.5,x+.5,50.5,z+.5,'#d4af37')}}
+  if(spec.name==='Kairos Manor'){for(const[x0,z0]of[[-64,-66],[44,-66],[-64,10],[44,10]])for(const[x,z]of[[x0,z0],[x0+20,z0],[x0,z0+20],[x0+20,z0+20]]){B.box(x-.5,46.5,z-.5,x+.5,49.5,z+.5,'#efe6cf');B.box(x-.5,49.5,z-.5,x+.5,50.5,z+.5,'#d4af37')}}
   if(spec.name==='The State Wing')for(let x=-128;x<=-65;x+=8)for(const z of[-24,16]){B.box(x-.5,30.5,z-.5,x+.5,31.5,z+.5,'#efe6cf');B.box(x-.5,31.5,z-.5,x+.5,32.5,z+.5,'#d4af37')}
   const wm=B.mesh(boxMat);g.add(wm);const pm=PN.mesh(paneMat);pm.castShadow=false;g.add(pm);const gm=GL.mesh(glassMat);gm.castShadow=false;g.add(gm);return g}
 

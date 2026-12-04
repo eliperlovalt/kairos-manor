@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: MANOR v1 (the house responds). Series part 1 of 4.
+/* Kairos Manor, Parts Depot: MANOR v1 (the house responds). Series part 1 of 4.
    One call makes a built scene come alive: double doors swing open as people come near and close behind them,
    iron gates open for the carriage, curtains draw at dusk and open at dawn, and long-case clocks keep the real time
    with sweeping hands and a swinging pendulum. MANOR.Carriage brings a carriage and pair up the drive.

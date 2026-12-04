@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: the "Park and stables" view.
+/* Kairos Manor, Parts Depot: the "Park and stables" view.
    ANIMALS + LIVERY + SEASONS + WATER together: the paddock, the deer park, the flock, the kitchen yard,
    the swan pond, peacocks on the lawn, and the Hound riding out with the pack at heel. Tap the grass to startle the herds. */
 export function mountPark(ctx){

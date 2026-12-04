@@ -1,7 +1,7 @@
 {
  "version": "1.0",
  "made": "2026-11-12",
- "source": "Euphrates Hall: The Mansion Plan ([private link: kept off the public repo])",
+ "source": "Kairos Manor: The Mansion Plan ([private link: kept off the public repo])",
  "coords": "rect is in blocks inside the 128 x 96 main block: x from the west wall, z from the north wall; the front faces south (+z). floorY is blocks above the terrace.",
  "rooms": [
   {
@@ -991,7 +991,7 @@
   },
   {
    "id": "study",
-   "name": "His Grace's Study",
+   "name": "The Study",
    "level": "first",
    "floorY": 10,
    "ceiling": 7,
@@ -1010,7 +1010,7 @@
   },
   {
    "id": "bedchamber",
-   "name": "His Grace's Bedchamber",
+   "name": "The Bedchamber",
    "level": "first",
    "floorY": 10,
    "ceiling": 7,
@@ -1543,7 +1543,7 @@
   },
   {
    "id": "belvedere",
-   "name": "His Grace's Belvedere (SE tower)",
+   "name": "The Belvedere (SE tower)",
    "level": "tower",
    "floorY": 31,
    "ceiling": 7,

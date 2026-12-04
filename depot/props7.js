@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: props7.js (VOXEL III, MOVEABLES, Nov 27, 2026): the third level begins.
+   Kairos Manor Parts Depot: props7.js (VOXEL III, MOVEABLES, Nov 27, 2026): the third level begins.
    Load after props6.js. Same grid and facing as the others (front faces +z, standing parts from y 0).
    A part that returns unit:P.PU2 (.0575, the figures' fineness) is placed as its middle copy, halved from the carving, and drawn as the carving near the walker.
    ========================================================= */

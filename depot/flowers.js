@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: flowers.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v14)
+   Kairos Manor Parts Depot: flowers.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v14)
    v20, a stronger spring: five bulbs and early flowers (snowdrop, crocus, daffodil, primrose, bluebell), three layouts
    (drift, carpet, spring), FLOWERS.inBloom(st) and FLOWERS.SPRING. Snowdrop and crocus flower through the snow.
    The flower kit. Small-voxel flowers with stems, leaves and petals, grown from a seed:

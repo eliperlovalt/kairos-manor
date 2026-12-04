@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: WATER v1 (water that behaves like water)
+/* Kairos Manor, Parts Depot: WATER v1 (water that behaves like water)
    Plain script. three.js is passed in, so it drops into any build. Units are blocks; y is up.
 
    WATER.Lake(THREE,o)       a body of water with a real wave simulation (ripples travel, bounce off the shore, fade),

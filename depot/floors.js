@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: floors.js (batch 3, Nov 12, 2026)
+   Kairos Manor Parts Depot: floors.js (batch 3, Nov 12, 2026)
    Floors and ceilings as tileable canvas textures, plus which room gets which.
    FLOORS.texture(name, opts) -> a 256 x 256 canvas that tiles; FLOORS.PATTERNS[name].tile is how many
    blocks one copy covers. FLOORS.assign(room) -> {floor:{name,c}, ceiling:{name,c}}.

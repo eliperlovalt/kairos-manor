@@ -1,5 +1,5 @@
 /* =========================================================
-   Euphrates Hall Parts Depot: trees.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v13)
+   Kairos Manor Parts Depot: trees.js v2 (Depot v20, Nov 13, 2026; v1 was Depot v13)
    v20 adds six species. Hero trees, half as large again and a branch order finer: greatOak, greatCedar, greatBeech (TREES.HERO).
    Spring trees: cherry (pink before the leaves), chestnut (white candles in May), and beech (TREES.SPRING lists the flowering ones).
    The five first species grow exactly as before, seed for seed.

@@ -1,4 +1,4 @@
-/* Euphrates Hall, Parts Depot: ANIMALS v1
+/* Kairos Manor, Parts Depot: ANIMALS v1
    Voxel animals in the same cube style as the people, with jointed legs, necks and tails, and a small brain.
    Plain script; three.js is passed in. Facing +z, origin on the ground under the middle of the body.
 
