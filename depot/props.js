@@ -99,7 +99,7 @@ def('bookcase',{label:'Library bookcase',room:'Double Library, Business Room',ac
   for(let x=-W;x<=W;x+=2)k.put(x,H+2,3,C.gilt);return{V:k.V,size:[(2*W+1)/8.7,(H+3)/8.7,.7]}});
 def('cardCatalog',{label:'Card catalog',room:'Double Library',act:'touch: all 141 toolkits'},o=>{const k=kit();
   k.box(-6,0,-3,6,3,3,C.oak);k.box(-7,4,-4,7,17,3,C.oak);for(let x=-6;x<=5;x+=3)for(let y=5;y<=16;y+=3){k.box(x,y,4,x+1,y+1,4,C.oakL,'door');k.put(x,y,5,C.brass)}k.box(-7,18,-4,7,18,4,C.oakL);return{V:k.V,size:[1.7,2.1,.9]}});
-def('deedChest',{label:'Deed chest',room:'Muniment Room',act:'open: the Rules'},o=>{const k=kit();
+def('deedChest',{label:'Deed chest',room:'Muniment Room',act:'open: a private page'},o=>{const k=kit();
   k.box(-6,0,-4,6,7,4,C.oak);for(const x of[-6,-2,2,6])k.box(x,0,-4,x,7,4,C.iron);k.box(-6,8,-4,6,10,4,C.oakL,'lid');k.box(-6,9,-4,6,9,4,C.iron,'lid');k.box(-1,5,5,1,7,5,C.brass);k.put(0,6,6,C.black);return{V:k.V,size:[1.5,1.2,1]}});
 def('strongbox',{label:'Strongbox and ledger',room:'Estate Office',act:'open: the treasury'},o=>{const k=kit();
   k.box(-5,0,-4,5,9,4,C.slate);k.box(-4,1,5,4,8,5,C.ironL,'door');k.disc(0,5,6,1,C.brass);k.put(0,5,7,C.brass);k.box(-5,10,-4,5,10,4,C.iron);
@@ -165,7 +165,7 @@ def('globe',{label:'Globe on a stand',room:'Schoolroom, Map Room, Library',act:'
   for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++)for(let z=-5;z<=5;z++){const q=x*x+y*y+z*z;if(q>30||q<14)continue;const n=Math.sin(x*.9+sd+y*.5)+Math.cos(z*.8-y*.6+sd*.6)+Math.sin((x+z)*.45+sd*1.3);
     k.put(x,cy+y,z,Math.abs(y)>=5?'#eef2f4':n>1.55?'#c9b88a':n>.75?((x+y+z)&1?'#5f8a4a':'#6b9654'):((x*3+y+z*5)%4?sea:sea2),'face')}
   for(let x=-7;x<=7;x++)for(let y=-7;y<=7;y++){const q=x*x+y*y;if(q>=37&&q<=50)k.put(x,cy+y,0,G)}k.put(0,cy+6,0,G);k.put(0,cy-6,0,G);k.put(0,cy+8,0,G);return{V:k.V,size:[1.5,2.8,1.3]}});
-def('wireless',{label:'The wireless set',room:'Wireless Room',act:'touch: the Edition and alerts'},o=>{const k=kit();
+def('wireless',{label:'The wireless set',room:'Wireless Room',act:'touch: a private page and alerts'},o=>{const k=kit();
   k.box(-8,0,-4,8,10,4,C.wal);k.box(-7,11,-4,7,20,3,C.wal);k.box(-6,12,4,6,19,4,'#c9b28a','face');for(let x=-5;x<=5;x+=2)for(let y=13;y<=18;y+=2)k.put(x,y,5,C.wal);
   for(const x of[-5,0,5]){k.disc(x,7,5,1,C.brass);k.put(x,7,6,C.black)}k.box(-3,3,5,3,4,5,C.flame,'flame');k.box(0,21,0,0,30,0,C.brass);k.box(-6,30,0,6,30,0,C.brass);return{V:k.V,size:[2,3.6,1]}});
 def('telescope',{label:'Telescope',room:'Observatory',act:'look'},o=>{const k=kit();

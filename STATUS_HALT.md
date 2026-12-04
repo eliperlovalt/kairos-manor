@@ -15,8 +15,8 @@
 ## Waiting on His Grace
 1. Merge the branch to `main`, or leave to push to `main`.
 2. v1.40: keep the 760-block walking view, or a shorter one (520, 400), after a Stats test on the phone.
-3. Copyright: the LICENSE would carry his full legal name in a public repository; is that the name he wants, or "Euphrates Hall"?
+3. Copyright: the LICENSE would carry his full legal name in a public repository; is that the name he wants, or "Kairos Manor"?
 4. His private links for the registry: the public page ships blank by GOLEM's rule 5. Where do his links come from?
 
 ## The copyright task (from KAIROS, 16 Nov; not started)
-LICENSE at the root ("Copyright (c) 2026 <name>. All rights reserved." and no licence granted without written permission); "© 2026 Euphrates Hall. All rights reserved." in the settings or about panel and the overview, never over the walking view; the same at the top of `src/index.html` and in the README; gate, tests and a version bump; report the version to KAIROS.
+LICENSE at the root ("Copyright (c) 2026 <name>. All rights reserved." and no licence granted without written permission); "© 2026 Kairos Manor. All rights reserved." in the settings or about panel and the overview, never over the walking view; the same at the top of `src/index.html` and in the README; gate, tests and a version bump; report the version to KAIROS.

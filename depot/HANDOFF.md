@@ -75,7 +75,7 @@ g.matrixAutoUpdate = false; g.matrix.copy(CONTOURS.houseMatrix(THREE, h.x0, h.z0
 
 | Building | Style | Near | Far | Pieces |
 |---|---|---|---|---|
-| Euphrates Hall | Pinnacles: rusticated base, three stacked orders, balcony on the south, crested parapet with an obelisk on every pier, strapwork cresting over the door, portico, four tower caps, lantern, drum ring, eight ribs and a crown on the dome | 72,358 | 11,948 | 9 |
+| Kairos Manor | Pinnacles: rusticated base, three stacked orders, balcony on the south, crested parapet with an obelisk on every pier, strapwork cresting over the door, portico, four tower caps, lantern, drum ring, eight ribs and a crown on the dome | 72,358 | 11,948 | 9 |
 | The State Wing | Giant pilasters across the tall state windows, alternating pediments, rusticated base, crested parapet, obelisks every 8 | 14,116 | 2,200 | 2 |
 | The Service Wing | Plain: plinth, string, slim cornice, quoins, solid parapet, corner obelisks | 4,348 | 366 | 2 |
 | The Chapel | Gothic: buttresses between the lancets, pointed hoods, corbel table, stepped gable coping, a cross | 3,938 | 1,142 | 1 |
@@ -136,9 +136,9 @@ About one pane in eight is blind and you will remove many. Where the rhythm of a
 
 # Parts Depot v14: one package for the main chat (Nov 12, 2026)
 
-From KAIROS X.1. By His Grace's order this Depot is now the single thing to take: every part from v1 to v14, with the newest Globe bundled inside. Nothing here touches the Estate's files.
+From KAIROS X.1. By His Grace's order this Depot is now the single thing to take: every part from v1 to v14, with a private page bundled inside. Nothing here touches the Estate's files.
 
-**What is new in v14:** the flower kit (`flowers.js`), the newest Globe under `globe/`, and button rows that scroll with a mouse (v13.1). v13 added the tree kit (`trees.js`, below).
+**What is new in v14:** the flower kit (`flowers.js`), a private page under `globe/`, and button rows that scroll with a mouse (v13.1). v13 added the tree kit (`trees.js`, below).
 
 **Load order:** props.js, props2, props3, props4, props5, floors, sets, livery, seasons, **trees, flowers**, water, animals, fire, sound, manor, use, household, hands, chores.
 
@@ -251,7 +251,7 @@ GOLEM is being spread through the Estate. Each object stands for one specific pa
 
 - `page` is the GOLEM page the piece should open (a label such as "Orders" or "Ledger"; map it to your real route).
 - `real` is a category prompt ("Do the dishes"). Replace it with the live item from that GOLEM page.
-- `open: 'globe'` means open `globe.html`; `open: 'golem'` means open the newest GOLEM build (the seeing stone, in His Grace's Belvedere).
+- `open: 'globe'` means open `globe.html`; `open: 'golem'` means open the newest GOLEM build (the seeing stone, in The Belvedere).
 - `USE.GOLEM` lists every part of GOLEM and the pieces that stand for it, so nothing is left outside the house.
 
 ## Answers to your list of parts not built in yet
@@ -303,7 +303,7 @@ Made by the Estate chat. `stacks(S,spec,b,bi,st,pal)`, called for the first box 
 
 | Building | Stacks | Triangles near, before > after | Far, before > after |
 |---|---|---|---|
-| Euphrates Hall | 12 (two a side on the north and south fronts beside the middle, two each on the east and west) | 74,406 > 76,546 | 11,968 > 12,396 |
+| Kairos Manor | 12 (two a side on the north and south fronts beside the middle, two each on the east and west) | 74,406 > 76,546 | 11,968 > 12,396 |
 | The State Wing | by the rule | 14,524 > 15,788 | 2,200 > 2,488 |
 | The Service Wing | by the rule | 4,684 > 5,780 | 366 > 590 |
 

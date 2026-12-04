@@ -8,7 +8,7 @@ Pose [x,y,z,yaw,pitch], y the floor, yaw 0 faces -z.
 | 2. The Nave has no pews | fixed: hand plan kept (8 pews) |
 | 3. Sash frames over stone (Gatehouse, Lodge, Farm Office, Service Wing, Barn, Mess, lodgings) | fixed: no sash on a window under 4 blocks (250 windows) |
 | 4. Riding School slots above the windows | open |
-| 5. His Grace's Belvedere has no ceiling | open |
+| 5. The Belvedere has no ceiling | open |
 | 6. Flat green attic, Drying Loft and Ballroom Cellars ceilings | fixed: default finishes for planned rooms (beamed) |
 | 7. State Dining table sunk | fixed: hand plan kept |
 | 8. Bedrooms with no bed | to check: the plans hold the beds (four-poster or bed4); KAIROS's view may not show them |

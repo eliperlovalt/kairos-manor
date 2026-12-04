@@ -15,7 +15,7 @@ For the builder
 - New object kinds with no anchor stand at room centre until the Depot gives a prop. Act codes: "@kchat" Kairos chat (Full chat opens page "kairos"); "@cat:*" toolkit catalog; "@cat:orange"; "@info:<text>" a toast.
 - Globe pass kept; drop the Map Room's double globe.
 - Find: Houses in order gold, silver, white, copper, blue, yellow, green, violet, orange, grey, charcoal, brown, pink, red; then His Grace's rooms; then grounds. Under each House: main room first, then rooms with objects. The Kairos tour walks main rooms in that order.
-- Grounds object: "The Great Cedar: the Great Tree", kind tree, page "tree".
+- Grounds object: "The Great Cedar: a private page", kind tree, page "tree".
 - Tiers Crown, Court, Hearth; Silver the Exchequer (Treasurer); Red the Yeomanry (Reeve); the Carving is the Ascent.
 
 HOUSES {key:[name, title, colour, tier, main room, life area]}

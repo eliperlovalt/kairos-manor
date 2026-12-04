@@ -121,7 +121,7 @@ def('lectern',{label:'Eagle lectern',room:'Chapel',act:'read'},o=>{const k=kit()
   k.box(-3,19,-2,3,19,2,C.damask);k.box(-3,20,-2,3,20,2,C.paper,'face');return{V:k.V,size:[1.2,2.4,1]}});
 def('candleStand',{label:'Candle stand',room:'Chapel, crypt',act:'light'},o=>{const k=kit();k.disc(0,0,0,3,C.brass);k.box(0,1,0,0,12,0,C.brass);k.disc(0,13,0,4,C.brass);const r=rng(3);for(let i=0;i<9;i++){const a=i/9*6.28;const x=Math.round(Math.cos(a)*3),z=Math.round(Math.sin(a)*3);const h=1+Math.floor(r()*3);k.box(x,14,z,x,13+h,z,C.white);k.put(x,14+h,z,C.flame,'flame')}
   return{V:k.V,size:[1,2,1]}});
-def('studyTable',{label:'Crypt study table',room:'Chapel crypt (the Pardes)',act:'touch: the Pardes journal'},o=>{const k=kit();
+def('studyTable',{label:'Crypt study table',room:'Chapel crypt (a private page)',act:'touch: a private page journal'},o=>{const k=kit();
   k.box(-9,0,-5,-8,8,-4,C.ebony);k.box(8,0,-5,9,8,-4,C.ebony);k.box(-9,0,4,-8,8,5,C.ebony);k.box(8,0,4,9,8,5,C.ebony);k.box(-10,9,-6,10,9,6,C.ebony);
   k.box(-6,10,-3,0,10,3,C.paper,'face');k.box(-6,10,0,0,11,0,C.leather);k.box(2,10,-3,6,13,-2,C.leather);k.box(5,10,2,5,13,2,C.white);k.put(5,14,2,C.flame,'flame');return{V:k.V,size:[2.4,1.7,1.5]}});
 

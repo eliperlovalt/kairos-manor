@@ -107,7 +107,7 @@
    "record": {
     "object": "The map table",
     "prop": "mapTable",
-    "opens": "Nepsis: the focus tree, the summit path, the Great Tree",
+    "opens": "Nepsis: the focus tree, the summit path, a private page",
     "golem": "carving/state"
    },
    "furnish": [
@@ -238,7 +238,7 @@
    "record": {
     "object": "The great table under the lantern",
     "prop": "tableDining",
-    "opens": "Today: orders due, deadlines, the Edition headline",
+    "opens": "Today: orders due, deadlines, a private page headline",
     "golem": "edition/today"
    },
    "furnish": [
@@ -344,7 +344,7 @@
    "record": {
     "object": "The address book; the portrait wall",
     "prop": "portrait",
-    "opens": "My Circle, the Thought Web, Public Figures",
+    "opens": "My Circle, the Thought Web, a private page",
     "golem": "people"
    },
    "furnish": [
@@ -459,7 +459,7 @@
    "record": {
     "object": "The address book",
     "prop": "deskWriting",
-    "opens": "My Circle, the Thought Web, Public Figures",
+    "opens": "My Circle, the Thought Web, a private page",
     "golem": "people"
    },
    "furnish": [
@@ -517,7 +517,7 @@
    "record": {
     "object": "The portraits",
     "prop": "portrait",
-    "opens": "Marginalia: every essay and every Call, hung as a picture",
+    "opens": "a private page: every essay and every Call, hung as a picture",
     "golem": "marginalia"
    },
    "furnish": [
@@ -1498,7 +1498,7 @@
    "record": {
     "object": "The wireless set",
     "prop": "wireless",
-    "opens": "The DataHub Edition, alerts, the AI Frontier",
+    "opens": "The DataHub Edition, alerts, a private page",
     "golem": "edition/today"
    }
   },
@@ -1686,7 +1686,7 @@
   },
   {
    "id": "chapel",
-   "name": "The Chapel and Cloister; the crypt below is the Pardes",
+   "name": "The Chapel and Cloister; the crypt below is a private page",
    "level": "court",
    "floorY": 0,
    "ceiling": 6,
