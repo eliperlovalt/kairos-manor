@@ -39,7 +39,7 @@ with serve(folder) as base, sync_playwright() as p:
     check('owner: no page errors', not err, str(err[:2])); b.close()
     # 3. the visitor, first visit
     b,pg,err=open_estate(p,base,owner=False)
-    pg.wait_for_selector('#goal:not([hidden])',timeout=20000)
+    pg.wait_for_selector('#intro:not([hidden])',timeout=20000); pg.wait_for_timeout(2500)   # 7 Dec: a first visit opens on the house; wait past the old welcome's moment
     Vs=pg.evaluate(SNAP)
     check('visitor: the page is named Kairos Manor', Vs['title']=='Kairos Manor', Vs['title'])
     hv=pg.evaluate("()=>({brand:(document.querySelector('#brandS')||{}).textContent||'',main:((__vx.BLD.find(b=>b&&b.main)||__vx.BLD[1]||{}).name)||''})")
@@ -59,6 +59,11 @@ with serve(folder) as base, sync_playwright() as p:
     blob+='\n'.join(shown)
     m=re.findall(r"(?:His|Your) Grace[^\n]{0,30}",blob)
     check('visitor: no form of address of the owner\'s shows', not m, str(m[:3]))
+    # 7 Dec, His Grace: house first, the form one tap away. No sheet by itself; the line under the title says what this is; Begin opens the welcome
+    check('visitor: a first visit opens on the house, no form by itself', not pg.is_visible('#yName'))
+    check('visitor: the line under the title says what this is', pg.is_visible('#intro') and 'walk through' in pg.inner_text('#intro'), pg.inner_text('#intro') if pg.query_selector('#intro') else 'no #intro')
+    check('visitor: the button says Begin', pg.inner_text('#bGoal').strip().lower()=='begin', pg.inner_text('#bGoal'))
+    pg.click('#bGoal'); pg.wait_for_timeout(300)
     check('visitor: the welcome is up, and fits a phone', pg.is_visible('#yName') and pg.evaluate("()=>{const r=document.querySelector('#goalP').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0}"))
     pg.fill('#yName','Ada'); pg.fill('[data-yg="0"]','Ship the book'); pg.fill('[data-yg="1"]','Run ten miles')
     pg.locator('[data-y=begin]').scroll_into_view_if_needed(); pg.click('[data-y=begin]'); pg.wait_for_timeout(600)
