@@ -5630,7 +5630,7 @@ function wireRecords(){
       if(R)OBJ.push({n:e.label,a:['doc',e.url],k:'extra',x:Math.round((R.x0+R.x1)/2),y:R.y+1,z:Math.round((R.z0+R.z1)/2),bid:R.bid,l:R.l,room:R})}}
   for(const o of OBJ)if(o.a&&o.a[0]==='pk'){o.pk=o.a[1];const r=OWNER&&PRIV.records&&PRIV.records[o.pk];if(r){o.n=r.label;o.a=packAct(r.act)}else o.a=o.a[2]||['info','Not linked on this device.']}
   for(const o of OBJ){if(o.k==='kairos'&&!TEMPLATE){o.n='Kairos: speak with him';o.a=['kchat',0]}if(o.room&&o.room.n==='The Map Room'&&o.k==='globe'){OBJ.push(Object.assign({},o,{n:PLab('plain:9','The tree of goals'),k:'c2'}));o.n=PLab('code:5','The globe');o.a=['doc',URLS.globe]}
-    if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'){o.n=PLab('code:6','The holo globe');o.a=['doc',URLS.globe]}}
+    if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'&&!(OWNER&&o.pk&&PRIV.records&&PRIV.records[o.pk])){o.n=PLab('code:6','The holo globe');o.a=['doc',URLS.globe]}}   /* 7 Dec: a holo globe whose record is in the owner's key keeps the key's label and act (it opens the city's globe), not the old globe page */
   /* v1.16: every globe in the estate, wherever it stands, opens the globe page */
   if(!TEMPLATE){for(const o of OBJ)if(o.k==='globe'&&o.a&&o.a[0]==='doc'&&String(o.a[1]).indexOf(URLS.datahub)===0){o.a=['doc',URLS.globe];o.n=PLab('code:7','The globe')}
     for(const it of PQ){if(it.r.kind!=='globe'||!it.bid)continue;const fy=Math.round(it.y-.5),R=BLD[it.bid].rooms.find(r=>r.y===fy&&it.x>r.x0&&it.x<r.x1&&it.z>r.z0&&it.z<r.z1);if(!R)continue;
