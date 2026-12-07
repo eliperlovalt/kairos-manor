@@ -1932,7 +1932,7 @@ function lampsClear(){if(!KIT||!LAMPXZ.length)return 0;let moved=0,out=0;const l
   TREES=TREEPL.length;return{moved,out}}
 function genTreesKit(){CUR=0;const room=(x,z,r)=>{for(let a=0;a<8;a++)if(blocked(Math.round(x+Math.cos(a*.785)*r),Math.round(z+Math.sin(a*.785)*r)))return false;return true};
   /* the Great Oak, the largest tree on the estate */
-  plantTree('greatCedar',-50,125,1.25);OBJ.push({n:PLab('code:1','The Great Cedar'),a:['nx','tree'],x:-50,y:1,z:125,bid:0,l:0,room:null,out:'The Great Cedar'});
+  plantTree('greatCedar',-50,125,1.25);OBJ.push({n:PLab('code:1','The Great Cedar'),a:PAct('code:1',['nx','tree']),x:-50,y:1,z:125,bid:0,l:0,room:null,out:'The Great Cedar'});
   /* the cypress avenue, from the forecourt to the gate and on to the village road */
   for(let z=92;z<=188;z+=9)for(const x of[-8,8])plantTree('cypress',x,z,1);for(let z=216;z<=264;z+=12)for(const x of[-9,9])plantTree('cypress',x,z,.9);
   /* the park: oaks in open ground, cedars as specimens, willows by the water, olives and cypresses for the south */
@@ -1948,7 +1948,7 @@ function genTrees(){CUR=0;if(KIT){genTreesKit();return}
   /* the Great Oak */
   if(ST.cards)INTREE=1;{const x=-50,z=125;for(let y=1;y<=11;y++)fill(x-1,y,z-1,x+1,y,z+1,C.woodD);for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]])for(let k=1;k<=5;k++)S(x+dx*(1+k),9+Math.floor(k/2),z+dz*(1+k),C.woodD);
    for(let dx=-10;dx<=10;dx++)for(let dy=-6;dy<=7;dy++)for(let dz=-10;dz<=10;dz++){const d=Math.hypot(dx,dy*1.4,dz);if(d<=10.2&&d>8.4&&rnd()>.1)S(x+dx,15+dy,z+dz,LEAF.gold[Math.floor(rnd()*3)])}
-   OBJ.push({n:PLab('code:2','The Great Cedar'),a:['nx','tree'],x,y:1,z,bid:0,l:0,room:null,out:'The Great Cedar'})}INTREE=0;if(ST.cards)TLIST.push({x:-50,z:125,g:1,kind:'oak',s:1});
+   OBJ.push({n:PLab('code:2','The Great Cedar'),a:PAct('code:2',['nx','tree']),x,y:1,z,bid:0,l:0,room:null,out:'The Great Cedar'})}INTREE=0;if(ST.cards)TLIST.push({x:-50,z:125,g:1,kind:'oak',s:1});
   for(let z=92;z<=188;z+=9)for(const x of[-8,8])if(tree(x,z,'green',.95))TREES++;
   const inner=(x,z)=>Math.abs(x)<WALL-4&&Math.abs(z)<WALL-4;
   for(let i=0;i<3600&&TREES<680;i++){const x=Math.round(-WALL+6+rnd()*(2*WALL-12)),z=Math.round(-WALL+6+rnd()*(2*WALL-12));if(blocked(x,z))continue;
@@ -5426,6 +5426,8 @@ const PRIV=(()=>{try{const h=location.hash||'';if(h.indexOf('#links=')===0){cons
 /* a record row of the owner's keeps only its plain label; its own label and act come from the pack by the row's neutral key. PLab: a label set in code */
 function PRow(k,f){PKS.add(k);return['pk',k,f||null]}   /* f: what the row does with no pack (a plain line), when it is not 'Not linked' */
 function PLab(k,p){PKS.add(k);const r=OWNER&&PRIV.records&&PRIV.records[k];return r?r.label:p}
+/* v1.8.0, GOLEM linked: an object set in code (the seeing stone, the two Great Cedars) opens what its record in the key names, when the record names an act of its own; else what it opens today */
+function PAct(k,f){PKS.add(k);const r=OWNER&&PRIV.records&&PRIV.records[k];return r&&r.act&&r.act[0]!=='code'?packAct(r.act):f}
 const packAct=a=>a[0]==='doc'?['doc',(PRIV.docs||{})[a[1]]||null]:a[0]==='code'?['info','Not linked on this device.']:[a[0],a[1]];
 const URLS=Object.assign({golem:null,datahub:null,globe:null,chat:null,pardes:null},PRIV.urls||{});
 /* v1.70, the Founders' Edition: owner and visitor. The owner's device is the one that holds his private links ('eh-links'); every other browser is a visitor's.
@@ -5504,7 +5506,7 @@ const POSTX={
 for(const n in POSTX){const o=RPOST[n],f=POSTX[n];RPOST[n]=(K,Q)=>{if(o)o(K,Q);f(K,Q)}}
 {const lib0=RPOST['The Double Library'];RPOST['The Double Library']=(K,Q)=>{if(lib0)lib0(K,Q);placeFree(Q,'wingChairFine',{},K.inner.cx-4,K.inner.cz+6,HP);placeFree(Q,'wingChairFine',{c:'#2f4a3a'},K.inner.cx+4,K.inner.cz+6,-HP)}}
 RPOST['The Morning Room']=(K,Q)=>teaOn(Q,K.R.bid,K.band);RPOST['The Drawing Room']=(K,Q)=>teaOn(Q,K.R.bid,K.band);
-RPOST["The Belvedere"]=(K,Q)=>{const R=K.R,p=placeFree(Q,'seeingStoneFine',{},K.inner.cx,K.inner.cz,0);if(p)OBJ.push({n:PLab('code:4','The seeing stone'),a:['doc',URLS.golem],k:'stone',x:Math.round(p[0]),y:R.y+1,z:Math.round(p[1]),bid:R.bid,l:R.l,room:R})};
+RPOST["The Belvedere"]=(K,Q)=>{const R=K.R,p=placeFree(Q,'seeingStoneFine',{},K.inner.cx,K.inner.cz,0);if(p)OBJ.push({n:PLab('code:4','The seeing stone'),a:PAct('code:4',['doc',URLS.golem]),k:'stone',x:Math.round(p[0]),y:R.y+1,z:Math.round(p[1]),bid:R.bid,l:R.l,room:R})};
 /* ---------- v1.11: no bare halls. Every passage between rooms, and every room the plans left empty, is dressed from the Depot:
    wall covering, runners and carpets, pictures in two rows, sconces and lanterns, and furniture along the walls.
    Standing pieces go through the same fitter as the rooms, so nothing blocks a door, an arch or a stair. ---------- */
@@ -7142,7 +7144,7 @@ const TM={};async function build(){if(window.__EH_FAIL)throw new Error('the test
  const KL=[['W A S D, or the arrows','Walk and turn'],['Drag with the mouse','Look about'],['Shift','Run'],['Space','Jump; press twice to fly, hold to rise'],['C','Sink, while flying'],['Double W','Fly fast'],['R and F','Upstairs and downstairs'],['E','Sit, open or use what is in front'],['Q','Walk on by itself'],['H','Back to the front lawn'],['K','Call Kairos'],['P','Photo: hide the buttons'],['Esc','Close, or back to the overview']];
  $('#setkeys').innerHTML=KL.map(([k,t])=>'<kbd>'+k+'</kbd><span>'+t+'</span>').join('')};setTimeout(fxWarm,2500);if(!KIT||!GROVE.n||(GROVE.fd||0)>=GROVE.b.size*2)veilOff();else setTimeout(veilOff,8000)}
 /* HOUSE-NAME 3 of 3: the brand line reads the house's name */
-function styleUI(){$('#brandS').textContent=MANORNAME+' v1.8.0 . the '+ST.n+' Estate';$('#brandS').hidden=true;if(!SHOWCASE)$('#bStyle').hidden=true;$('#styleList').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="b${k===SK?' on':''}" data-st="${k}">${esc(v.n)}<small>${esc(v.d)}</small></button>`).join('');
+function styleUI(){$('#brandS').textContent=MANORNAME+' v1.8.0: GOLEM linked . the '+ST.n+' Estate';$('#brandS').hidden=true;if(!SHOWCASE)$('#bStyle').hidden=true;$('#styleList').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="b${k===SK?' on':''}" data-st="${k}">${esc(v.n)}<small>${esc(v.d)}</small></button>`).join('');
   $('#styleList').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>pickStyle(b.dataset.st));$('#bStyle').onclick=()=>{$('#stylebox').hidden=!$('#stylebox').hidden};
   if(ISO){for(const[id,dd]of[['#bRotL',-1],['#bRotR',1]]){const b=$(id);b.hidden=false;b.onclick=()=>{if(ISOV.rot)return;const a=ISOV.yaw;ISOV.rot={t0:performance.now(),a,b:a+dd*Math.PI/2};if(MODE==='walk'){ISOV.yaw=a+dd*Math.PI/2;ISOV.rot=null}}}}}
 $('#load').innerHTML='Raising Kairos Manor<i>'+(LITE>1?'The lighter house, for this device. ':'')+'Raising the house, about ten seconds.</i>';
