@@ -5435,6 +5435,8 @@ function PRow(k,f){PKS.add(k);return['pk',k,f||null]}   /* f: what the row does 
 function PLab(k,p){PKS.add(k);const r=OWNER&&PRIV.records&&PRIV.records[k];return r?r.label:p}
 /* v1.8.0, GOLEM linked: an object set in code (the seeing stone, the two Great Cedars) opens what its record in the key names, when the record names an act of its own; else what it opens today */
 function PAct(k,f){PKS.add(k);const r=OWNER&&PRIV.records&&PRIV.records[k];return r&&r.act&&r.act[0]!=='code'?packAct(r.act):f}
+/* 7 Dec, His Grace: every globe opens the city's Globe. A globe's own record in the key wins; else it follows the holo globe's record (schoolroom:globe); else the old globe page */
+const GLOBE=()=>{const r=OWNER&&PRIV.records&&PRIV.records['schoolroom:globe'];return r&&r.act&&r.act[0]!=='code'?packAct(r.act):['doc',URLS.globe]};
 const packAct=a=>a[0]==='doc'?['doc',(PRIV.docs||{})[a[1]]||null]:a[0]==='code'?['info','Not linked on this device.']:[a[0],a[1]];
 const URLS=Object.assign({golem:null,datahub:null,globe:null,chat:null,pardes:null},PRIV.urls||{});
 /* v1.70, the Founders' Edition: owner and visitor. The owner's device is the one that holds his private links ('eh-links'); every other browser is a visitor's.
@@ -5629,12 +5631,12 @@ function wireRecords(){
     for(const e of PRIV.extra){let R=null;for(let b=1;b<BLD.length&&!R;b++)R=(BLD[b].rooms||[]).find(r=>rid(r.n)===e.room)||null;
       if(R)OBJ.push({n:e.label,a:['doc',e.url],k:'extra',x:Math.round((R.x0+R.x1)/2),y:R.y+1,z:Math.round((R.z0+R.z1)/2),bid:R.bid,l:R.l,room:R})}}
   for(const o of OBJ)if(o.a&&o.a[0]==='pk'){o.pk=o.a[1];const r=OWNER&&PRIV.records&&PRIV.records[o.pk];if(r){o.n=r.label;o.a=packAct(r.act)}else o.a=o.a[2]||['info','Not linked on this device.']}
-  for(const o of OBJ){if(o.k==='kairos'&&!TEMPLATE){o.n='Kairos: speak with him';o.a=['kchat',0]}if(o.room&&o.room.n==='The Map Room'&&o.k==='globe'){OBJ.push(Object.assign({},o,{n:PLab('plain:9','The tree of goals'),k:'c2'}));o.n=PLab('code:5','The globe');o.a=['doc',URLS.globe]}
-    if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'&&!(OWNER&&o.pk&&PRIV.records&&PRIV.records[o.pk])){o.n=PLab('code:6','The holo globe');o.a=['doc',URLS.globe]}}   /* 7 Dec: a holo globe whose record is in the owner's key keeps the key's label and act (it opens the city's globe), not the old globe page */
+  for(const o of OBJ){if(o.k==='kairos'&&!TEMPLATE){o.n='Kairos: speak with him';o.a=['kchat',0]}if(o.room&&o.room.n==='The Map Room'&&o.k==='globe'){OBJ.push(Object.assign({},o,{n:PLab('plain:9','The tree of goals'),k:'c2'}));o.n=PLab('code:5','The globe');o.a=PAct('code:5',GLOBE())}
+    if(o.room&&o.room.n==='The Observatory'&&o.k==='globe'&&!(OWNER&&o.pk&&PRIV.records&&PRIV.records[o.pk])){o.n=PLab('code:6','The holo globe');o.a=GLOBE()}}   /* 7 Dec: a holo globe whose record is in the owner's key keeps the key's label and act (it opens the city's globe), not the old globe page */
   /* v1.16: every globe in the estate, wherever it stands, opens the globe page */
-  if(!TEMPLATE){for(const o of OBJ)if(o.k==='globe'&&o.a&&o.a[0]==='doc'&&String(o.a[1]).indexOf(URLS.datahub)===0){o.a=['doc',URLS.globe];o.n=PLab('code:7','The globe')}
+  if(!TEMPLATE){for(const o of OBJ)if(o.k==='globe'&&o.a&&o.a[0]==='doc'&&String(o.a[1]).indexOf(URLS.datahub)===0){o.a=PAct('code:7',GLOBE());o.n=PLab('code:7','The globe')}
     for(const it of PQ){if(it.r.kind!=='globe'||!it.bid)continue;const fy=Math.round(it.y-.5),R=BLD[it.bid].rooms.find(r=>r.y===fy&&it.x>r.x0&&it.x<r.x1&&it.z>r.z0&&it.z<r.z1);if(!R)continue;
-      if(OBJ.some(o=>o.k==='globe'&&o.bid===it.bid&&Math.abs(o.x-it.x)<2.5&&Math.abs(o.z-it.z)<2.5&&Math.abs(o.y-(fy+1))<2))continue;OBJ.push({n:PLab('code:8','The globe'),a:['doc',URLS.globe],k:'globe',x:Math.round(it.x),y:fy+1,z:Math.round(it.z),bid:it.bid,l:R.l,room:R})}}
+      if(OBJ.some(o=>o.k==='globe'&&o.bid===it.bid&&Math.abs(o.x-it.x)<2.5&&Math.abs(o.z-it.z)<2.5&&Math.abs(o.y-(fy+1))<2))continue;OBJ.push({n:PLab('code:8','The globe'),a:PAct('code:8',GLOBE()),k:'globe',x:Math.round(it.x),y:fy+1,z:Math.round(it.z),bid:it.bid,l:R.l,room:R})}}
   if(TEMPLATE)for(const o of OBJ){o.n=o.n.split(':')[0].replace('Kairos','The Steward');o.a=['info','Empty. This record is yours to fill.']}
   /* v1.70: a visitor's house. Each record keeps its furniture and loses the owner's title: the name before the colon, or a plain one where that name was his.
      Five of them carry the visitor's goals (the map table, the study desk, the ledger, the calendar, the gallery desk); every other one opens their house. Nothing opens a link */
