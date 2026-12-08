@@ -954,7 +954,7 @@ function build(kind,o){o=o||{};const S=new Skin(o.lod==='far'?.5:.25),len=o.len|
   const r={V,unit:S.unit,size:[(x1-x0+1)*S.unit,(y1-y0+1)*S.unit,(z1+1)*S.unit],depth:(z1+1)*S.unit,cover:[...cover].map(s=>s.split(',').map(Number))};r.quads=typeof TREES!=='undefined'?TREES.mesh(r).quads:null;return r}
 function geometry(THREE,m){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(m.pos,3));g.setAttribute('color',new THREE.BufferAttribute(m.col,3));g.setAttribute('normal',new THREE.BufferAttribute(m.nor,3));g.setIndex(new THREE.BufferAttribute(m.index,1));g.computeBoundingSphere();g.userData.quads=m.quads;return g}
 const KINDS=['pilaster','cornice','window','blind','sill','base','balcony','balustrade','door','obelisk','urn','column'];
-return{PAL,STUB,KEY,Skin,Face,P,W,mesh,concat,glazeMesh,build,geometry,KINDS}})();
+return{PAL,STUB,KEY,Skin,Face,P,W,mesh,concat,glazeMesh,build,geometry,KINDS,RAILK}})();   /* v1.8.1: RAILK goes out to CONTOURS, which hands it back with each dressing */
 if(typeof module!=='undefined')module.exports=ORNAMENT;
 
 /* contours.js : Kairos Manor, Parts Depot v15 (Kairos XI.1, Nov 12 2026). The contours of every building.
@@ -977,7 +977,7 @@ if(typeof module!=='undefined')module.exports=ORNAMENT;
    CONTOURS.village(kind)  -> a spec for one village house kind in its own local blocks (door wall on +z); dress it once and place it with CONTOURS.houseMatrix
    CONTOURS.openings(spec) -> the wall rule replayed, as rows {box,side,a0,a1,y0,y1,door}
    Meshes carry userData.k='contour' and userData.o={building,piece,lod}. Same numbers in, same skin out: there is no randomness. */
-const CONTOURS=(()=>{const O=ORNAMENT,{PAL,Skin,Face,P,W}=O;
+const CONTOURS=(()=>{const O=ORNAMENT,{PAL,Skin,Face,P,W,RAILK}=O;
 const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s.length?s[s.length>>1]:0};
 const VW=['#f1ede4','#d8ccae','#e8dcc0','#bdb5a2'];
 const STYLES={
@@ -7173,7 +7173,7 @@ const TM={};async function build(){if(window.__EH_FAIL)throw new Error('the test
  const KL=[['W A S D, or the arrows','Walk and turn'],['Drag with the mouse','Look about'],['Shift','Run'],['Space','Jump; press twice to fly, hold to rise'],['C','Sink, while flying'],['Double W','Fly fast'],['R and F','Upstairs and downstairs'],['E','Sit, open or use what is in front'],['Q','Walk on by itself'],['H','Back to the front lawn'],['K','Call Kairos'],['P','Photo: hide the buttons'],['Esc','Close, or back to the overview']];
  $('#setkeys').innerHTML=KL.map(([k,t])=>'<kbd>'+k+'</kbd><span>'+t+'</span>').join('')};setTimeout(fxWarm,2500);if(!KIT||!GROVE.n||(GROVE.fd||0)>=GROVE.b.size*2)veilOff();else setTimeout(veilOff,8000)}
 /* HOUSE-NAME 3 of 3: the brand line reads the house's name */
-function styleUI(){$('#brandS').textContent=MANORNAME+' v1.8.0: GOLEM linked . the '+ST.n+' Estate';$('#brandS').hidden=true;if(!SHOWCASE)$('#bStyle').hidden=true;$('#styleList').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="b${k===SK?' on':''}" data-st="${k}">${esc(v.n)}<small>${esc(v.d)}</small></button>`).join('');
+function styleUI(){$('#brandS').textContent=MANORNAME+' v1.8.1: Every railing . the '+ST.n+' Estate';$('#brandS').hidden=true;if(!SHOWCASE)$('#bStyle').hidden=true;$('#styleList').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="b${k===SK?' on':''}" data-st="${k}">${esc(v.n)}<small>${esc(v.d)}</small></button>`).join('');
   $('#styleList').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>pickStyle(b.dataset.st));$('#bStyle').onclick=()=>{$('#stylebox').hidden=!$('#stylebox').hidden};
   if(ISO){for(const[id,dd]of[['#bRotL',-1],['#bRotR',1]]){const b=$(id);b.hidden=false;b.onclick=()=>{if(ISOV.rot)return;const a=ISOV.yaw;ISOV.rot={t0:performance.now(),a,b:a+dd*Math.PI/2};if(MODE==='walk'){ISOV.yaw=a+dd*Math.PI/2;ISOV.rot=null}}}}}
 $('#load').innerHTML='Raising Kairos Manor<i>'+(LITE>1?'The lighter house, for this device. ':'')+'Raising the house, about ten seconds.</i>';
