@@ -2711,7 +2711,8 @@ function soulStep(e,ud,dt){const s=e.soul;
      if(MODE==='walk'&&!PL.fly&&Math.abs(PL.y+.5-e.y)<1.5){const d1=(PL.x-nx)**2+(PL.z-nz)**2;if(d1<.81&&d1<(PL.x-e.x)**2+(PL.z-e.z)**2)stop=true}   /* nobody walks into His Grace: they wait for him to pass */
      if(!stop&&s.jam<1.4){const o=lifeNear(nx,e.y,nz,e.r*.9,e);if(o&&!o.gone&&(o.x-nx)**2+(o.z-nz)**2<(o.x-e.x)**2+(o.z-e.z)**2)stop=true}
      if(stop){s.jam+=dt;soulPose(e,ud,dt,'stand');if(s.jam>3)s.jam=0;break}if(s.jam>0)s.jam=Math.max(0,s.jam-dt*.3);
-     e.x=nx;e.z=nz;if(d<.6||Math.abs(w[1]-e.y)>=1)e.y=w[1];let da=Math.atan2(dx,dz)-e.fig.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));e.fig.rotation.y+=da*Math.min(1,dt*7);
+     e.x=nx;e.z=nz;if(d-sp<=.5||Math.abs(w[1]-e.y)>1)e.y=w[1];   /* v1.8.1: on a stair he takes the next tread's height as he crosses onto it, not a block early (he stood in the tread, or on air, for half of every step) */
+     let da=Math.atan2(dx,dz)-e.fig.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));e.fig.rotation.y+=da*Math.min(1,dt*7);
      e.wrap.position.x=e.x;e.wrap.position.z=e.z;e.wrap.position.y+=(e.y-.5-e.wrap.position.y)*Math.min(1,dt*8);soulWalkAnim(e,ud,dt);break}
    case 'arrive':{const st=s.station;s.task=s.tn||s.task;e.x=st.x;e.z=st.z;e.y=st.y;e.wrap.position.set(e.x,e.y-.5,e.z);if(st.seat&&(s.task==='eat'||s.task==='write'||s.task==='read'))soulSit(e,0);else s.st='at';break}
    case 'rise':{s.k=Math.max(0,s.k-dt*2.4);const k=s.k,st=s.station;e.x=st.x+(s.sx-st.x)*k;e.z=st.z+(s.sz-st.z)*k;e.wrap.position.set(e.x,(st.y-.5)+(s.sy-.5-(st.y-.5))*k,e.z);soulPose(e,ud,dt,k>.5?s.task:'stand');if(k<=0){e.seated=false;e.x=st.x;e.z=st.z;const nx=s.next;s.next=null;s.st='at';if(nx)soulGo(e,nx)}break}
