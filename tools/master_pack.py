@@ -22,7 +22,7 @@ A v1 pack (today's eh-links: no "kind"; urls, docs, housedocs) still reads: norm
 The book's allow-list (vault topics impossible by construction):
   whole Houses left out: obsidian (the body), silver (money), pink (people), and anything with no House;
   every free-text field left out: notes, reviews, entry records. Goals, their steps, orders and step records of the other
-  eleven Houses go in, with visitor, prefs and memory (memory's refs to dropped things fall away in clean()).
+  eleven Houses go in, with visitor, the theme (of prefs) and memory (memory's refs to dropped things fall away in clean()).
 """
 import base64
 import hashlib
@@ -94,6 +94,8 @@ def filter_book(book, issued):
     b['records'] = [r for r in b['records'] if r.get('kind') != 'entry' and r.get('goal') in ids]
     b['notes'] = []
     b['reviews'] = []
+    # tier 1 (WO-A2): the house's own name and motto are free text, and the persona is the visitor's; only the theme travels
+    b['prefs'] = {k: v for k, v in (b.get('prefs') or {}).items() if k == 'theme'}
     return node_clean(b, issued)
 
 
@@ -204,6 +206,8 @@ def check(p, stored_issued=None, with_node=True):
                 out.append('book has notes (free text is left out)')
             if book.get('reviews'):
                 out.append('book has reviews (free text is left out)')
+            if set(book.get('prefs') or {}) - {'theme'}:
+                out.append('book carries tier 1 fields (the house name, motto or persona); only the theme travels')
             if any(r.get('kind') == 'entry' or r.get('goal') not in goals for r in book.get('records', [])):
                 out.append('book has an entry record or a record of a left-out goal')
             if with_node and isinstance(issued, str):
