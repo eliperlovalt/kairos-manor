@@ -6954,17 +6954,23 @@ function gunScreen(){const B=BLD[1];if(!B)return 0;const R=B.rooms.find(r=>r.n==
      column (z -18 to -16); the Business Room's south door 4 east (x -26 to -25), off the Oak Stair's steps and onto the landing */
   const sw=G(-20,9,-28)||wall;for(let y=8;y<=13;y++){S(-20,y,-26,sw);for(const z of[-21,-20,-19])S(-20,y,z,sw);for(const z of[-18,-17,-16])S(-20,y,z,0)}
   const bw=G(-32,9,-42)||wall;for(let y=8;y<=12;y++){for(const x of[-30,-29])S(x,y,-42,bw);for(const x of[-26,-25])S(x,y,-42,0)}CUR=0;return n}
-/* v1.8.2 (His Grace, 28 Nov, two photos from the Billiard Room: "Get rid of those beige white blank pillars"): the house opened up. SCREENS lists the open screens between two rooms
-   that stood on plain one-block piers: the old piers come out from the floor to the beam, and Corinthian columns carry it instead, set out so the bay before a stair is as wide as the stair.
-   A column's cells are unseen blocks, so it is still walked round; the column itself is the Depot's piece, queued after the last pass that moves pieces (screenColumns) */
+/* v1.8.2 (His Grace, 28 Nov, two photos from the Billiard Room: "Get rid of those beige white blank pillars"): the house opened up. Nine plain piers, found by script (one or two blocks, floor to beam,
+   no wall on either hand, with a long clear view past them). out: the old pier's cells along the opening; cut: what else comes away, so the head of the opening runs level; cols: Corinthian columns that carry
+   the beam instead, set so the bay before a stair is as wide as the stair. A column's cells are unseen blocks, so it is still walked round; the column itself is the Depot's piece, queued after the last pass
+   that moves pieces (screenColumns). along 'x': the opening runs east to west at z = at; along 'z': north to south at x = at */
 const SCREENS=[
-  {b:1,axis:'x',at:-22,y0:8,y1:13,out:[-38,-28],cols:[-36,-30,-24]},   /* the Billiard Room and the Oak Stair: bays of 3, 5 (the stair), 5 and 3 */
-  {b:1,axis:'x',at:-18,y0:8,y1:13,out:[25,31,37],cols:[28,34]}];       /* the Gun Room and the Grand Stair: a column stood dead before the middle of the flight; bays of 7, 5 (the stair) and 3 */
-function openScreens(){let n=0;for(const q of SCREENS){if(!BLD[q.b]||!BLD[q.b].main)continue;CUR=q.b;const c=(t,y)=>q.axis==='x'?[t,y,q.at]:[q.at,y,t];
-    for(const t of q.out)for(let y=q.y0;y<=q.y1;y++){const[x,yy,z]=c(t,y);if(G(x,yy,z)){S(x,yy,z,0);n++}}
-    for(const t of q.cols)for(let y=q.y0;y<=q.y1;y++){const[x,yy,z]=c(t,y);S(x,yy,z,C.inv)}}CUR=0;return n}
-function screenColumns(){let n=0;for(const q of SCREENS){const B=BLD[q.b];if(!B||!B.main)continue;const h=Math.floor((q.y1-q.y0+1)/PS)-1;
-    for(const t of q.cols){const x=q.axis==='x'?t:q.at,z=q.axis==='x'?q.at:t;queueProp('column',{h},x,q.y0-.5,z,0,q.b,B.band[q.y0+OY],false);n++}}return n}
+  {b:'hall',along:'x',at:-22,y0:8,y1:13,out:[-38,-28],cols:[-36,-30,-24]},   /* the Billiard Room and the Oak Stair: bays of 3, 5 (the stair), 5 and 3 */
+  {b:'hall',along:'x',at:-18,y0:8,y1:13,out:[25,31,37],cols:[28,34]},        /* the Gun Room and the Grand Stair: a pier stood dead before the middle of the flight; bays of 7, 5 (the stair) and 3 */
+  {b:'hall',along:'z',at:20,y0:8,y1:13,out:[-28,-27],cols:[-27.5],cut:[[-32,-29,13,13]]},   /* the Saloon and the Grand Stair: a stub between two openings of different heights; one arcade under a level head */
+  {b:'hall',along:'z',at:-24,y0:18,y1:22,out:[-61,-60],cols:[-60],cut:[[-61,-61,23,24]]},   /* the Long Gallery's two wings: the stub where the balustraded bay meets the walk */
+  {b:'hall',along:'z',at:24,y0:18,y1:22,out:[-61,-60],cols:[-60],cut:[[-61,-61,23,24]]},
+  {b:'The Chapel',along:'z',at:-167,y0:-4,y1:-1,out:[-90,-89,-88,-87,-86],cols:[]}];         /* Pardes: the wall by the Vestry door stood a block out into the room */
+const screenBid=q=>BLD.findIndex(B=>B&&(q.b==='hall'?B.main:B.name===q.b));
+function openScreens(){let n=0;for(const q of SCREENS){const b=screenBid(q);if(b<1)continue;CUR=b;const c=(t,y)=>q.along==='x'?[t,y,q.at]:[q.at,y,t],take=(t,y)=>{const[x,yy,z]=c(t,y);if(G(x,yy,z)){S(x,yy,z,0);n++}};
+    for(const t of q.out)for(let y=q.y0;y<=q.y1;y++)take(t,y);for(const[t0,t1,y0,y1]of q.cut||[])for(let t=t0;t<=t1;t++)for(let y=y0;y<=y1;y++)take(t,y);
+    for(const t of q.cols)for(const k of new Set([Math.floor(t),Math.ceil(t)]))for(let y=q.y0;y<=q.y1;y++){const[x,yy,z]=c(k,y);S(x,yy,z,C.inv)}}CUR=0;return n}
+function screenColumns(){let n=0;for(const q of SCREENS){const b=screenBid(q);if(b<1)continue;const h=Math.floor((q.y1-q.y0+1)/PS)-1;
+    for(const t of q.cols){queueProp('column',{h},q.along==='x'?t:q.at,q.y0-.5,q.along==='x'?q.at:t,0,b,BLD[b].band[q.y0+OY],false);n++}}return n}
 /* v1.41: the look pass. Two standing pieces in one another (a chair in a bed, a bench in a washstand): the smaller goes, and the unseen blocks it held are freed. A piece standing on another is not a clash */
 /* v1.43: since move 10 the Great Hall's hammerbeam trusses rose through the Long Gallery's walk (KAIROS r039a, a brown spire on the rail); the Long Gallery crosses the hall, so the trusses go */
 function dropTrusses(){const R=BLD[1]&&BLD[1].rooms.find(r=>r.n==='The Great Hall');if(!R)return 0;let n=0;for(let i=PQ.length-1;i>=0;i--){const it=PQ[i];if(it.bid===1&&it.r.kind==='hammerbeam'&&it.x>R.x0&&it.x<R.x1&&it.z>R.z0&&it.z<R.z1){PQ.splice(i,1);n++}}return n}
