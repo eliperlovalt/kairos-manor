@@ -6979,6 +6979,11 @@ function screenBoards(){const W=g=>!!g&&!isPane(g)&&!isInv(g),out={gone:0,cut:0}
     if(best&&best[0]-a<.02&&b-best[1]<.02)continue;PQ.splice(i,1);if(!best||best[1]-best[0]<.3){out.gone++;continue}
     const w=best[1]-best[0],nv=Math.max(2,Math.round(w/it.r.unit)),r=propGet(it.r.kind,Object.assign({},it.r.o,{_crop:nv})),n=(r.b.x1-r.b.x0+1)*r.unit,c=(best[0]+best[1])/2,sx=w/n,mc=(r.b.x0+r.b.x1)/2*r.unit*sx;
     PQ.push(Object.assign({},it,{r,sx,x:ew?c-mc*Math.cos(it.th):it.x,z:ew?it.z:c+mc*Math.sin(it.th)}));out.cut++}
+  /* a picture that hung over the old door's case is slid along till the wall that is left is behind all of it */
+  for(const it of PQ){if(!/^(portrait|tapestry|pictureLandscape|coatOfArms|pierGlass)$/.test(it.r.kind))continue;const ew=Math.abs(Math.cos(it.th))>.5,m0=(it.r.b.x0+it.r.b.x1)/2*it.r.unit*(it.sx||1),u=ew?it.x+m0*Math.cos(it.th):it.z-m0*Math.sin(it.th),v=ew?it.z:it.x,hw=(it.r.b.x1-it.r.b.x0+1)*it.r.unit*(it.sx||1)/2;
+    const q=SCREENS.find(q=>screenBid(q)===it.bid&&(q.along==='x')===ew&&Math.abs(v-q.at)<1.2&&it.y>q.y0-1&&it.y<q.y1&&[...q.out,...(q.cut||[]).flatMap(c=>[c[0],c[1]])].some(t=>Math.abs(t-u)<hw+1));if(!q)continue;
+    const y=Math.round(it.y+.3),on=t=>W(ew?G(t,y,q.at):G(q.at,y,t));let t0=Math.round(u);if(!on(t0))t0=on(t0-1)?t0-1:on(t0+1)?t0+1:null;if(t0===null)continue;let lo=t0,hi=t0;while(on(lo-1)&&t0-lo<12)lo--;while(on(hi+1)&&hi-t0<12)hi++;
+    if(u-hw>=lo-.5&&u+hw<=hi+.5)continue;if(hi-lo+1<2*hw+.4)continue;const to=Math.min(hi+.3-hw,Math.max(lo-.3+hw,u));if(ew)it.x+=to-u;else it.z+=to-u;out.slid=(out.slid||0)+1}
   TM.screenBoards=out;return out}
 function screenColumns(){let n=0;for(const q of SCREENS){const b=screenBid(q);if(b<1)continue;const h=Math.floor((q.y1-q.y0+1)/PS)-1;
     for(const t of q.cols){queueProp('column',{h},q.along==='x'?t:q.at,q.y0-.5,q.along==='x'?q.at:t,0,b,BLD[b].band[q.y0+OY],false);n++}}return n}
